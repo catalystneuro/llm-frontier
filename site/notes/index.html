@@ -33,11 +33,26 @@
     </div>
 
     <div class="notes-list">
+      <article class="note" id="n-2026-11-30">
+        <a class="note-date" href="#n-2026-11-30"><time datetime="2026-11-30">November 30, 2026</time></a>
+        <div>
+          <h2>Intelligence Index v5.0.2, and a failed update on Step 5</h2>
+          <p>Artificial Analysis moved to Intelligence Index v5.0.2, which replaces Terminal-Bench 4.0 with Terminal-Bench 4.1 (the same 66 tasks, with the saved runs rescored on updated verifiers) and regrades every model's FrontierCode-AA 2.0 attempts with Cognition's updated trajectory scanner and judge review. The composition and weights are unchanged, so like v5.0.1 it continues the era that began on October 24, no records reset, and the current views are now labeled v5.0.2.</p>
+          <p>Separately, the updater failed on every run from November 30 at 08:22 UTC until this fix was merged. Artificial Analysis released Step 5 on the page that Step 5 Preview had used, so the new model was given the slug the history already uses for Step 5 Preview, and the updater refused to merge two models into one record. A new model now never takes a slug that belongs to another model in the history; Step 5 is recorded under a slug with its release date appended, and Step 5 Preview keeps its record, page and feed entries. <a href="https://github.com/catalystneuro/llm-frontier/pull/76">Pull request 76</a>.</p>
+        </div>
+      </article>
       <article class="note" id="n-2026-11-18">
         <a class="note-date" href="#n-2026-11-18"><time datetime="2026-11-18">November 18, 2026</time></a>
         <div>
           <h2>Updates resume from the model leaderboard</h2>
           <p>The updater failed on every run from November 14 to November 18, because Artificial Analysis stopped embedding its full comparison dataset in its model pages. No observations exist for November 14 to 17. The updater now reads the <a href="https://artificialanalysis.ai/leaderboards/models">model leaderboard</a>, which lists only the models Artificial Analysis has not deprecated. The 29 models that were in the comparison dataset on November 13 and are not on the leaderboard, among them GPT-6.1 Sol, GPT-6 Astra and Claude Fable 5.1, are marked retired from this update on, and their observations stay. The 88 models present in both sources have the same index scores and release dates in each. <a href="https://github.com/catalystneuro/llm-frontier/pull/66">Pull request 66</a>.</p>
+        </div>
+      </article>
+      <article class="note" id="n-2026-11-11">
+        <a class="note-date" href="#n-2026-11-11"><time datetime="2026-11-11">November 11, 2026</time></a>
+        <div>
+          <h2>Decision Index v2.1</h2>
+          <p>Artificial Analysis updated AA-Symmetry, one of the six evaluations in the <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index">Decision Index</a>, to v1.1 by changing two of its three variation forms. The composition and weights are unchanged and the 21 live contestants were re-scored a median of 0.8 points lower, none by more than 1.8, so v2.1 continues the era that began on November 7 and no records reset. The Decisions tab now labels the current view v2.1. <a href="https://github.com/catalystneuro/llm-frontier/pull/67">Pull request 67</a>.</p>
         </div>
       </article>
       <article class="note" id="n-2026-11-10">

@@ -225,32 +225,51 @@ def assign_slugs(rows: dict, models: dict, fetch=None) -> dict:
     gets the source's own slug for it, read from its release's page, which
     lists each variant with its id and slug. The default variant's slug is the
     bare release slug, so it cannot be derived from the name; a slug made
-    from the name is only the fallback when that page cannot be read."""
+    from the name is only the fallback when that page cannot be read.
+
+    A new model never takes a slug the history already gives to a model with
+    another id. The source can hand a page over to a successor, as it moved
+    Step 5 Preview off the step-5 page when it released Step 5, and taking
+    that slug would merge the new model into the older model's history. The
+    new model then gets the slug with its release date appended. Known models
+    are keyed before new ones, so the result does not depend on row order."""
     fetch = fetch or fetch_payload
     by_id = {m["aa_id"]: slug for slug, m in models.items() if m.get("aa_id")}
     by_name = {}
     for slug, m in models.items():
         if m["name"] not in by_name or not m.get("retired"):
             by_name[m["name"]] = slug
-    pages = {}
     out = {}
+    new = []
     for aa_id, row in rows.items():
         rec = {k: v for k, v in row.items() if k != "release"}
         slug = by_id.get(aa_id) or by_name.get(rec["name"])
         if slug is None:
-            release = row["release"]
-            if release not in pages:
-                try:
-                    pages[release] = dict(re.findall(r'\{"id":\s*"([^"]+)",\s*"slug":\s*"([^"]+)"', fetch(MODEL_PAGE + release)))
-                except Exception as err:  # noqa: BLE001
-                    print(f"::warning::could not read the page of release {release}: {' '.join(str(err).split())}")
-                    pages[release] = {}
-            slug = pages[release].get(aa_id)
-            if slug is None:
-                slug = slugify(rec["name"])
-                print(f"::warning::no slug found for {rec['name']} on its release page; using {slug}")
+            new.append((aa_id, row["release"], rec))
+            continue
         if slug in out:
             raise RuntimeError(f"{out[slug]['name']} and {rec['name']} both resolve to the slug {slug}; refusing to update")
+        out[slug] = rec
+    pages = {}
+    for aa_id, release, rec in new:
+        if release not in pages:
+            try:
+                pages[release] = dict(re.findall(r'\{"id":\s*"([^"]+)",\s*"slug":\s*"([^"]+)"', fetch(MODEL_PAGE + release)))
+            except Exception as err:  # noqa: BLE001
+                print(f"::warning::could not read the page of release {release}: {' '.join(str(err).split())}")
+                pages[release] = {}
+        slug = pages[release].get(aa_id)
+        if slug is None:
+            slug = slugify(rec["name"])
+            print(f"::warning::no slug found for {rec['name']} on its release page; using {slug}")
+        if slug in out or (slug in models and models[slug].get("aa_id") not in (None, aa_id)):
+            taken, holder = slug, (out.get(slug) or models[slug])["name"]
+            base = slug = f"{taken}-{rec['release_date']}"
+            n = 1
+            while slug in out or slug in models:
+                n += 1
+                slug = f"{base}-{n}"
+            print(f"::warning::the slug {taken} belongs to {holder}; giving {rec['name']} the slug {slug}")
         out[slug] = rec
     return out
 
@@ -263,7 +282,8 @@ def extract_decision(payload: str) -> dict:
     if at < 0:
         raise RuntimeError("no Decision Index contestants found on page; the site layout may have changed")
     out = {}
-    for c in parse_object_at(payload, at)["contestants"]:
+    contestants = parse_object_at(payload, at)["contestants"]
+    for c in contestants:
         score, cost = c.get("indexScore"), c.get("costPerTaskUsd")
         if score is None or cost is None or not c.get("slug") or not c.get("name"):
             continue
@@ -284,6 +304,15 @@ def extract_decision(payload: str) -> dict:
             speed_tps=None,
             ttft=None,
         )
+    if not out:
+        # Say what the page holds now, so a failed run's log says what to
+        # change here.
+        if not contestants:
+            lists = payload.count('{"contestants":')
+            raise RuntimeError(f"the first of {lists} Decision Index contestant lists on the page is empty")
+        raise RuntimeError(
+            f"none of the {len(contestants)} Decision Index contestants has a slug, name, indexScore and positive "
+            f"costPerTaskUsd; the first one's fields are {', '.join(sorted(contestants[0]))}")
     return out
 
 
