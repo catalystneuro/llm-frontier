@@ -170,6 +170,37 @@ def test_assign_slugs_refuses_two_rows_on_one_slug():
         assign_slugs(rows, models, lambda url: "")
 
 
+def test_assign_slugs_never_hands_a_known_models_slug_to_a_new_model(capsys):
+    # The source moved Step 5 Preview off the step-5 page when it released Step 5.
+    models = {"step-5": dict(model("Step 5 Preview", "2026-09-18", 28.5, 3.9), aa_id="id-preview")}
+    page = payload_for([dict(id="id-step5", slug="step-5", name="Step 5"),
+                        dict(id="id-preview", slug="step-5-preview", name="Step 5 Preview")])
+    preview = leaderboard_row("id-preview", "Step 5 Preview", release="step-5")
+    step5 = leaderboard_row("id-step5", "Step 5", release="step-5")
+    for rows in ({"id-preview": preview, "id-step5": step5}, {"id-step5": step5, "id-preview": preview}):
+        got = assign_slugs(rows, models, lambda url: page)
+        assert {slug: rec["name"] for slug, rec in got.items()} == {"step-5": "Step 5 Preview", "step-5-2026-01-01": "Step 5"}
+    assert "the slug step-5 belongs to Step 5 Preview" in capsys.readouterr().out
+
+
+def test_assign_slugs_keeps_a_retired_models_slug_and_history_apart():
+    models = {
+        "rel": dict(model("Rel", "2026-01-01", 40.0, 1.0, retired=True), aa_id="id-old"),
+        "rel-2026-01-01": dict(model("Rel (other)", "2026-01-01", 40.0, 1.0, retired=True), aa_id="id-other"),
+    }
+    page = payload_for([dict(id="id-new", slug="rel", name="Rel 2")])
+    got = assign_slugs({"id-new": leaderboard_row("id-new", "Rel 2")}, models, lambda url: page)
+    assert set(got) == {"rel-2026-01-01-2"}
+
+
+def test_assign_slugs_still_matches_a_slug_stored_before_ids_were_recorded():
+    # Before ids were recorded the source's slug was the identity, so a model returning on it is the same model.
+    models = {"rel": model("Rel (old name)", "2026-01-01", 40.0, 1.0, retired=True)}
+    page = payload_for([dict(id="id-new", slug="rel", name="Rel")])
+    got = assign_slugs({"id-new": leaderboard_row("id-new", "Rel")}, models, lambda url: page)
+    assert set(got) == {"rel"}
+
+
 def test_merge_records_the_source_id_and_keeps_it():
     history = {"updated": "2026-09-01", "models": {"m": model("M", "2026-01-01", 50.0, 1.0)}}
     merge(history, {"m": dict(live_record("M", "2026-01-01", 50.0, 1.0), aa_id="id-a")}, "2026-09-02")
@@ -1114,6 +1145,15 @@ def test_extract_decision_reads_contestants_per_1k_tasks():
     assert got["lab_d1"]["time_per_task"] == 0.1 and got["openai_gpt-x"]["time_per_task"] == 1.5
     with pytest.raises(RuntimeError):
         extract_decision("no contestants here")
+
+
+def test_extract_decision_names_the_fields_when_none_parse():
+    renamed = [{("costPerMillionTasksUsd" if k == "costPerTaskUsd" else k): v
+                for k, v in contestant("lab_d1", "d1", 50.0, 2e-05).items()}]
+    with pytest.raises(RuntimeError, match="fields are .*costPerMillionTasksUsd"):
+        extract_decision(decision_payload(renamed))
+    with pytest.raises(RuntimeError, match="first of 2 .* is empty"):
+        extract_decision(decision_payload([]) + decision_payload([contestant("lab_d1", "d1", 50.0, 2e-05)]))
 
 
 def test_merge_decision_dates_by_first_observation_and_keeps_kind():
