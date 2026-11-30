@@ -21,12 +21,15 @@ concurrency:
   group: deploy-pages
   cancel-in-progress: true
 
+# The site is built and deployed in two jobs, as in GitHub's own Pages
+# workflow. When both steps ran in one job, the deploy asked for the uploaded
+# artifact within a second of the upload finishing, and from November 19 on
+# nearly one deploy in three found no artifact yet and failed ("No artifacts
+# named github-pages were found"). The deploy job starts only after the build
+# job has finished, which leaves the artifact time to be listed.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,5 +73,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
