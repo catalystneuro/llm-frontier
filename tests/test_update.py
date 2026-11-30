@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 from llm_cost_frontier.update import (
-    CAPABILITIES, DECISION, FEED_ENTRIES, MIN_PRICE_MOVE, SNAPSHOT_COUNT, TIERS,
+    CAPABILITIES, DECISION, DECISION_TIERS, FEED_ENTRIES, MIN_PRICE_MOVE, SNAPSHOT_COUNT, TIERS,
     add_months, apply_overrides, assign_slugs, build_output, capability_models, check_decision_set,
     cost_changes, decision_frontier_models, extract_decision, merge_decision,
     describe, enclosing_object, extract_models, fetch_payload,
@@ -1195,7 +1195,7 @@ def test_check_decision_set_refuses_a_recomposition_until_an_era_is_declared():
 def test_decision_eras_split_the_tab_at_a_recomposition():
     history = {"updated": "2026-11-10", "models": three_model_history()}
     live = extract_decision(decision_payload([
-        contestant("lab_d1", "d1", 52.0, 2e-05),
+        contestant("lab_d1", "d1", 62.0, 2e-05),
         contestant("lab_d2", "d2", 45.0, 3e-05),
         contestant("openai_big", "Big (Max)", 79.0, 0.05, kind="llm"),
     ]))
@@ -1205,7 +1205,7 @@ def test_decision_eras_split_the_tab_at_a_recomposition():
     live["lab_d1"]["cost_per_task"] = 0.01
     decision = merge_decision(decision, live, "2026-10-25")
     live = extract_decision(decision_payload([
-        contestant("lab_d1", "d1", 63.0, 4e-05),
+        contestant("lab_d1", "d1", 73.0, 4e-05),
         contestant("openai_big", "Big (Max)", 77.0, 0.15, kind="llm"),
     ]))
     decision = merge_decision(decision, live, "2026-11-07")
@@ -1220,12 +1220,12 @@ def test_decision_eras_split_the_tab_at_a_recomposition():
     # Cost records reset at the boundary instead of reading v2.0's costlier
     # suite as a price rise, or its higher scores as a tier newly crossed.
     recs = out["cap_tier_cost"]["decision"]
-    assert [(r[0], r[1]) for r in recs["50"]] == [("2026-10-19", 0.02), ("2026-10-25", 0.01), ("2026-11-07", 0.04)]
-    assert [(r[0], r[3]) for r in recs["60"]] == [("2026-10-19", 79.0), ("2026-11-07", 63.0)]
+    assert [(r[0], r[1]) for r in recs["60"]] == [("2026-10-19", 0.02), ("2026-10-25", 0.01), ("2026-11-07", 0.04)]
+    assert [(r[0], r[3]) for r in recs["70"]] == [("2026-10-19", 79.0), ("2026-11-07", 73.0)]
     # The current view is one series on the v2.0 basis: current scores, with
     # d1's own price cut carried back as a ratio.
     reb = out["cap_tier_cost_rebased"]["decision"]["60"]
-    assert [(r[0], r[1], r[3]) for r in reb] == [("2026-10-19", 0.08, 63.0), ("2026-10-25", 0.04, 63.0)]
+    assert [(r[0], r[1], r[3]) for r in reb] == [("2026-10-19", 0.08, 73.0), ("2026-10-25", 0.04, 73.0)]
     assert out["cap_tier_summary_rebased"]["decision"]["60"]["collapse"] == 2.0
     # A first measurement under the new version is not an advance.
     assert not [a for a in out["cap_advances"]["decision"] if a["date"] >= "2026-11-07"]
@@ -1252,7 +1252,7 @@ def test_decision_models_join_open_weights_but_not_release_dates():
 def test_build_output_adds_the_decision_tab():
     history = {"updated": "2026-10-25", "models": three_model_history()}
     live = extract_decision(decision_payload([
-        contestant("lab_d1", "d1", 52.0, 2e-05),
+        contestant("lab_d1", "d1", 62.0, 2e-05),
         contestant("lab_d2", "d2", 45.0, 3e-05),
         contestant("openai_big", "Big (Max)", 79.0, 0.05, kind="llm"),
     ]))
@@ -1265,11 +1265,11 @@ def test_build_output_adds_the_decision_tab():
     assert len(out["decision_models"]) == 3
     assert {r[13] for r in out["decision_models"]} == {"decision", "llm"}
     assert out["decision_counts"] == {"total": 3, "live": 3, "decision": 2, "llm": 1}
-    assert out["cap_tiers"]["decision"] == [40, 50, 60, 70]
+    assert out["cap_tiers"]["decision"] == DECISION_TIERS == [60, 65, 70, 75]
     # d1's price cut is a dated advance on the Decision Index's own axis.
     cut = [a for a in out["cap_advances"]["decision"] if a["date"] == "2026-10-25"]
     assert [(a["model"], a["kind"]) for a in cut] == [("d1", "price change")]
-    assert out["cap_tier_summary"]["decision"]["50"]["collapse"] == 2.0
+    assert out["cap_tier_summary"]["decision"]["60"]["collapse"] == 2.0
     # The main outputs are untouched by the decision data.
     assert out["models"] == build_output(history, events=[])["models"]
     feed_text = describe(cut[0], DECISION)
