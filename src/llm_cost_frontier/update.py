@@ -43,6 +43,9 @@ SOURCE_PAGE = "https://artificialanalysis.ai/leaderboards/models"
 # A release's own page, read only to learn the slugs of models that are new.
 MODEL_PAGE = "https://artificialanalysis.ai/models/"
 TIERS = [30, 40, 50, 60]
+# The Decision Index's cost record tiers are fixed at 60 to 75 in steps of five,
+# the band its live contestants occupy (about 58 to 77 under v2.1).
+DECISION_TIERS = [60, 65, 70, 75]
 SNAPSHOT_COUNT = 8
 SNAPSHOT_MONTHS = 2
 # A price change on a model already on the frontier is only reported as an
@@ -988,8 +991,7 @@ def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> 
     live = [m for m in dmodels.values() if not m["retired"] and model_era(m, eras) == len(eras)]
     if not live:
         return dict(rows=rows)
-    hi = int(max(m["intelligence_index"] for m in live) // 10) * 10
-    tiers = [t for t in (hi - 30, hi - 20, hi - 10, hi) if t > 0]
+    tiers = list(DECISION_TIERS)
     # open_weights stays unknown (None) on the rows; the derivations want a bool.
     fm = {s: dict(m, open_weights=bool(m.get("open_weights"))) for s, m in dmodels.items()}
     recs = tier_records(fm, [], tiers, eras=eras)
