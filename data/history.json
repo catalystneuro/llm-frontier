@@ -41,7 +41,7 @@
    "creator": "Sapiens AI",
    "first_seen": "2026-11-09",
    "intelligence_index": 24.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Agnes 2.5 Pro Theta",
    "observations": [
     [
@@ -72,9 +72,36 @@
    "open_weights": false,
    "release_date": "2026-11-07",
    "retired": false,
-   "speed_tps": 137.0,
-   "time_per_task": 2028.83,
-   "ttft": 3.19
+   "speed_tps": 130.1,
+   "time_per_task": 2135.42,
+   "ttft": 3.16
+  },
+  "amazon-ergo": {
+   "aa_id": "d17d37b6-218d-4933-a82e-02a44da5d142",
+   "capabilities": {
+    "agentic": 69.0,
+    "knowledge": 19.1
+   },
+   "cost_per_task": 1.674555,
+   "creator": "Amazon",
+   "first_seen": "2026-12-02",
+   "intelligence_index": 38.0,
+   "last_seen": "2026-12-02",
+   "name": "Amazon Ergo",
+   "observations": [
+    [
+     "2026-12-02",
+     1.674555,
+     38.0,
+     509.3
+    ]
+   ],
+   "open_weights": true,
+   "release_date": "2026-12-01",
+   "retired": false,
+   "speed_tps": 277.0,
+   "time_per_task": 509.3,
+   "ttft": 17.81
   },
   "apodex-1-1": {
    "aa_id": "08242385-ee91-4de6-be7f-271a6d9780ce",
@@ -91,7 +118,7 @@
    "creator": "Apodex",
    "first_seen": "2026-08-31",
    "intelligence_index": 13.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Apodex 1.1",
    "observations": [
     [
@@ -131,9 +158,9 @@
    "open_weights": false,
    "release_date": "2026-08-30",
    "retired": false,
-   "speed_tps": 138.0,
-   "time_per_task": 837.13,
-   "ttft": 1.95
+   "speed_tps": 134.4,
+   "time_per_task": 859.98,
+   "ttft": 1.96
   },
   "celeris-1": {
    "capabilities": {
@@ -789,7 +816,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-11-09",
    "intelligence_index": 64.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Fable 5.2 (Max, Default Fallback)",
    "observations": [
     [
@@ -807,9 +834,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 109.3,
-   "time_per_task": 2505.1,
-   "ttft": 217.14
+   "speed_tps": 109.7,
+   "time_per_task": 2496.08,
+   "ttft": 209.68
   },
   "claude-fable-5-2-high": {
    "aa_id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
@@ -823,7 +850,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-11-09",
    "intelligence_index": 61.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Fable 5.2 (High, Default Fallback)",
    "observations": [
     [
@@ -841,9 +868,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 107.6,
-   "time_per_task": 908.91,
-   "ttft": 23.92
+   "speed_tps": 108.1,
+   "time_per_task": 904.92,
+   "ttft": 22.02
   },
   "claude-fable-5-2-low": {
    "aa_id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
@@ -857,7 +884,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-11-09",
    "intelligence_index": 53.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Fable 5.2 (Low, Default Fallback)",
    "observations": [
     [
@@ -869,9 +896,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 108.0,
-   "time_per_task": 332.11,
-   "ttft": 9.05
+   "speed_tps": 108.6,
+   "time_per_task": 330.1,
+   "ttft": 8.67
   },
   "claude-fable-5-2-medium": {
    "aa_id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
@@ -885,7 +912,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-11-09",
    "intelligence_index": 56.3,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Fable 5.2 (Medium, Default Fallback)",
    "observations": [
     [
@@ -903,9 +930,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 107.2,
-   "time_per_task": 402.52,
-   "ttft": 12.38
+   "speed_tps": 108.3,
+   "time_per_task": 398.11,
+   "ttft": 11.18
   },
   "claude-fable-5-2-xhigh": {
    "aa_id": "76942526-cc96-46b0-bc27-29561c53ed70",
@@ -919,7 +946,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-11-09",
    "intelligence_index": 62.2,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Fable 5.2 (Xhigh, Default Fallback)",
    "observations": [
     [
@@ -931,9 +958,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 108.6,
-   "time_per_task": 1491.52,
-   "ttft": 66.84
+   "speed_tps": 108.0,
+   "time_per_task": 1499.67,
+   "ttft": 59.54
   },
   "claude-haiku-5-5": {
    "aa_id": "7d064a11-6e78-4030-b535-cdf940615041",
@@ -947,7 +974,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-10-07",
    "intelligence_index": 36.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Haiku 5.5 (Max)",
    "observations": [
     [
@@ -978,9 +1005,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 247.7,
-   "time_per_task": 912.1,
-   "ttft": 204.91
+   "speed_tps": 251.0,
+   "time_per_task": 900.27,
+   "ttft": 190.53
   },
   "claude-haiku-5-5-high": {
    "aa_id": "20829974-af06-497e-9f42-77fb958d43b9",
@@ -994,7 +1021,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-10-07",
    "intelligence_index": 30.0,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Haiku 5.5 (High)",
    "observations": [
     [
@@ -1031,9 +1058,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 218.0,
-   "time_per_task": 403.89,
-   "ttft": 19.6
+   "speed_tps": 218.6,
+   "time_per_task": 402.92,
+   "ttft": 20.31
   },
   "claude-haiku-5-5-low": {
    "aa_id": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
@@ -1047,7 +1074,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-10-07",
    "intelligence_index": 18.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Haiku 5.5 (Low)",
    "observations": [
     [
@@ -1078,9 +1105,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 205.4,
-   "time_per_task": 137.09,
-   "ttft": 6.08
+   "speed_tps": 207.4,
+   "time_per_task": 135.77,
+   "ttft": 5.57
   },
   "claude-haiku-5-5-medium": {
    "aa_id": "af26fff4-8120-41be-a5f0-86aaea023f20",
@@ -1094,7 +1121,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-10-07",
    "intelligence_index": 24.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Haiku 5.5 (Medium)",
    "observations": [
     [
@@ -1119,9 +1146,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 210.4,
-   "time_per_task": 253.48,
-   "ttft": 10.17
+   "speed_tps": 213.7,
+   "time_per_task": 249.58,
+   "ttft": 10.13
   },
   "claude-haiku-5-5-xhigh": {
    "aa_id": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
@@ -1135,7 +1162,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-10-07",
    "intelligence_index": 34.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Haiku 5.5 (Xhigh)",
    "observations": [
     [
@@ -1166,9 +1193,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 225.3,
-   "time_per_task": 604.47,
-   "ttft": 46.48
+   "speed_tps": 226.5,
+   "time_per_task": 601.12,
+   "ttft": 45.88
   },
   "claude-opus-4-7": {
    "capabilities": {
@@ -1341,7 +1368,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-22",
    "intelligence_index": 59.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Opus 5.5 (Max, Default Fallback)",
    "observations": [
     [
@@ -1372,8 +1399,8 @@
    "release_date": "2026-09-22",
    "retired": false,
    "speed_tps": 115.0,
-   "time_per_task": 1507.13,
-   "ttft": 359.18
+   "time_per_task": 1506.68,
+   "ttft": 338.16
   },
   "claude-opus-5-5-high": {
    "aa_id": "f314eade-2232-44bf-a3ab-9b326bc67de6",
@@ -1388,7 +1415,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-22",
    "intelligence_index": 51.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Opus 5.5 (High, Default Fallback)",
    "observations": [
     [
@@ -1418,9 +1445,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 104.9,
-   "time_per_task": 572.83,
-   "ttft": 24.38
+   "speed_tps": 104.6,
+   "time_per_task": 574.31,
+   "ttft": 22.49
   },
   "claude-opus-5-5-low": {
    "aa_id": "4416ca93-fde6-4b7b-abbc-3a6be109cc3d",
@@ -1435,7 +1462,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-22",
    "intelligence_index": 34.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Opus 5.5 (Low, Default Fallback)",
    "observations": [
     [
@@ -1465,9 +1492,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 104.4,
-   "time_per_task": 182.52,
-   "ttft": 5.11
+   "speed_tps": 105.2,
+   "time_per_task": 181.16,
+   "ttft": 4.97
   },
   "claude-opus-5-5-medium": {
    "aa_id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
@@ -1482,7 +1509,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-22",
    "intelligence_index": 48.3,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Opus 5.5 (Medium, Default Fallback)",
    "observations": [
     [
@@ -1518,9 +1545,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 101.4,
-   "time_per_task": 432.21,
-   "ttft": 14.61
+   "speed_tps": 104.4,
+   "time_per_task": 419.55,
+   "ttft": 14.23
   },
   "claude-opus-5-5-xhigh": {
    "aa_id": "df5bf99d-d228-4715-b41b-19ca86118777",
@@ -1535,7 +1562,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-22",
    "intelligence_index": 57.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
    "observations": [
     [
@@ -1571,9 +1598,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 107.9,
-   "time_per_task": 958.09,
-   "ttft": 74.74
+   "speed_tps": 107.3,
+   "time_per_task": 963.86,
+   "ttft": 68.51
   },
   "claude-opus-5-high": {
    "capabilities": {
@@ -2001,7 +2028,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-28",
    "intelligence_index": 54.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Sonnet 5.5 (Max, Default Fallback)",
    "observations": [
     [
@@ -2056,9 +2083,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 151.1,
-   "time_per_task": 1889.14,
-   "ttft": 263.9
+   "speed_tps": 152.2,
+   "time_per_task": 1874.97,
+   "ttft": 255.74
   },
   "claude-sonnet-5-5-high": {
    "aa_id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
@@ -2072,7 +2099,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-28",
    "intelligence_index": 41.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Sonnet 5.5 (High, Default Fallback)",
    "observations": [
     [
@@ -2115,9 +2142,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 132.4,
-   "time_per_task": 441.33,
-   "ttft": 10.97
+   "speed_tps": 134.5,
+   "time_per_task": 434.26,
+   "ttft": 10.42
   },
   "claude-sonnet-5-5-low": {
    "aa_id": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
@@ -2131,7 +2158,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-28",
    "intelligence_index": 25.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Sonnet 5.5 (Low, Default Fallback)",
    "observations": [
     [
@@ -2168,9 +2195,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 131.6,
-   "time_per_task": 158.46,
-   "ttft": 3.6
+   "speed_tps": 134.2,
+   "time_per_task": 155.4,
+   "ttft": 3.64
   },
   "claude-sonnet-5-5-medium": {
    "aa_id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
@@ -2184,7 +2211,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-28",
    "intelligence_index": 30.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
    "observations": [
     [
@@ -2233,9 +2260,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 136.2,
-   "time_per_task": 225.7,
-   "ttft": 4.89
+   "speed_tps": 137.2,
+   "time_per_task": 224.02,
+   "ttft": 4.84
   },
   "claude-sonnet-5-5-xhigh": {
    "aa_id": "975aeaef-50bd-4a65-9c73-f1015adcd4d4",
@@ -2249,7 +2276,7 @@
    "creator": "Anthropic",
    "first_seen": "2026-09-28",
    "intelligence_index": 49.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
    "observations": [
     [
@@ -2298,9 +2325,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 142.1,
-   "time_per_task": 859.77,
-   "ttft": 28.73
+   "speed_tps": 143.2,
+   "time_per_task": 853.43,
+   "ttft": 27.27
   },
   "claude-sonnet-5-high": {
    "capabilities": {
@@ -2683,7 +2710,7 @@
    "creator": "DeepSeek",
    "first_seen": "2026-10-19",
    "intelligence_index": 32.4,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "DeepSeek V4.1 Flash 1017 (Max)",
    "observations": [
     [
@@ -2732,8 +2759,8 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 166.5,
-   "time_per_task": 834.67,
+   "speed_tps": 164.7,
+   "time_per_task": 843.55,
    "ttft": 0.92
   },
   "deepseek-v4-1-flash-1017-high": {
@@ -2747,7 +2774,7 @@
    "creator": "DeepSeek",
    "first_seen": "2026-11-04",
    "intelligence_index": 28.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "DeepSeek V4.1 Flash 1017 (High)",
    "observations": [
     [
@@ -2778,9 +2805,9 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 171.9,
-   "time_per_task": 642.54,
-   "ttft": 0.98
+   "speed_tps": 170.1,
+   "time_per_task": 649.02,
+   "ttft": 1.0
   },
   "deepseek-v4-1-flash-1017-non-reasoning": {
    "aa_id": "5720fd2f-873a-4765-8640-a153b38bd64d",
@@ -2795,7 +2822,7 @@
    "creator": "DeepSeek",
    "first_seen": "2026-11-02",
    "intelligence_index": 18.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
    "observations": [
     [
@@ -2814,9 +2841,9 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 155.5,
-   "time_per_task": 420.31,
-   "ttft": 0.95
+   "speed_tps": 157.2,
+   "time_per_task": 415.85,
+   "ttft": 0.97
   },
   "deepseek-v4-1-flash-non-reasoning": {
    "capabilities": {
@@ -3190,7 +3217,7 @@
    "creator": "DeepSeek",
    "first_seen": "2026-08-19",
    "intelligence_index": 23.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "DeepSeek V4 Pro 0813 (Max)",
    "observations": [
     [
@@ -3294,7 +3321,7 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 75.2,
+   "speed_tps": 77.3,
    "time_history": [
     [
      "2026-08-13",
@@ -3313,8 +3340,8 @@
      370.54
     ]
    ],
-   "time_per_task": 1312.54,
-   "ttft": 3.12
+   "time_per_task": 1277.94,
+   "ttft": 3.17
   },
   "deepseek-v4-pro-0424": {
    "capabilities": {
@@ -3474,7 +3501,7 @@
    "creator": "DeepSeek",
    "first_seen": "2026-11-13",
    "intelligence_index": 20.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "DeepSeek V4 Pro 0813 (High)",
    "observations": [
     [
@@ -3499,9 +3526,9 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 77.5,
-   "time_per_task": 907.56,
-   "ttft": 2.45
+   "speed_tps": 76.7,
+   "time_per_task": 916.89,
+   "ttft": 2.68
   },
   "deepseek-v4-pro-non-reasoning": {
    "aa_id": "d4f5b250-be37-4801-85e6-32fda4179337",
@@ -3515,7 +3542,7 @@
    "creator": "DeepSeek",
    "first_seen": "2026-09-30",
    "intelligence_index": 12.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "DeepSeek V4 Pro 0813 (Non-reasoning)",
    "observations": [
     [
@@ -3594,9 +3621,9 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 73.1,
-   "time_per_task": 978.66,
-   "ttft": 2.89
+   "speed_tps": 73.6,
+   "time_per_task": 972.68,
+   "ttft": 3.17
   },
   "ernie-5-5-flash": {
    "aa_id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
@@ -3609,7 +3636,7 @@
    "creator": "Baidu",
    "first_seen": "2026-11-27",
    "intelligence_index": 31.3,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "ERNIE 5.5 Flash Preview",
    "observations": [
     [
@@ -3622,9 +3649,9 @@
    "open_weights": true,
    "release_date": "2026-11-23",
    "retired": false,
-   "speed_tps": 174.7,
-   "time_per_task": 789.48,
-   "ttft": 7.53
+   "speed_tps": 174.2,
+   "time_per_task": 791.72,
+   "ttft": 8.02
   },
   "gemini-2-5-pro": {
    "capabilities": {
@@ -3960,7 +3987,7 @@
    "creator": "Google",
    "first_seen": "2026-08-19",
    "intelligence_index": 11.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 3.5 Flash-Lite",
    "observations": [
     [
@@ -4018,7 +4045,7 @@
    "open_weights": false,
    "release_date": "2026-07-21",
    "retired": false,
-   "speed_tps": 321.1,
+   "speed_tps": 324.8,
    "time_history": [
     [
      "2026-07-21",
@@ -4033,8 +4060,8 @@
      42.77
     ]
    ],
-   "time_per_task": 94.37,
-   "ttft": 4.5
+   "time_per_task": 93.29,
+   "ttft": 4.64
   },
   "gemini-3-6-flash": {
    "capabilities": {
@@ -4436,7 +4463,7 @@
    "creator": "Google",
    "first_seen": "2026-09-30",
    "intelligence_index": 50.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Argon (High)",
    "observations": [
     [
@@ -4496,9 +4523,9 @@
    "open_weights": false,
    "release_date": "2026-09-30",
    "retired": false,
-   "speed_tps": 78.1,
-   "time_per_task": 1489.35,
-   "ttft": 36.08
+   "speed_tps": 79.2,
+   "time_per_task": 1469.17,
+   "ttft": 33.73
   },
   "gemini-4-argon-medium": {
    "aa_id": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
@@ -4513,7 +4540,7 @@
    "creator": "Google",
    "first_seen": "2026-11-13",
    "intelligence_index": 47.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Argon (Medium)",
    "observations": [
     [
@@ -4537,9 +4564,9 @@
    "open_weights": false,
    "release_date": "2026-09-30",
    "retired": false,
-   "speed_tps": 72.8,
-   "time_per_task": 1378.99,
-   "ttft": 8.51
+   "speed_tps": 75.3,
+   "time_per_task": 1333.89,
+   "ttft": 7.93
   },
   "gemini-4-carbon": {
    "aa_id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
@@ -4552,7 +4579,7 @@
    "creator": "Google",
    "first_seen": "2026-10-28",
    "intelligence_index": 60.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Carbon (High)",
    "observations": [
     [
@@ -4612,9 +4639,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 58.2,
-   "time_per_task": 2108.74,
-   "ttft": 78.29
+   "speed_tps": 57.5,
+   "time_per_task": 2134.57,
+   "ttft": 80.13
   },
   "gemini-4-carbon-low": {
    "aa_id": "b3866703-a9f7-4ea2-8f3f-b361c90aaf0e",
@@ -4626,7 +4653,7 @@
    "creator": "Google",
    "first_seen": "2026-11-03",
    "intelligence_index": 54.2,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Carbon (Low)",
    "observations": [
     [
@@ -4680,9 +4707,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 49.3,
-   "time_per_task": 1747.06,
-   "ttft": 9.08
+   "speed_tps": 47.9,
+   "time_per_task": 1799.76,
+   "ttft": 10.13
   },
   "gemini-4-carbon-medium": {
    "aa_id": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
@@ -4695,7 +4722,7 @@
    "creator": "Google",
    "first_seen": "2026-11-02",
    "intelligence_index": 58.4,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Carbon (Medium)",
    "observations": [
     [
@@ -4743,9 +4770,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 65.0,
-   "time_per_task": 1584.11,
-   "ttft": 29.26
+   "speed_tps": 62.1,
+   "time_per_task": 1658.54,
+   "ttft": 27.43
   },
   "gemini-4-hydrogen": {
    "aa_id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
@@ -4757,7 +4784,7 @@
    "creator": "Google",
    "first_seen": "2026-11-12",
    "intelligence_index": 54.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Hydrogen (Xhigh)",
    "observations": [
     [
@@ -4782,9 +4809,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 170.5,
-   "time_per_task": 905.64,
-   "ttft": 45.92
+   "speed_tps": 162.1,
+   "time_per_task": 952.53,
+   "ttft": 45.56
   },
   "gemini-4-hydrogen-high": {
    "aa_id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
@@ -4796,7 +4823,7 @@
    "creator": "Google",
    "first_seen": "2026-11-12",
    "intelligence_index": 51.0,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Hydrogen (High)",
    "observations": [
     [
@@ -4815,9 +4842,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 168.1,
-   "time_per_task": 505.53,
-   "ttft": 17.59
+   "speed_tps": 157.9,
+   "time_per_task": 538.21,
+   "ttft": 19.91
   },
   "gemini-4-hydrogen-low": {
    "aa_id": "88c68c50-03c1-458a-9292-bd398c27adc5",
@@ -4829,7 +4856,7 @@
    "creator": "Google",
    "first_seen": "2026-11-12",
    "intelligence_index": 26.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Hydrogen (Low)",
    "observations": [
     [
@@ -4854,9 +4881,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 153.6,
-   "time_per_task": 91.65,
-   "ttft": 7.86
+   "speed_tps": 154.5,
+   "time_per_task": 91.11,
+   "ttft": 7.83
   },
   "gemini-4-hydrogen-medium": {
    "aa_id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
@@ -4868,7 +4895,7 @@
    "creator": "Google",
    "first_seen": "2026-11-12",
    "intelligence_index": 41.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Hydrogen (Medium)",
    "observations": [
     [
@@ -4887,9 +4914,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 162.2,
-   "time_per_task": 242.58,
-   "ttft": 12.34
+   "speed_tps": 162.0,
+   "time_per_task": 242.95,
+   "ttft": 12.36
   },
   "gemini-4-neon": {
    "aa_id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -4901,7 +4928,7 @@
    "creator": "Google",
    "first_seen": "2026-11-19",
    "intelligence_index": 61.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Neon (Xhigh)",
    "observations": [
     [
@@ -4926,9 +4953,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 103.0,
-   "time_per_task": 1375.33,
-   "ttft": 66.41
+   "speed_tps": 101.0,
+   "time_per_task": 1402.07,
+   "ttft": 65.39
   },
   "gemini-4-neon-high": {
    "aa_id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -4940,7 +4967,7 @@
    "creator": "Google",
    "first_seen": "2026-11-19",
    "intelligence_index": 59.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Neon (High)",
    "observations": [
     [
@@ -4959,9 +4986,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 97.3,
-   "time_per_task": 927.25,
-   "ttft": 29.98
+   "speed_tps": 96.9,
+   "time_per_task": 930.43,
+   "ttft": 29.13
   },
   "gemini-4-neon-low": {
    "aa_id": "09fea5f5-7217-452d-b693-fcca01e07bdf",
@@ -4973,7 +5000,7 @@
    "creator": "Google",
    "first_seen": "2026-11-19",
    "intelligence_index": 44.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Neon (Low)",
    "observations": [
     [
@@ -4992,8 +5019,8 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 95.6,
-   "time_per_task": 227.3,
+   "speed_tps": 96.0,
+   "time_per_task": 226.35,
    "ttft": 15.59
   },
   "gemini-4-neon-medium": {
@@ -5006,7 +5033,7 @@
    "creator": "Google",
    "first_seen": "2026-11-19",
    "intelligence_index": 54.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemini 4 Neon (Medium)",
    "observations": [
     [
@@ -5019,9 +5046,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 98.7,
-   "time_per_task": 506.82,
-   "ttft": 24.68
+   "speed_tps": 97.7,
+   "time_per_task": 511.72,
+   "ttft": 24.4
   },
   "gemma-4-26b-a4b": {
    "aa_id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
@@ -5039,7 +5066,7 @@
    "creator": "Google",
    "first_seen": "2026-08-19",
    "intelligence_index": 4.0,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Gemma 4 26B A4B (Reasoning)",
    "observations": [
     [
@@ -5063,9 +5090,9 @@
    "open_weights": true,
    "release_date": "2026-04-02",
    "retired": false,
-   "speed_tps": 109.3,
-   "time_per_task": 1041.81,
-   "ttft": 0.98
+   "speed_tps": 110.0,
+   "time_per_task": 1036.03,
+   "ttft": 0.92
   },
   "gemma-4-31b-non-reasoning": {
    "capabilities": {
@@ -5573,7 +5600,7 @@
    "creator": "Z AI",
    "first_seen": "2026-08-19",
    "intelligence_index": 31.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GLM-5.3 (Max)",
    "observations": [
     [
@@ -5677,7 +5704,7 @@
    "open_weights": true,
    "release_date": "2026-08-18",
    "retired": false,
-   "speed_tps": 80.4,
+   "speed_tps": 81.2,
    "time_history": [
     [
      "2026-08-20",
@@ -5688,8 +5715,8 @@
      527.97
     ]
    ],
-   "time_per_task": 1479.64,
-   "ttft": 1.7
+   "time_per_task": 1465.86,
+   "ttft": 1.73
   },
   "glm-5-3-flash": {
    "aa_id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
@@ -5705,7 +5732,7 @@
    "creator": "Z AI",
    "first_seen": "2026-08-26",
    "intelligence_index": 27.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GLM-5.3-Flash (Max)",
    "observations": [
     [
@@ -5812,9 +5839,9 @@
    "open_weights": true,
    "release_date": "2026-08-26",
    "retired": false,
-   "speed_tps": 52.7,
-   "time_per_task": 2544.23,
-   "ttft": 3.13
+   "speed_tps": 54.1,
+   "time_per_task": 2480.11,
+   "ttft": 2.86
   },
   "glm-5-3-low": {
    "aa_id": "cc1e488b-8ba4-464d-875d-690166b15ad3",
@@ -5828,7 +5855,7 @@
    "creator": "Z AI",
    "first_seen": "2026-09-24",
    "intelligence_index": 23.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GLM-5.3 (Low)",
    "observations": [
     [
@@ -5913,9 +5940,9 @@
    "open_weights": true,
    "release_date": "2026-08-18",
    "retired": false,
-   "speed_tps": 74.6,
-   "time_per_task": 697.11,
-   "ttft": 1.7
+   "speed_tps": 73.6,
+   "time_per_task": 706.79,
+   "ttft": 1.91
   },
   "gpt-4-1-mini": {
    "capabilities": {
@@ -8767,7 +8794,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-10-27",
    "intelligence_index": 51.4,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.1 Terra (Max)",
    "observations": [
     [
@@ -8804,9 +8831,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 64.0,
-   "time_per_task": 935.04,
-   "ttft": 188.71
+   "speed_tps": 63.8,
+   "time_per_task": 938.3,
+   "ttft": 191.99
   },
   "gpt-6-1-terra-high": {
    "aa_id": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
@@ -8821,7 +8848,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-10-27",
    "intelligence_index": 42.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.1 Terra (High)",
    "observations": [
     [
@@ -8858,9 +8885,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 61.7,
-   "time_per_task": 271.57,
-   "ttft": 12.33
+   "speed_tps": 61.5,
+   "time_per_task": 272.09,
+   "ttft": 12.08
   },
   "gpt-6-1-terra-low": {
    "aa_id": "c955b262-a17f-4f1a-b097-6860b866295b",
@@ -8875,7 +8902,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-10-27",
    "intelligence_index": 29.4,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.1 Terra (Low)",
    "observations": [
     [
@@ -8906,9 +8933,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 57.7,
-   "time_per_task": 76.67,
-   "ttft": 3.06
+   "speed_tps": 59.9,
+   "time_per_task": 73.77,
+   "ttft": 3.01
   },
   "gpt-6-1-terra-medium": {
    "aa_id": "c441e158-a87d-4116-911b-93325e4b4f1c",
@@ -8923,7 +8950,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-10-27",
    "intelligence_index": 38.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.1 Terra (Medium)",
    "observations": [
     [
@@ -8960,9 +8987,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 60.9,
-   "time_per_task": 178.6,
-   "ttft": 5.29
+   "speed_tps": 62.3,
+   "time_per_task": 174.61,
+   "ttft": 5.17
   },
   "gpt-6-1-terra-non-reasoning": {
    "aa_id": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
@@ -8977,7 +9004,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-10-27",
    "intelligence_index": 30.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.1 Terra (Non-reasoning)",
    "observations": [
     [
@@ -9008,9 +9035,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 58.2,
-   "time_per_task": 162.94,
-   "ttft": 2.11
+   "speed_tps": 60.6,
+   "time_per_task": 156.5,
+   "ttft": 2.09
   },
   "gpt-6-1-terra-xhigh": {
    "aa_id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
@@ -9025,7 +9052,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-10-27",
    "intelligence_index": 45.3,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.1 Terra (Xhigh)",
    "observations": [
     [
@@ -9056,9 +9083,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 64.1,
-   "time_per_task": 408.74,
-   "ttft": 37.0
+   "speed_tps": 64.2,
+   "time_per_task": 408.24,
+   "ttft": 36.35
   },
   "gpt-6-2-astra": {
    "aa_id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
@@ -9071,7 +9098,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 62.2,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Astra (Max)",
    "observations": [
     [
@@ -9102,9 +9129,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 40.2,
-   "time_per_task": 1021.14,
-   "ttft": 195.9
+   "speed_tps": 39.7,
+   "time_per_task": 1034.6,
+   "ttft": 195.19
   },
   "gpt-6-2-astra-high": {
    "aa_id": "fe959a7a-944c-4ba8-8e41-349712599b39",
@@ -9117,7 +9144,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 60.3,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Astra (High)",
    "observations": [
     [
@@ -9142,9 +9169,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 39.9,
-   "time_per_task": 447.07,
-   "ttft": 22.79
+   "speed_tps": 39.3,
+   "time_per_task": 453.54,
+   "ttft": 20.4
   },
   "gpt-6-2-astra-low": {
    "aa_id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
@@ -9157,7 +9184,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 45.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Astra (Low)",
    "observations": [
     [
@@ -9182,9 +9209,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 38.7,
-   "time_per_task": 134.64,
-   "ttft": 2.89
+   "speed_tps": 38.3,
+   "time_per_task": 136.16,
+   "ttft": 2.93
   },
   "gpt-6-2-astra-medium": {
    "aa_id": "8cec011f-c959-4726-8668-2ee2409a6bca",
@@ -9197,7 +9224,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 57.0,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Astra (Medium)",
    "observations": [
     [
@@ -9222,9 +9249,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 40.2,
-   "time_per_task": 327.4,
-   "ttft": 4.54
+   "speed_tps": 40.3,
+   "time_per_task": 326.43,
+   "ttft": 4.1
   },
   "gpt-6-2-astra-xhigh": {
    "aa_id": "592572d5-f789-4106-abbc-fadf2206d10b",
@@ -9237,7 +9264,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 61.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Astra (Xhigh)",
    "observations": [
     [
@@ -9262,9 +9289,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 39.2,
-   "time_per_task": 567.17,
-   "ttft": 56.31
+   "speed_tps": 38.4,
+   "time_per_task": 579.53,
+   "ttft": 53.94
   },
   "gpt-6-2-sol": {
    "aa_id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -9276,7 +9303,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 57.3,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Sol (Max)",
    "observations": [
     [
@@ -9301,9 +9328,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 63.8,
-   "time_per_task": 632.39,
-   "ttft": 105.24
+   "speed_tps": 64.6,
+   "time_per_task": 625.06,
+   "ttft": 103.13
   },
   "gpt-6-2-sol-high": {
    "aa_id": "cd85e412-c43f-4535-bf8e-5ba113d97ca3",
@@ -9315,7 +9342,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 54.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Sol (High)",
    "observations": [
     [
@@ -9340,9 +9367,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 59.5,
-   "time_per_task": 338.61,
-   "ttft": 15.16
+   "speed_tps": 61.0,
+   "time_per_task": 330.63,
+   "ttft": 14.25
   },
   "gpt-6-2-sol-low": {
    "aa_id": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
@@ -9354,7 +9381,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 40.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Sol (Low)",
    "observations": [
     [
@@ -9373,9 +9400,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 58.6,
-   "time_per_task": 102.06,
-   "ttft": 2.26
+   "speed_tps": 59.7,
+   "time_per_task": 100.19,
+   "ttft": 2.25
   },
   "gpt-6-2-sol-medium": {
    "aa_id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
@@ -9387,7 +9414,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 52.4,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Sol (Medium)",
    "observations": [
     [
@@ -9406,9 +9433,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 61.1,
-   "time_per_task": 223.35,
-   "ttft": 3.58
+   "speed_tps": 64.2,
+   "time_per_task": 212.73,
+   "ttft": 3.64
   },
   "gpt-6-2-sol-xhigh": {
    "aa_id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
@@ -9420,7 +9447,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-11-18",
    "intelligence_index": 55.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6.2 Sol (Xhigh)",
    "observations": [
     [
@@ -9445,9 +9472,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 62.6,
-   "time_per_task": 388.49,
-   "ttft": 46.42
+   "speed_tps": 64.6,
+   "time_per_task": 376.77,
+   "ttft": 45.18
   },
   "gpt-6-astra": {
    "capabilities": {
@@ -9957,7 +9984,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-09-22",
    "intelligence_index": 27.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6 Luna (Max)",
    "observations": [
     [
@@ -9999,9 +10026,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 139.0,
-   "time_per_task": 541.59,
-   "ttft": 57.97
+   "speed_tps": 142.2,
+   "time_per_task": 529.42,
+   "ttft": 56.81
   },
   "gpt-6-luna-high": {
    "aa_id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
@@ -10016,7 +10043,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-09-22",
    "intelligence_index": 21.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6 Luna (High)",
    "observations": [
     [
@@ -10070,9 +10097,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 121.6,
-   "time_per_task": 270.16,
-   "ttft": 9.24
+   "speed_tps": 123.2,
+   "time_per_task": 266.44,
+   "ttft": 8.87
   },
   "gpt-6-luna-low": {
    "aa_id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -10087,7 +10114,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-09-22",
    "intelligence_index": 9.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6 Luna (Low)",
    "observations": [
     [
@@ -10129,9 +10156,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 107.0,
-   "time_per_task": 30.81,
-   "ttft": 2.27
+   "speed_tps": 108.4,
+   "time_per_task": 30.41,
+   "ttft": 2.5
   },
   "gpt-6-luna-medium": {
    "aa_id": "36667da0-9222-4967-adbb-f7efa15ad213",
@@ -10146,7 +10173,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-09-22",
    "intelligence_index": 18.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6 Luna (Medium)",
    "observations": [
     [
@@ -10196,9 +10223,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 118.3,
-   "time_per_task": 167.57,
-   "ttft": 4.68
+   "speed_tps": 123.0,
+   "time_per_task": 161.17,
+   "ttft": 4.73
   },
   "gpt-6-luna-non-reasoning": {
    "aa_id": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
@@ -10213,7 +10240,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-09-22",
    "intelligence_index": 9.4,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6 Luna (Non-reasoning)",
    "observations": [
     [
@@ -10273,9 +10300,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 101.9,
-   "time_per_task": 98.68,
-   "ttft": 1.42
+   "speed_tps": 101.0,
+   "time_per_task": 99.63,
+   "ttft": 1.49
   },
   "gpt-6-luna-xhigh": {
    "aa_id": "19813eb2-460a-475c-af65-810bb8660fec",
@@ -10290,7 +10317,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-09-22",
    "intelligence_index": 23.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "GPT-6 Luna (Xhigh)",
    "observations": [
     [
@@ -10338,9 +10365,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 126.2,
-   "time_per_task": 347.75,
-   "ttft": 15.46
+   "speed_tps": 126.6,
+   "time_per_task": 346.58,
+   "ttft": 15.49
   },
   "gpt-6-sol": {
    "capabilities": {
@@ -10757,7 +10784,7 @@
    "creator": "OpenAI",
    "first_seen": "2026-08-19",
    "intelligence_index": 3.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "gpt-oss-120b (High)",
    "observations": [
     [
@@ -10827,7 +10854,7 @@
    "open_weights": true,
    "release_date": "2025-08-05",
    "retired": false,
-   "speed_tps": 186.5,
+   "speed_tps": 186.0,
    "time_history": [
     [
      "2026-07-07",
@@ -10862,7 +10889,7 @@
      196.63
     ]
    ],
-   "time_per_task": 393.91,
+   "time_per_task": 394.94,
    "ttft": 1.33
   },
   "gpt-oss-120b-low": {
@@ -11988,7 +12015,7 @@
    "creator": "SpaceXAI",
    "first_seen": "2026-09-21",
    "intelligence_index": 35.4,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Grok 4.7 (Xhigh)",
    "observations": [
     [
@@ -12031,9 +12058,9 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 78.1,
-   "time_per_task": 1339.23,
-   "ttft": 48.81
+   "speed_tps": 81.2,
+   "time_per_task": 1286.96,
+   "ttft": 44.67
   },
   "grok-4-7-high": {
    "aa_id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -12047,7 +12074,7 @@
    "creator": "SpaceXAI",
    "first_seen": "2026-09-21",
    "intelligence_index": 35.2,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Grok 4.7 (High)",
    "observations": [
     [
@@ -12132,9 +12159,9 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 80.2,
-   "time_per_task": 1111.63,
-   "ttft": 29.64
+   "speed_tps": 86.2,
+   "time_per_task": 1034.12,
+   "ttft": 31.23
   },
   "grok-4-7-low": {
    "aa_id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
@@ -12149,7 +12176,7 @@
    "creator": "SpaceXAI",
    "first_seen": "2026-10-01",
    "intelligence_index": 31.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Grok 4.7 (Low)",
    "observations": [
     [
@@ -12198,9 +12225,9 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 74.8,
-   "time_per_task": 570.76,
-   "ttft": 8.41
+   "speed_tps": 79.8,
+   "time_per_task": 534.48,
+   "ttft": 7.46
   },
   "grok-build-0-1-06-16": {
    "capabilities": {
@@ -12378,7 +12405,7 @@
    "creator": "Thinking Machines",
    "first_seen": "2026-08-19",
    "intelligence_index": 12.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Inkling (Xhigh)",
    "observations": [
     [
@@ -12454,7 +12481,7 @@
    "open_weights": true,
    "release_date": "2026-07-15",
    "retired": false,
-   "speed_tps": 106.0,
+   "speed_tps": 105.7,
    "time_history": [
     [
      "2026-08-01",
@@ -12477,8 +12504,8 @@
      333.1
     ]
    ],
-   "time_per_task": 483.61,
-   "ttft": 1.62
+   "time_per_task": 485.13,
+   "ttft": 1.48
   },
   "inkling-2-mini": {
    "aa_id": "da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402",
@@ -12491,7 +12518,7 @@
    "creator": "Thinking Machines",
    "first_seen": "2026-11-21",
    "intelligence_index": 20.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Inkling 2 Mini",
    "observations": [
     [
@@ -12516,9 +12543,9 @@
    "open_weights": true,
    "release_date": "2026-11-20",
    "retired": false,
-   "speed_tps": 153.8,
-   "time_per_task": 987.43,
-   "ttft": 1.93
+   "speed_tps": 152.2,
+   "time_per_task": 997.72,
+   "ttft": 2.04
   },
   "inkling-2-small": {
    "aa_id": "e2ed7885-d46b-4da7-a873-f12f88af0081",
@@ -12534,7 +12561,7 @@
    "creator": "Thinking Machines",
    "first_seen": "2026-11-06",
    "intelligence_index": 30.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Inkling 2 Small",
    "observations": [
     [
@@ -12577,9 +12604,9 @@
    "open_weights": true,
    "release_date": "2026-11-05",
    "retired": false,
-   "speed_tps": 105.5,
-   "time_per_task": 1420.01,
-   "ttft": 1.14
+   "speed_tps": 104.8,
+   "time_per_task": 1429.74,
+   "ttft": 1.13
   },
   "inkling-high": {
    "aa_id": "ba83cb41-370c-4331-9e7e-3074d6cc66c4",
@@ -12592,7 +12619,7 @@
    "creator": "Thinking Machines",
    "first_seen": "2026-11-18",
    "intelligence_index": 11.0,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Inkling (High)",
    "observations": [
     [
@@ -12616,9 +12643,9 @@
    "open_weights": true,
    "release_date": "2026-07-15",
    "retired": false,
-   "speed_tps": 110.4,
-   "time_per_task": 216.1,
-   "ttft": 1.65
+   "speed_tps": 101.9,
+   "time_per_task": 234.16,
+   "ttft": 1.64
   },
   "inkling-small": {
    "capabilities": {
@@ -13197,7 +13224,7 @@
    "creator": "Kimi",
    "first_seen": "2026-10-27",
    "intelligence_index": 46.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Kimi K3.1 Pro",
    "observations": [
     [
@@ -13228,9 +13255,9 @@
    "open_weights": true,
    "release_date": "2026-10-23",
    "retired": false,
-   "speed_tps": 34.8,
-   "time_per_task": 2073.16,
-   "ttft": 3.61
+   "speed_tps": 34.1,
+   "time_per_task": 2120.4,
+   "ttft": 3.87
   },
   "kimi-k3-low": {
    "capabilities": {
@@ -13327,7 +13354,7 @@
    "creator": "Liquid AI",
    "first_seen": "2026-11-18",
    "intelligence_index": 6.0,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "LFM3-1.7B",
    "observations": [
     [
@@ -13357,9 +13384,9 @@
    "open_weights": true,
    "release_date": "2026-10-27",
    "retired": false,
-   "speed_tps": 342.9,
-   "time_per_task": 284.76,
-   "ttft": 0.37
+   "speed_tps": 342.8,
+   "time_per_task": 284.78,
+   "ttft": 0.38
   },
   "lfm3-vl-2b": {
    "aa_id": "2b17227e-a229-474f-a86d-0dacb76212ca",
@@ -13372,7 +13399,7 @@
    "creator": "Liquid AI",
    "first_seen": "2026-11-18",
    "intelligence_index": 1.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "LFM3-VL-2B",
    "observations": [
     [
@@ -13384,9 +13411,9 @@
    "open_weights": true,
    "release_date": "2026-10-27",
    "retired": false,
-   "speed_tps": 336.9,
-   "time_per_task": 121.32,
-   "ttft": 0.44
+   "speed_tps": 335.2,
+   "time_per_task": 121.93,
+   "ttft": 0.45
   },
   "ling-3-0-flash": {
    "capabilities": {
@@ -13504,7 +13531,7 @@
    "creator": "InclusionAI",
    "first_seen": "2026-10-22",
    "intelligence_index": 29.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Ling 3.1 Flash 1019",
    "observations": [
     [
@@ -14259,7 +14286,7 @@
    "creator": "Xiaomi",
    "first_seen": "2026-09-27",
    "intelligence_index": 26.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "MiMo-V2.6-Flash",
    "observations": [
     [
@@ -14338,9 +14365,9 @@
    "open_weights": true,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 38.1,
-   "time_per_task": 3463.07,
-   "ttft": 3.8
+   "speed_tps": 37.4,
+   "time_per_task": 3522.97,
+   "ttft": 3.77
   },
   "mimo-v2-6-pro": {
    "aa_id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -14354,7 +14381,7 @@
    "creator": "Xiaomi",
    "first_seen": "2026-09-21",
    "intelligence_index": 29.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "MiMo-V2.6-Pro",
    "observations": [
     [
@@ -14445,9 +14472,9 @@
    "open_weights": true,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 45.8,
-   "time_per_task": 2645.97,
-   "ttft": 4.13
+   "speed_tps": 48.0,
+   "time_per_task": 2522.67,
+   "ttft": 4.0
   },
   "minimax-m2-7": {
    "capabilities": {
@@ -14530,7 +14557,7 @@
    "creator": "MiniMax",
    "first_seen": "2026-08-19",
    "intelligence_index": 19.0,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "MiniMax-M3",
    "observations": [
     [
@@ -14636,7 +14663,7 @@
    "open_weights": true,
    "release_date": "2026-06-01",
    "retired": false,
-   "speed_tps": 94.6,
+   "speed_tps": 93.1,
    "time_history": [
     [
      "2026-07-07",
@@ -14679,8 +14706,8 @@
      254.49
     ]
    ],
-   "time_per_task": 971.71,
-   "ttft": 1.76
+   "time_per_task": 987.81,
+   "ttft": 1.5
   },
   "minimax-m3-1-flash": {
    "aa_id": "d49c8680-e29b-400e-9511-824f7ddebe07",
@@ -14695,7 +14722,7 @@
    "creator": "MiniMax",
    "first_seen": "2026-10-19",
    "intelligence_index": 29.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "MiniMax-M3.1-Flash",
    "observations": [
     [
@@ -14761,9 +14788,9 @@
    "open_weights": true,
    "release_date": "2026-10-19",
    "retired": false,
-   "speed_tps": 126.4,
-   "time_per_task": 1094.34,
-   "ttft": 1.48
+   "speed_tps": 120.6,
+   "time_per_task": 1147.84,
+   "ttft": 1.47
   },
   "ministral-3-14b": {
    "capabilities": {
@@ -15106,7 +15133,7 @@
    "creator": "Mistral",
    "first_seen": "2026-10-06",
    "intelligence_index": 26.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Mistral Large 4 (High)",
    "observations": [
     [
@@ -15189,9 +15216,9 @@
    "open_weights": true,
    "release_date": "2026-10-29",
    "retired": false,
-   "speed_tps": 92.3,
-   "time_per_task": 887.96,
-   "ttft": 3.07
+   "speed_tps": 91.3,
+   "time_per_task": 897.17,
+   "ttft": 3.33
   },
   "mistral-large-4-medium": {
    "aa_id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -15203,7 +15230,7 @@
    "creator": "Mistral",
    "first_seen": "2026-10-29",
    "intelligence_index": 23.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Mistral Large 4 (Medium)",
    "observations": [
     [
@@ -15239,9 +15266,9 @@
    "open_weights": true,
    "release_date": "2026-10-29",
    "retired": false,
-   "speed_tps": 82.7,
-   "time_per_task": 681.26,
-   "ttft": 4.36
+   "speed_tps": 83.4,
+   "time_per_task": 675.42,
+   "ttft": 4.8
   },
   "mistral-large-4-preview": {
    "capabilities": {
@@ -15377,7 +15404,7 @@
    "creator": "Mistral",
    "first_seen": "2026-08-19",
    "intelligence_index": 4.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Mistral Medium 3.5",
    "observations": [
     [
@@ -15417,7 +15444,7 @@
    "open_weights": true,
    "release_date": "2026-04-29",
    "retired": false,
-   "speed_tps": 131.3,
+   "speed_tps": 133.9,
    "time_history": [
     [
      "2026-07-07",
@@ -15500,8 +15527,8 @@
      175.48
     ]
    ],
-   "time_per_task": 301.04,
-   "ttft": 8.12
+   "time_per_task": 295.13,
+   "ttft": 8.17
   },
   "mistral-small-3-1": {
    "capabilities": {
@@ -15680,7 +15707,7 @@
    "creator": "Mistral",
    "first_seen": "2026-08-19",
    "intelligence_index": 4.3,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Mistral Small 4 (Reasoning)",
    "observations": [
     [
@@ -15727,7 +15754,7 @@
    "open_weights": true,
    "release_date": "2026-03-16",
    "retired": false,
-   "speed_tps": 146.0,
+   "speed_tps": 140.0,
    "time_history": [
     [
      "2026-07-12",
@@ -15742,8 +15769,8 @@
      99.4
     ]
    ],
-   "time_per_task": 98.6,
-   "ttft": 2.63
+   "time_per_task": 102.89,
+   "ttft": 2.94
   },
   "muse-ember": {
    "aa_id": "dbf63365-127f-41ee-9e51-81173adb3502",
@@ -15755,7 +15782,7 @@
    "creator": "Meta",
    "first_seen": "2026-11-09",
    "intelligence_index": 36.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Muse Ember (Max)",
    "observations": [
     [
@@ -15779,9 +15806,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 352.9,
-   "time_per_task": 239.38,
-   "ttft": 6.21
+   "speed_tps": 342.8,
+   "time_per_task": 246.44,
+   "ttft": 6.39
   },
   "muse-ember-xhigh": {
    "aa_id": "7a64ffc4-36c3-4369-981e-73abdd6ff5e2",
@@ -15793,7 +15820,7 @@
    "creator": "Meta",
    "first_seen": "2026-11-09",
    "intelligence_index": 34.2,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Muse Ember (Xhigh)",
    "observations": [
     [
@@ -15811,9 +15838,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 347.1,
-   "time_per_task": 208.46,
-   "ttft": 4.48
+   "speed_tps": 345.1,
+   "time_per_task": 209.66,
+   "ttft": 4.51
   },
   "muse-glimmer": {
    "aa_id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
@@ -15830,7 +15857,7 @@
    "creator": "Meta",
    "first_seen": "2026-08-19",
    "intelligence_index": 6.3,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Muse Glimmer (High)",
    "observations": [
     [
@@ -15946,15 +15973,15 @@
    "open_weights": true,
    "release_date": "2026-08-10",
    "retired": false,
-   "speed_tps": 93.1,
+   "speed_tps": 92.6,
    "time_history": [
     [
      "2026-08-12",
      122.56
     ]
    ],
-   "time_per_task": 280.0,
-   "ttft": 1.19
+   "time_per_task": 281.41,
+   "ttft": 1.2
   },
   "muse-spark-1-1": {
    "capabilities": {
@@ -16414,7 +16441,7 @@
    "creator": "Meta",
    "first_seen": "2026-10-16",
    "intelligence_index": 24.9,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Muse Spark Open (Xhigh)",
    "observations": [
     [
@@ -16487,9 +16514,9 @@
    "open_weights": true,
    "release_date": "2026-10-15",
    "retired": false,
-   "speed_tps": 202.8,
-   "time_per_task": 327.54,
-   "ttft": 1.08
+   "speed_tps": 200.2,
+   "time_per_task": 331.91,
+   "ttft": 1.02
   },
   "muse-wonder": {
    "aa_id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
@@ -16503,7 +16530,7 @@
    "creator": "Meta",
    "first_seen": "2026-10-13",
    "intelligence_index": 43.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Muse Wonder (Max)",
    "observations": [
     [
@@ -16582,9 +16609,9 @@
    "open_weights": false,
    "release_date": "2026-10-12",
    "retired": false,
-   "speed_tps": 80.9,
-   "time_per_task": 1187.23,
-   "ttft": 31.77
+   "speed_tps": 85.2,
+   "time_per_task": 1127.3,
+   "ttft": 28.57
   },
   "muse-wonder-high": {
    "aa_id": "38a98e3d-779b-49ec-b005-230a3a72088a",
@@ -16597,7 +16624,7 @@
    "creator": "Meta",
    "first_seen": "2026-11-06",
    "intelligence_index": 40.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Muse Wonder (High)",
    "observations": [
     [
@@ -16634,9 +16661,9 @@
    "open_weights": false,
    "release_date": "2026-10-12",
    "retired": false,
-   "speed_tps": 80.8,
-   "time_per_task": 840.91,
-   "ttft": 14.19
+   "speed_tps": 84.5,
+   "time_per_task": 804.17,
+   "ttft": 13.84
   },
   "nemotron-3-5-lightning": {
    "aa_id": "29976311-665a-4b2f-ac72-557c33e0758e",
@@ -16652,7 +16679,7 @@
    "creator": "NVIDIA",
    "first_seen": "2026-08-19",
    "intelligence_index": 5.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Nemotron 3.5 Lightning",
    "observations": [
     [
@@ -16740,14 +16767,14 @@
    "open_weights": true,
    "release_date": "2026-08-11",
    "retired": false,
-   "speed_tps": 302.5,
+   "speed_tps": 308.4,
    "time_history": [
     [
      "2026-08-12",
      94.72
     ]
    ],
-   "time_per_task": 214.99,
+   "time_per_task": 210.88,
    "ttft": 0.77
   },
   "nemotron-3-5-super-vl": {
@@ -16758,11 +16785,11 @@
     "knowledgework": 33.1,
     "longcontext": 69.0
    },
-   "cost_per_task": 0.545303,
+   "cost_per_task": 0.508822,
    "creator": "NVIDIA",
    "first_seen": "2026-10-16",
    "intelligence_index": 13.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Nemotron 3.5 Super VL",
    "observations": [
     [
@@ -16854,13 +16881,19 @@
      0.545303,
      13.6,
      236.25
+    ],
+    [
+     "2026-12-02",
+     0.508822,
+     13.6,
+     246.64
     ]
    ],
    "open_weights": true,
    "release_date": "2026-10-15",
    "retired": false,
-   "speed_tps": 331.7,
-   "time_per_task": 245.49,
+   "speed_tps": 330.2,
+   "time_per_task": 246.64,
    "ttft": 0.86
   },
   "nvidia-nemotron-3-nano-30b-a3b-reasoning": {
@@ -17130,7 +17163,7 @@
    "creator": "NVIDIA",
    "first_seen": "2026-08-19",
    "intelligence_index": 11.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
    "observations": [
     [
@@ -17271,7 +17304,7 @@
    "open_weights": true,
    "release_date": "2026-06-04",
    "retired": false,
-   "speed_tps": 189.4,
+   "speed_tps": 185.8,
    "time_history": [
     [
      "2026-07-07",
@@ -17338,8 +17371,8 @@
      193.71
     ]
    ],
-   "time_per_task": 271.75,
-   "ttft": 1.09
+   "time_per_task": 277.05,
+   "ttft": 1.12
   },
   "quasar-1-2-358b": {
    "aa_id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
@@ -17351,7 +17384,7 @@
    "creator": "Multiverse Computing",
    "first_seen": "2026-11-27",
    "intelligence_index": 23.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Quasar 1.2 358B (Max, Based on GLM-5.3)",
    "observations": [
     [
@@ -17364,9 +17397,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 141.1,
-   "time_per_task": 984.88,
-   "ttft": 2.44
+   "speed_tps": 138.3,
+   "time_per_task": 1004.93,
+   "ttft": 2.37
   },
   "quasar-438b": {
    "capabilities": {
@@ -18372,7 +18405,7 @@
    "creator": "Alibaba",
    "first_seen": "2026-08-21",
    "intelligence_index": 20.1,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Qwen3.8 27B (Xhigh)",
    "observations": [
     [
@@ -18475,15 +18508,15 @@
    "open_weights": true,
    "release_date": "2026-08-14",
    "retired": false,
-   "speed_tps": 67.9,
+   "speed_tps": 69.9,
    "time_history": [
     [
      "2026-08-30",
      849.47
     ]
    ],
-   "time_per_task": 1620.46,
-   "ttft": 4.96
+   "time_per_task": 1573.36,
+   "ttft": 4.61
   },
   "qwen3-8-27b-low": {
    "aa_id": "7e30585f-fad7-40df-a8cb-03c1d96df38a",
@@ -18500,7 +18533,7 @@
    "creator": "Alibaba",
    "first_seen": "2026-08-22",
    "intelligence_index": 15.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Qwen3.8 27B (Low)",
    "observations": [
     [
@@ -18563,15 +18596,15 @@
    "open_weights": true,
    "release_date": "2026-08-14",
    "retired": false,
-   "speed_tps": 68.4,
+   "speed_tps": 73.6,
    "time_history": [
     [
      "2026-09-01",
      504.06
     ]
    ],
-   "time_per_task": 1171.37,
-   "ttft": 4.97
+   "time_per_task": 1088.6,
+   "ttft": 5.01
   },
   "qwen3-8-27b-medium": {
    "aa_id": "6657d7de-a2a9-40bc-a32f-86e80ad63698",
@@ -18588,7 +18621,7 @@
    "creator": "Alibaba",
    "first_seen": "2026-08-22",
    "intelligence_index": 17.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Qwen3.8 27B (Medium)",
    "observations": [
     [
@@ -18652,15 +18685,15 @@
    "open_weights": true,
    "release_date": "2026-08-14",
    "retired": false,
-   "speed_tps": 64.9,
+   "speed_tps": 67.3,
    "time_history": [
     [
      "2026-09-01",
      601.35
     ]
    ],
-   "time_per_task": 1362.26,
-   "ttft": 5.04
+   "time_per_task": 1313.19,
+   "ttft": 4.59
   },
   "qwen3-8-27b-non-reasoning": {
    "aa_id": "353c92f3-2148-4c2d-9231-aa7e1322a1fd",
@@ -18677,7 +18710,7 @@
    "creator": "Alibaba",
    "first_seen": "2026-08-25",
    "intelligence_index": 10.0,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Qwen3.8 27B (Non-reasoning)",
    "observations": [
     [
@@ -18731,15 +18764,15 @@
    "open_weights": true,
    "release_date": "2026-08-14",
    "retired": false,
-   "speed_tps": 56.3,
+   "speed_tps": 55.6,
    "time_history": [
     [
      "2026-08-28",
      314.2
     ]
    ],
-   "time_per_task": 796.8,
-   "ttft": 4.71
+   "time_per_task": 806.63,
+   "ttft": 4.68
   },
   "qwen3-8-flash-next": {
    "aa_id": "9ac3908c-9eb2-44db-8c01-3ec7da6fc2ae",
@@ -18756,7 +18789,7 @@
    "creator": "Alibaba",
    "first_seen": "2026-08-28",
    "intelligence_index": 28.5,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Qwen3.8-Flash-Next",
    "observations": [
     [
@@ -18809,15 +18842,15 @@
    "open_weights": true,
    "release_date": "2026-08-26",
    "retired": false,
-   "speed_tps": 85.1,
+   "speed_tps": 85.3,
    "time_history": [
     [
      "2026-08-27",
      603.37
     ]
    ],
-   "time_per_task": 1737.57,
-   "ttft": 3.04
+   "time_per_task": 1734.65,
+   "ttft": 3.13
   },
   "qwen3-8-max": {
    "capabilities": {
@@ -19127,7 +19160,7 @@
    "creator": "Alibaba",
    "first_seen": "2026-11-18",
    "intelligence_index": 42.8,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Qwen4 Max",
    "observations": [
     [
@@ -19164,9 +19197,9 @@
    "open_weights": false,
    "release_date": "2026-11-16",
    "retired": false,
-   "speed_tps": 83.8,
-   "time_per_task": 1252.93,
-   "ttft": 6.1
+   "speed_tps": 86.6,
+   "time_per_task": 1211.42,
+   "ttft": 5.51
   },
   "reflection-beam": {
    "aa_id": "69468cce-7b5c-414a-b498-41df4c34df85",
@@ -19180,7 +19213,7 @@
    "creator": "Reflection",
    "first_seen": "2026-10-16",
    "intelligence_index": 17.7,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Beam 1.0",
    "observations": [
     [
@@ -19271,9 +19304,9 @@
    "open_weights": true,
    "release_date": "2026-10-16",
    "retired": false,
-   "speed_tps": 389.7,
-   "time_per_task": 87.86,
-   "ttft": 0.7
+   "speed_tps": 379.4,
+   "time_per_task": 90.25,
+   "ttft": 0.71
   },
   "ring-2-6-1t": {
    "capabilities": {
@@ -19473,7 +19506,7 @@
    "creator": "Upstage",
    "first_seen": "2026-08-19",
    "intelligence_index": 14.2,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Solar Pro 4",
    "observations": [
     [
@@ -19520,7 +19553,7 @@
    "open_weights": false,
    "release_date": "2026-08-06",
    "retired": false,
-   "speed_tps": 105.1,
+   "speed_tps": 100.9,
    "time_history": [
     [
      "2026-08-14",
@@ -19535,8 +19568,8 @@
      508.87
     ]
    ],
-   "time_per_task": 2963.66,
-   "ttft": 2.32
+   "time_per_task": 3086.99,
+   "ttft": 2.36
   },
   "step-3-7-flash": {
    "capabilities": {
@@ -19713,7 +19746,7 @@
    "creator": "StepFun",
    "first_seen": "2026-11-30",
    "intelligence_index": 40.4,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Step 5",
    "observations": [
     [
@@ -19726,9 +19759,9 @@
    "open_weights": false,
    "release_date": "2026-11-30",
    "retired": false,
-   "speed_tps": 109.1,
-   "time_per_task": 487.34,
-   "ttft": 2.5
+   "speed_tps": 107.3,
+   "time_per_task": 495.87,
+   "ttft": 2.55
   },
   "tencent-hy4": {
    "aa_id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
@@ -19740,7 +19773,7 @@
    "creator": "Tencent",
    "first_seen": "2026-11-05",
    "intelligence_index": 34.6,
-   "last_seen": "2026-12-01",
+   "last_seen": "2026-12-02",
    "name": "Tencent Hy4",
    "observations": [
     [
@@ -19753,9 +19786,9 @@
    "open_weights": true,
    "release_date": "2026-11-03",
    "retired": false,
-   "speed_tps": 101.8,
-   "time_per_task": 767.15,
-   "ttft": 2.79
+   "speed_tps": 100.2,
+   "time_per_task": 779.06,
+   "ttft": 2.8
   },
   "trinity-large-thinking": {
    "capabilities": {
@@ -19833,6 +19866,6 @@
    "ttft": 1.29
   }
  },
- "updated": "2026-12-01",
- "updated_at": "2026-12-01T16:02:57Z"
+ "updated": "2026-12-02",
+ "updated_at": "2026-12-02T15:07:11Z"
 }
