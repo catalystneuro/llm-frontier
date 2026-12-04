@@ -72,9 +72,9 @@
    "open_weights": false,
    "release_date": "2026-11-07",
    "retired": false,
-   "speed_tps": 141.3,
-   "time_per_task": 1966.63,
-   "ttft": 3.56
+   "speed_tps": 141.4,
+   "time_per_task": 1965.72,
+   "ttft": 3.52
   },
   "amazon-ergo": {
    "aa_id": "d17d37b6-218d-4933-a82e-02a44da5d142",
@@ -99,9 +99,9 @@
    "open_weights": true,
    "release_date": "2026-12-01",
    "retired": false,
-   "speed_tps": 296.9,
-   "time_per_task": 475.16,
-   "ttft": 16.19
+   "speed_tps": 300.8,
+   "time_per_task": 469.09,
+   "ttft": 16.26
   },
   "apodex-1-1": {
    "aa_id": "08242385-ee91-4de6-be7f-271a6d9780ce",
@@ -109,7 +109,7 @@
     "agentic": 28.2,
     "coding": 69.7,
     "knowledge": -27.9,
-    "knowledgework": 34.7,
+    "knowledgework": 34.9,
     "longcontext": 79.3,
     "multimodal": 79.2,
     "science": 86.4
@@ -158,9 +158,9 @@
    "open_weights": false,
    "release_date": "2026-08-30",
    "retired": false,
-   "speed_tps": 131.8,
-   "time_per_task": 876.71,
-   "ttft": 1.96
+   "speed_tps": 132.2,
+   "time_per_task": 873.85,
+   "ttft": 1.94
   },
   "celeris-1": {
    "capabilities": {
@@ -809,7 +809,7 @@
    "capabilities": {
     "agentic": 76.4,
     "knowledge": 66.8,
-    "knowledgework": 66.4,
+    "knowledgework": 66.5,
     "longcontext": 83.3
    },
    "cost_per_task": 26.538558,
@@ -834,16 +834,16 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 108.8,
-   "time_per_task": 2517.11,
-   "ttft": 200.28
+   "speed_tps": 108.4,
+   "time_per_task": 2525.29,
+   "ttft": 202.42
   },
   "claude-fable-5-2-high": {
    "aa_id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
    "capabilities": {
     "agentic": 71.4,
     "knowledge": 64.0,
-    "knowledgework": 60.9,
+    "knowledgework": 61.0,
     "longcontext": 83.3
    },
    "cost_per_task": 9.078415,
@@ -868,16 +868,16 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 108.5,
-   "time_per_task": 901.71,
-   "ttft": 23.99
+   "speed_tps": 107.9,
+   "time_per_task": 906.71,
+   "ttft": 24.37
   },
   "claude-fable-5-2-low": {
    "aa_id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
    "capabilities": {
     "agentic": 68.0,
     "knowledge": 62.9,
-    "knowledgework": 52.3,
+    "knowledgework": 52.4,
     "longcontext": 80.0
    },
    "cost_per_task": 3.097242,
@@ -896,16 +896,16 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 107.5,
-   "time_per_task": 333.52,
-   "ttft": 7.2
+   "speed_tps": 107.0,
+   "time_per_task": 335.04,
+   "ttft": 7.38
   },
   "claude-fable-5-2-medium": {
    "aa_id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
    "capabilities": {
     "agentic": 68.8,
     "knowledge": 63.5,
-    "knowledgework": 54.5,
+    "knowledgework": 54.8,
     "longcontext": 80.0
    },
    "cost_per_task": 3.802605,
@@ -930,16 +930,16 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 106.6,
-   "time_per_task": 404.51,
-   "ttft": 9.55
+   "speed_tps": 105.8,
+   "time_per_task": 407.73,
+   "ttft": 10.1
   },
   "claude-fable-5-2-xhigh": {
    "aa_id": "76942526-cc96-46b0-bc27-29561c53ed70",
    "capabilities": {
     "agentic": 74.2,
     "knowledge": 64.8,
-    "knowledgework": 62.6,
+    "knowledgework": 62.7,
     "longcontext": 82.7
    },
    "cost_per_task": 14.828588,
@@ -958,16 +958,16 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 106.5,
-   "time_per_task": 1520.36,
-   "ttft": 52.9
+   "speed_tps": 106.2,
+   "time_per_task": 1524.92,
+   "ttft": 55.49
   },
   "claude-haiku-5-5": {
    "aa_id": "7d064a11-6e78-4030-b535-cdf940615041",
    "capabilities": {
     "agentic": 35.4,
     "knowledge": 12.3,
-    "knowledgework": 56.4,
+    "knowledgework": 56.5,
     "longcontext": 82.7
    },
    "cost_per_task": 0.411007,
@@ -1005,16 +1005,16 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 247.6,
-   "time_per_task": 912.72,
-   "ttft": 178.3
+   "speed_tps": 247.5,
+   "time_per_task": 912.97,
+   "ttft": 176.4
   },
   "claude-haiku-5-5-high": {
    "aa_id": "20829974-af06-497e-9f42-77fb958d43b9",
    "capabilities": {
     "agentic": 33.7,
     "knowledge": 5.3,
-    "knowledgework": 46.2,
+    "knowledgework": 46.4,
     "longcontext": 77.3
    },
    "cost_per_task": 0.15856,
@@ -1058,16 +1058,16 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 217.4,
-   "time_per_task": 405.12,
-   "ttft": 17.46
+   "speed_tps": 217.2,
+   "time_per_task": 405.5,
+   "ttft": 17.55
   },
   "claude-haiku-5-5-low": {
    "aa_id": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
    "capabilities": {
     "agentic": 22.9,
     "knowledge": 2.2,
-    "knowledgework": 31.5,
+    "knowledgework": 31.7,
     "longcontext": 72.0
    },
    "cost_per_task": 0.043758,
@@ -1107,14 +1107,14 @@
    "retired": false,
    "speed_tps": 205.8,
    "time_per_task": 136.83,
-   "ttft": 5.63
+   "ttft": 5.66
   },
   "claude-haiku-5-5-medium": {
    "aa_id": "af26fff4-8120-41be-a5f0-86aaea023f20",
    "capabilities": {
     "agentic": 28.6,
     "knowledge": 4.2,
-    "knowledgework": 39.1,
+    "knowledgework": 39.3,
     "longcontext": 77.3
    },
    "cost_per_task": 0.091765,
@@ -1146,9 +1146,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 212.4,
-   "time_per_task": 251.12,
-   "ttft": 8.9
+   "speed_tps": 211.3,
+   "time_per_task": 252.45,
+   "ttft": 8.8
   },
   "claude-haiku-5-5-xhigh": {
    "aa_id": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
@@ -1193,9 +1193,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 228.3,
-   "time_per_task": 596.59,
-   "ttft": 43.38
+   "speed_tps": 227.9,
+   "time_per_task": 597.47,
+   "ttft": 44.02
   },
   "claude-opus-4-7": {
    "capabilities": {
@@ -1398,16 +1398,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 113.6,
-   "time_per_task": 1526.27,
-   "ttft": 314.24
+   "speed_tps": 113.2,
+   "time_per_task": 1530.79,
+   "ttft": 320.33
   },
   "claude-opus-5-5-high": {
    "aa_id": "f314eade-2232-44bf-a3ab-9b326bc67de6",
    "capabilities": {
     "agentic": 63.2,
     "knowledge": 42.4,
-    "knowledgework": 60.4,
+    "knowledgework": 60.5,
     "longcontext": 82.7,
     "multimodal": 85.8
    },
@@ -1445,16 +1445,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 106.1,
-   "time_per_task": 566.24,
-   "ttft": 20.64
+   "speed_tps": 106.0,
+   "time_per_task": 566.87,
+   "ttft": 20.5
   },
   "claude-opus-5-5-low": {
    "aa_id": "4416ca93-fde6-4b7b-abbc-3a6be109cc3d",
    "capabilities": {
     "agentic": 52.9,
     "knowledge": 39.0,
-    "knowledgework": 36.9,
+    "knowledgework": 37.1,
     "longcontext": 80.7,
     "multimodal": 84.7
    },
@@ -1492,16 +1492,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 107.4,
-   "time_per_task": 177.43,
-   "ttft": 4.3
+   "speed_tps": 106.6,
+   "time_per_task": 178.85,
+   "ttft": 4.59
   },
   "claude-opus-5-5-medium": {
    "aa_id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
    "capabilities": {
     "agentic": 61.2,
     "knowledge": 39.8,
-    "knowledgework": 54.5,
+    "knowledgework": 54.6,
     "longcontext": 84.3,
     "multimodal": 85.7
    },
@@ -1545,16 +1545,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 107.0,
-   "time_per_task": 409.67,
-   "ttft": 13.48
+   "speed_tps": 106.5,
+   "time_per_task": 411.56,
+   "ttft": 14.19
   },
   "claude-opus-5-5-xhigh": {
    "aa_id": "df5bf99d-d228-4715-b41b-19ca86118777",
    "capabilities": {
     "agentic": 65.0,
     "knowledge": 43.1,
-    "knowledgework": 66.8,
+    "knowledgework": 66.9,
     "longcontext": 84.7,
     "multimodal": 86.6
    },
@@ -1598,9 +1598,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 107.4,
-   "time_per_task": 962.56,
-   "ttft": 61.89
+   "speed_tps": 107.1,
+   "time_per_task": 965.52,
+   "ttft": 64.71
   },
   "claude-opus-5-high": {
    "capabilities": {
@@ -2083,9 +2083,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 149.6,
-   "time_per_task": 1907.71,
-   "ttft": 220.38
+   "speed_tps": 149.3,
+   "time_per_task": 1910.87,
+   "ttft": 223.12
   },
   "claude-sonnet-5-5-high": {
    "aa_id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
@@ -2142,16 +2142,16 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 133.4,
-   "time_per_task": 438.1,
-   "ttft": 9.24
+   "speed_tps": 132.8,
+   "time_per_task": 440.07,
+   "ttft": 8.72
   },
   "claude-sonnet-5-5-low": {
    "aa_id": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
    "capabilities": {
     "agentic": 49.4,
     "knowledge": 20.3,
-    "knowledgework": 34.1,
+    "knowledgework": 34.3,
     "longcontext": 76.0
    },
    "cost_per_task": 0.511342,
@@ -2195,16 +2195,16 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 135.1,
-   "time_per_task": 154.41,
-   "ttft": 3.12
+   "speed_tps": 134.6,
+   "time_per_task": 154.97,
+   "ttft": 2.79
   },
   "claude-sonnet-5-5-medium": {
    "aa_id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
    "capabilities": {
     "agentic": 54.9,
     "knowledge": 18.6,
-    "knowledgework": 41.3,
+    "knowledgework": 41.5,
     "longcontext": 76.3
    },
    "cost_per_task": 0.780656,
@@ -2260,16 +2260,16 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 133.3,
-   "time_per_task": 230.58,
-   "ttft": 4.4
+   "speed_tps": 133.1,
+   "time_per_task": 230.98,
+   "ttft": 4.28
   },
   "claude-sonnet-5-5-xhigh": {
    "aa_id": "975aeaef-50bd-4a65-9c73-f1015adcd4d4",
    "capabilities": {
     "agentic": 65.5,
     "knowledge": 20.6,
-    "knowledgework": 62.1,
+    "knowledgework": 62.2,
     "longcontext": 79.7
    },
    "cost_per_task": 4.091985,
@@ -2325,9 +2325,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 137.9,
-   "time_per_task": 885.98,
-   "ttft": 25.56
+   "speed_tps": 137.6,
+   "time_per_task": 888.19,
+   "ttft": 26.06
   },
   "claude-sonnet-5-high": {
    "capabilities": {
@@ -2759,8 +2759,8 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 159.1,
-   "time_per_task": 873.67,
+   "speed_tps": 159.4,
+   "time_per_task": 871.85,
    "ttft": 0.91
   },
   "deepseek-v4-1-flash-1017-high": {
@@ -2805,16 +2805,16 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 164.1,
-   "time_per_task": 672.85,
-   "ttft": 1.08
+   "speed_tps": 164.4,
+   "time_per_task": 671.53,
+   "ttft": 1.06
   },
   "deepseek-v4-1-flash-1017-non-reasoning": {
    "aa_id": "5720fd2f-873a-4765-8640-a153b38bd64d",
    "capabilities": {
     "agentic": 48.8,
     "knowledge": 2.1,
-    "knowledgework": 40.8,
+    "knowledgework": 41.0,
     "longcontext": 57.3,
     "multimodal": 69.2
    },
@@ -2841,9 +2841,9 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 159.0,
-   "time_per_task": 410.94,
-   "ttft": 0.93
+   "speed_tps": 158.5,
+   "time_per_task": 412.25,
+   "ttft": 0.92
   },
   "deepseek-v4-1-flash-non-reasoning": {
    "capabilities": {
@@ -3209,7 +3209,7 @@
     "agentic": 56.7,
     "coding": 78.7,
     "knowledge": -6.4,
-    "knowledgework": 47.8,
+    "knowledgework": 48.0,
     "longcontext": 80.3,
     "science": 92.8
    },
@@ -3321,7 +3321,7 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 75.0,
+   "speed_tps": 74.1,
    "time_history": [
     [
      "2026-08-13",
@@ -3340,8 +3340,8 @@
      370.54
     ]
    ],
-   "time_per_task": 1316.77,
-   "ttft": 2.67
+   "time_per_task": 1331.83,
+   "ttft": 2.65
   },
   "deepseek-v4-pro-0424": {
    "capabilities": {
@@ -3494,7 +3494,7 @@
    "capabilities": {
     "agentic": 46.2,
     "knowledge": -6.5,
-    "knowledgework": 41.7,
+    "knowledgework": 41.8,
     "longcontext": 79.3
    },
    "cost_per_task": 0.848531,
@@ -3526,16 +3526,16 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 74.0,
-   "time_per_task": 949.91,
-   "ttft": 2.34
+   "speed_tps": 73.3,
+   "time_per_task": 959.36,
+   "ttft": 2.38
   },
   "deepseek-v4-pro-non-reasoning": {
    "aa_id": "d4f5b250-be37-4801-85e6-32fda4179337",
    "capabilities": {
     "agentic": 34.9,
     "knowledge": -19.1,
-    "knowledgework": 28.3,
+    "knowledgework": 28.4,
     "longcontext": 50.7
    },
    "cost_per_task": 0.976988,
@@ -3621,16 +3621,16 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 72.8,
-   "time_per_task": 982.89,
-   "ttft": 2.04
+   "speed_tps": 72.5,
+   "time_per_task": 986.82,
+   "ttft": 1.96
   },
   "ernie-5-5-flash": {
    "aa_id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
    "capabilities": {
     "agentic": 70.6,
     "knowledge": 5.8,
-    "knowledgework": 59.4
+    "knowledgework": 59.6
    },
    "cost_per_task": 1.143215,
    "creator": "Baidu",
@@ -3655,9 +3655,9 @@
    "open_weights": true,
    "release_date": "2026-11-23",
    "retired": false,
-   "speed_tps": 148.5,
-   "time_per_task": 928.79,
-   "ttft": 8.95
+   "speed_tps": 150.3,
+   "time_per_task": 917.4,
+   "ttft": 7.79
   },
   "gemini-2-5-pro": {
    "capabilities": {
@@ -3984,7 +3984,7 @@
     "agentic": 25.0,
     "coding": 53.6,
     "knowledge": 6.9,
-    "knowledgework": 24.7,
+    "knowledgework": 24.9,
     "longcontext": 76.0,
     "multimodal": 79.0,
     "science": 83.8
@@ -4051,7 +4051,7 @@
    "open_weights": false,
    "release_date": "2026-07-21",
    "retired": false,
-   "speed_tps": 314.9,
+   "speed_tps": 312.4,
    "time_history": [
     [
      "2026-07-21",
@@ -4066,8 +4066,8 @@
      42.77
     ]
    ],
-   "time_per_task": 96.21,
-   "ttft": 4.64
+   "time_per_task": 96.99,
+   "ttft": 4.57
   },
   "gemini-3-6-flash": {
    "capabilities": {
@@ -4462,7 +4462,7 @@
    "capabilities": {
     "agentic": 77.5,
     "knowledge": 46.1,
-    "knowledgework": 56.7,
+    "knowledgework": 56.8,
     "longcontext": 79.7
    },
    "cost_per_task": 7.061649,
@@ -4529,16 +4529,16 @@
    "open_weights": false,
    "release_date": "2026-09-30",
    "retired": false,
-   "speed_tps": 77.5,
-   "time_per_task": 1501.86,
-   "ttft": 31.15
+   "speed_tps": 77.9,
+   "time_per_task": 1493.86,
+   "ttft": 33.11
   },
   "gemini-4-argon-medium": {
    "aa_id": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
    "capabilities": {
     "agentic": 75.8,
     "knowledge": 41.1,
-    "knowledgework": 53.9,
+    "knowledgework": 54.1,
     "longcontext": 78.3,
     "multimodal": 88.3
    },
@@ -4570,9 +4570,9 @@
    "open_weights": false,
    "release_date": "2026-09-30",
    "retired": false,
-   "speed_tps": 70.4,
-   "time_per_task": 1426.73,
-   "ttft": 8.17
+   "speed_tps": 71.1,
+   "time_per_task": 1412.67,
+   "ttft": 8.62
   },
   "gemini-4-carbon": {
    "aa_id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
@@ -4645,9 +4645,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 52.1,
-   "time_per_task": 2354.42,
-   "ttft": 89.28
+   "speed_tps": 53.5,
+   "time_per_task": 2295.98,
+   "ttft": 86.61
   },
   "gemini-4-carbon-low": {
    "aa_id": "b3866703-a9f7-4ea2-8f3f-b361c90aaf0e",
@@ -4713,9 +4713,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 46.5,
-   "time_per_task": 1853.58,
-   "ttft": 9.95
+   "speed_tps": 46.9,
+   "time_per_task": 1836.94,
+   "ttft": 9.79
   },
   "gemini-4-carbon-medium": {
    "aa_id": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
@@ -4782,9 +4782,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 52.3,
-   "time_per_task": 1970.18,
-   "ttft": 27.16
+   "speed_tps": 52.8,
+   "time_per_task": 1949.28,
+   "ttft": 30.09
   },
   "gemini-4-hydrogen": {
    "aa_id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
@@ -4821,9 +4821,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 165.2,
-   "time_per_task": 934.57,
-   "ttft": 43.86
+   "speed_tps": 165.0,
+   "time_per_task": 935.86,
+   "ttft": 44.56
   },
   "gemini-4-hydrogen-high": {
    "aa_id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
@@ -4854,9 +4854,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 158.7,
-   "time_per_task": 535.46,
-   "ttft": 17.84
+   "speed_tps": 157.0,
+   "time_per_task": 541.17,
+   "ttft": 17.74
   },
   "gemini-4-hydrogen-low": {
    "aa_id": "88c68c50-03c1-458a-9292-bd398c27adc5",
@@ -4893,9 +4893,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 148.9,
-   "time_per_task": 94.54,
-   "ttft": 7.33
+   "speed_tps": 147.8,
+   "time_per_task": 95.21,
+   "ttft": 7.2
   },
   "gemini-4-hydrogen-medium": {
    "aa_id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
@@ -4926,9 +4926,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 165.6,
-   "time_per_task": 237.57,
-   "ttft": 11.1
+   "speed_tps": 165.1,
+   "time_per_task": 238.35,
+   "ttft": 11.38
   },
   "gemini-4-neon": {
    "aa_id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -4965,9 +4965,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 89.5,
-   "time_per_task": 1582.62,
-   "ttft": 58.78
+   "speed_tps": 89.7,
+   "time_per_task": 1579.78,
+   "ttft": 60.79
   },
   "gemini-4-neon-high": {
    "aa_id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -4998,9 +4998,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 97.3,
-   "time_per_task": 926.62,
-   "ttft": 31.49
+   "speed_tps": 96.4,
+   "time_per_task": 935.57,
+   "ttft": 31.38
   },
   "gemini-4-neon-low": {
    "aa_id": "09fea5f5-7217-452d-b693-fcca01e07bdf",
@@ -5031,9 +5031,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 92.6,
-   "time_per_task": 234.73,
-   "ttft": 17.66
+   "speed_tps": 92.0,
+   "time_per_task": 236.25,
+   "ttft": 17.79
   },
   "gemini-4-neon-medium": {
    "aa_id": "2ba1a8f6-e052-4a33-b178-4db1e86157e4",
@@ -5058,9 +5058,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 95.5,
-   "time_per_task": 523.34,
-   "ttft": 25.73
+   "speed_tps": 94.5,
+   "time_per_task": 529.31,
+   "ttft": 25.86
   },
   "gemma-4-26b-a4b": {
    "aa_id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
@@ -5069,7 +5069,7 @@
     "coding": 39.0,
     "instruction": 72.4,
     "knowledge": -52.0,
-    "knowledgework": 3.6,
+    "knowledgework": 3.8,
     "longcontext": 65.7,
     "multimodal": 69.2,
     "science": 79.2
@@ -5102,8 +5102,8 @@
    "open_weights": true,
    "release_date": "2026-04-02",
    "retired": false,
-   "speed_tps": 109.2,
-   "time_per_task": 1043.54,
+   "speed_tps": 111.6,
+   "time_per_task": 1020.42,
    "ttft": 1.16
   },
   "gemma-4-31b-non-reasoning": {
@@ -5715,7 +5715,7 @@
    ],
    "open_weights": true,
    "release_date": "2026-08-18",
-   "retired": false,
+   "retired": true,
    "speed_tps": 83.9,
    "time_history": [
     [
@@ -5736,7 +5736,7 @@
     "agentic": 60.4,
     "coding": 84.3,
     "knowledge": 0.7,
-    "knowledgework": 57.5,
+    "knowledgework": 57.6,
     "longcontext": 80.0,
     "science": 91.2
    },
@@ -5851,9 +5851,9 @@
    "open_weights": true,
    "release_date": "2026-08-26",
    "retired": false,
-   "speed_tps": 53.1,
-   "time_per_task": 2529.56,
-   "ttft": 2.59
+   "speed_tps": 52.8,
+   "time_per_task": 2543.14,
+   "ttft": 2.52
   },
   "glm-5-3-low": {
    "aa_id": "cc1e488b-8ba4-464d-875d-690166b15ad3",
@@ -5951,7 +5951,7 @@
    ],
    "open_weights": true,
    "release_date": "2026-08-18",
-   "retired": false,
+   "retired": true,
    "speed_tps": 74.0,
    "time_per_task": 702.57,
    "ttft": 1.97
@@ -5980,9 +5980,9 @@
    "open_weights": false,
    "release_date": "2026-12-02",
    "retired": false,
-   "speed_tps": 87.4,
-   "time_per_task": 908.4,
-   "ttft": 2.21
+   "speed_tps": 83.2,
+   "time_per_task": 954.38,
+   "ttft": 2.44
   },
   "gpt-4-1-mini": {
    "capabilities": {
@@ -8877,16 +8877,16 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 52.3,
-   "time_per_task": 1145.62,
-   "ttft": 221.48
+   "speed_tps": 51.3,
+   "time_per_task": 1168.41,
+   "ttft": 232.52
   },
   "gpt-6-1-terra-high": {
    "aa_id": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
    "capabilities": {
     "agentic": 58.5,
     "knowledge": 27.8,
-    "knowledgework": 42.7,
+    "knowledgework": 42.8,
     "longcontext": 82.3,
     "multimodal": 83.8
    },
@@ -8937,16 +8937,16 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 48.4,
-   "time_per_task": 345.72,
-   "ttft": 14.71
+   "speed_tps": 48.8,
+   "time_per_task": 343.18,
+   "ttft": 15.01
   },
   "gpt-6-1-terra-low": {
    "aa_id": "c955b262-a17f-4f1a-b097-6860b866295b",
    "capabilities": {
     "agentic": 56.2,
     "knowledge": 22.9,
-    "knowledgework": 35.2,
+    "knowledgework": 35.4,
     "longcontext": 81.0,
     "multimodal": 82.5
    },
@@ -8985,16 +8985,16 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 49.8,
-   "time_per_task": 88.82,
-   "ttft": 3.79
+   "speed_tps": 49.7,
+   "time_per_task": 88.98,
+   "ttft": 3.72
   },
   "gpt-6-1-terra-medium": {
    "aa_id": "c441e158-a87d-4116-911b-93325e4b4f1c",
    "capabilities": {
     "agentic": 57.8,
     "knowledge": 26.6,
-    "knowledgework": 41.2,
+    "knowledgework": 41.3,
     "longcontext": 80.7,
     "multimodal": 82.8
    },
@@ -9045,16 +9045,16 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 53.6,
-   "time_per_task": 202.9,
-   "ttft": 5.89
+   "speed_tps": 52.9,
+   "time_per_task": 205.58,
+   "ttft": 5.98
   },
   "gpt-6-1-terra-non-reasoning": {
    "aa_id": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
    "capabilities": {
     "agentic": 51.0,
     "knowledge": -5.0,
-    "knowledgework": 39.3,
+    "knowledgework": 39.5,
     "longcontext": 67.7,
     "multimodal": 76.0
    },
@@ -9093,16 +9093,16 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 51.9,
-   "time_per_task": 182.84,
-   "ttft": 2.5
+   "speed_tps": 52.2,
+   "time_per_task": 181.62,
+   "ttft": 2.49
   },
   "gpt-6-1-terra-xhigh": {
    "aa_id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
    "capabilities": {
     "agentic": 59.9,
     "knowledge": 28.9,
-    "knowledgework": 45.8,
+    "knowledgework": 45.9,
     "longcontext": 81.7,
     "multimodal": 83.8
    },
@@ -9136,14 +9136,20 @@
      0.400689,
      45.3,
      423.07
+    ],
+    [
+     "2026-12-04",
+     0.400689,
+     45.3,
+     513.82
     ]
    ],
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 51.8,
-   "time_per_task": 505.61,
-   "ttft": 43.44
+   "speed_tps": 51.0,
+   "time_per_task": 513.82,
+   "ttft": 44.05
   },
   "gpt-6-2-astra": {
    "aa_id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
@@ -9188,9 +9194,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 37.2,
-   "time_per_task": 1102.88,
-   "ttft": 184.37
+   "speed_tps": 37.4,
+   "time_per_task": 1096.34,
+   "ttft": 192.92
   },
   "gpt-6-2-astra-high": {
    "aa_id": "fe959a7a-944c-4ba8-8e41-349712599b39",
@@ -9234,9 +9240,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 37.1,
-   "time_per_task": 480.02,
-   "ttft": 17.37
+   "speed_tps": 36.9,
+   "time_per_task": 483.48,
+   "ttft": 19.49
   },
   "gpt-6-2-astra-low": {
    "aa_id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
@@ -9274,9 +9280,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 34.7,
-   "time_per_task": 150.21,
-   "ttft": 3.02
+   "speed_tps": 34.5,
+   "time_per_task": 151.26,
+   "ttft": 3.0
   },
   "gpt-6-2-astra-medium": {
    "aa_id": "8cec011f-c959-4726-8668-2ee2409a6bca",
@@ -9314,9 +9320,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 38.3,
-   "time_per_task": 343.39,
-   "ttft": 3.79
+   "speed_tps": 38.0,
+   "time_per_task": 346.78,
+   "ttft": 4.23
   },
   "gpt-6-2-astra-xhigh": {
    "aa_id": "592572d5-f789-4106-abbc-fadf2206d10b",
@@ -9360,9 +9366,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 35.9,
-   "time_per_task": 618.85,
-   "ttft": 45.52
+   "speed_tps": 35.5,
+   "time_per_task": 626.29,
+   "ttft": 52.72
   },
   "gpt-6-2-sol": {
    "aa_id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
@@ -9400,9 +9406,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 55.3,
-   "time_per_task": 729.51,
-   "ttft": 113.99
+   "speed_tps": 53.4,
+   "time_per_task": 755.68,
+   "ttft": 124.89
   },
   "gpt-6-2-sol-high": {
    "aa_id": "cd85e412-c43f-4535-bf8e-5ba113d97ca3",
@@ -9446,8 +9452,8 @@
    "release_date": "2026-11-17",
    "retired": false,
    "speed_tps": 51.3,
-   "time_per_task": 393.33,
-   "ttft": 14.85
+   "time_per_task": 392.95,
+   "ttft": 15.76
   },
   "gpt-6-2-sol-low": {
    "aa_id": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
@@ -9484,9 +9490,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 49.1,
-   "time_per_task": 121.68,
-   "ttft": 2.44
+   "speed_tps": 50.0,
+   "time_per_task": 119.56,
+   "ttft": 2.37
   },
   "gpt-6-2-sol-medium": {
    "aa_id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
@@ -9517,9 +9523,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 54.2,
-   "time_per_task": 251.75,
-   "ttft": 4.22
+   "speed_tps": 53.1,
+   "time_per_task": 257.05,
+   "ttft": 4.29
   },
   "gpt-6-2-sol-xhigh": {
    "aa_id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
@@ -9556,9 +9562,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 53.8,
-   "time_per_task": 452.17,
-   "ttft": 52.86
+   "speed_tps": 53.0,
+   "time_per_task": 458.75,
+   "ttft": 56.73
   },
   "gpt-6-astra": {
    "capabilities": {
@@ -10060,7 +10066,7 @@
    "capabilities": {
     "agentic": 53.2,
     "knowledge": -8.3,
-    "knowledgework": 47.2,
+    "knowledgework": 47.3,
     "longcontext": 83.3,
     "multimodal": 79.7
    },
@@ -10110,16 +10116,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 139.0,
-   "time_per_task": 541.65,
-   "ttft": 51.84
+   "speed_tps": 140.4,
+   "time_per_task": 536.42,
+   "ttft": 51.6
   },
   "gpt-6-luna-high": {
    "aa_id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
    "capabilities": {
     "agentic": 47.8,
     "knowledge": -12.8,
-    "knowledgework": 42.5,
+    "knowledgework": 42.7,
     "longcontext": 79.3,
     "multimodal": 77.5
    },
@@ -10181,16 +10187,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 125.3,
-   "time_per_task": 262.13,
-   "ttft": 7.82
+   "speed_tps": 126.0,
+   "time_per_task": 260.71,
+   "ttft": 7.88
   },
   "gpt-6-luna-low": {
    "aa_id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
    "capabilities": {
     "agentic": 12.0,
     "knowledge": -18.1,
-    "knowledgework": 27.0,
+    "knowledgework": 27.2,
     "longcontext": 74.0,
     "multimodal": 76.0
    },
@@ -10240,16 +10246,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 110.4,
-   "time_per_task": 29.86,
-   "ttft": 2.19
+   "speed_tps": 111.1,
+   "time_per_task": 29.67,
+   "ttft": 2.17
   },
   "gpt-6-luna-medium": {
    "aa_id": "36667da0-9222-4967-adbb-f7efa15ad213",
    "capabilities": {
     "agentic": 40.5,
     "knowledge": -13.6,
-    "knowledgework": 38.5,
+    "knowledgework": 38.7,
     "longcontext": 78.3,
     "multimodal": 77.9
    },
@@ -10307,16 +10313,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 124.8,
-   "time_per_task": 158.87,
-   "ttft": 4.44
+   "speed_tps": 125.5,
+   "time_per_task": 157.92,
+   "ttft": 4.52
   },
   "gpt-6-luna-non-reasoning": {
    "aa_id": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
    "capabilities": {
     "agentic": 9.1,
     "knowledge": -25.8,
-    "knowledgework": 27.6,
+    "knowledgework": 27.8,
     "longcontext": 39.7,
     "multimodal": 62.1
    },
@@ -10384,16 +10390,16 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 103.5,
-   "time_per_task": 97.19,
-   "ttft": 1.38
+   "speed_tps": 103.6,
+   "time_per_task": 97.08,
+   "ttft": 1.35
   },
   "gpt-6-luna-xhigh": {
    "aa_id": "19813eb2-460a-475c-af65-810bb8660fec",
    "capabilities": {
     "agentic": 47.8,
     "knowledge": -13.0,
-    "knowledgework": 43.7,
+    "knowledgework": 43.9,
     "longcontext": 80.0,
     "multimodal": 79.7
    },
@@ -10449,9 +10455,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 130.0,
-   "time_per_task": 337.66,
-   "ttft": 13.83
+   "speed_tps": 131.4,
+   "time_per_task": 333.98,
+   "ttft": 13.64
   },
   "gpt-6-sol": {
    "capabilities": {
@@ -10860,7 +10866,7 @@
     "coding": 26.2,
     "instruction": 69.0,
     "knowledge": -46.4,
-    "knowledgework": 5.8,
+    "knowledgework": 5.9,
     "longcontext": 52.0,
     "science": 78.2
    },
@@ -10938,7 +10944,7 @@
    "open_weights": true,
    "release_date": "2025-08-05",
    "retired": false,
-   "speed_tps": 170.5,
+   "speed_tps": 174.7,
    "time_history": [
     [
      "2026-07-07",
@@ -10973,8 +10979,8 @@
      196.63
     ]
    ],
-   "time_per_task": 430.92,
-   "ttft": 1.26
+   "time_per_task": 420.59,
+   "ttft": 1.25
   },
   "gpt-oss-120b-low": {
    "capabilities": {
@@ -12092,7 +12098,7 @@
    "capabilities": {
     "agentic": 65.6,
     "knowledge": 31.2,
-    "knowledgework": 60.8,
+    "knowledgework": 61.0,
     "longcontext": 76.7
    },
    "cost_per_task": 7.771539,
@@ -12142,16 +12148,16 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 86.2,
-   "time_per_task": 1212.18,
-   "ttft": 42.86
+   "speed_tps": 84.2,
+   "time_per_task": 1241.38,
+   "ttft": 44.07
   },
   "grok-4-7-high": {
    "aa_id": "272f5f03-aea9-4675-a244-2b753b618cdf",
    "capabilities": {
     "agentic": 63.5,
     "knowledge": 30.0,
-    "knowledgework": 60.9,
+    "knowledgework": 61.0,
     "longcontext": 77.0
    },
    "cost_per_task": 6.183596,
@@ -12243,16 +12249,16 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 88.2,
-   "time_per_task": 1010.37,
-   "ttft": 30.01
+   "speed_tps": 87.1,
+   "time_per_task": 1023.67,
+   "ttft": 32.09
   },
   "grok-4-7-low": {
    "aa_id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
    "capabilities": {
     "agentic": 56.7,
     "knowledge": 27.4,
-    "knowledgework": 54.3,
+    "knowledgework": 54.5,
     "longcontext": 80.0,
     "multimodal": 78.2
    },
@@ -12309,9 +12315,9 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 86.3,
-   "time_per_task": 494.61,
-   "ttft": 9.35
+   "speed_tps": 84.3,
+   "time_per_task": 505.97,
+   "ttft": 9.29
   },
   "grok-build-0-1-06-16": {
    "capabilities": {
@@ -12480,7 +12486,7 @@
     "agentic": 5.0,
     "coding": 55.1,
     "knowledge": -1.5,
-    "knowledgework": 29.0,
+    "knowledgework": 29.2,
     "longcontext": 77.3,
     "multimodal": 73.5,
     "science": 87.2
@@ -12565,7 +12571,7 @@
    "open_weights": true,
    "release_date": "2026-07-15",
    "retired": false,
-   "speed_tps": 106.3,
+   "speed_tps": 104.2,
    "time_history": [
     [
      "2026-08-01",
@@ -12588,8 +12594,8 @@
      333.1
     ]
    ],
-   "time_per_task": 482.19,
-   "ttft": 1.41
+   "time_per_task": 492.09,
+   "ttft": 1.43
   },
   "inkling-2-mini": {
    "aa_id": "da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402",
@@ -12627,9 +12633,9 @@
    "open_weights": true,
    "release_date": "2026-11-20",
    "retired": false,
-   "speed_tps": 152.5,
-   "time_per_task": 995.45,
-   "ttft": 2.18
+   "speed_tps": 151.6,
+   "time_per_task": 1001.18,
+   "ttft": 2.14
   },
   "inkling-2-small": {
    "aa_id": "e2ed7885-d46b-4da7-a873-f12f88af0081",
@@ -12688,9 +12694,9 @@
    "open_weights": true,
    "release_date": "2026-11-05",
    "retired": false,
-   "speed_tps": 106.6,
-   "time_per_task": 1405.15,
-   "ttft": 1.14
+   "speed_tps": 105.8,
+   "time_per_task": 1416.16,
+   "ttft": 1.09
   },
   "inkling-high": {
    "aa_id": "ba83cb41-370c-4331-9e7e-3074d6cc66c4",
@@ -12727,8 +12733,8 @@
    "open_weights": true,
    "release_date": "2026-07-15",
    "retired": false,
-   "speed_tps": 98.0,
-   "time_per_task": 243.39,
+   "speed_tps": 100.0,
+   "time_per_task": 238.58,
    "ttft": 1.64
   },
   "inkling-small": {
@@ -13339,9 +13345,9 @@
    "open_weights": true,
    "release_date": "2026-10-23",
    "retired": false,
-   "speed_tps": 31.6,
-   "time_per_task": 2283.42,
-   "ttft": 4.08
+   "speed_tps": 31.2,
+   "time_per_task": 2314.06,
+   "ttft": 3.97
   },
   "kimi-k3-low": {
    "capabilities": {
@@ -13468,9 +13474,9 @@
    "open_weights": true,
    "release_date": "2026-10-27",
    "retired": false,
-   "speed_tps": 314.3,
-   "time_per_task": 310.68,
-   "ttft": 0.46
+   "speed_tps": 309.8,
+   "time_per_task": 315.14,
+   "ttft": 0.47
   },
   "lfm3-vl-2b": {
    "aa_id": "2b17227e-a229-474f-a86d-0dacb76212ca",
@@ -13495,9 +13501,9 @@
    "open_weights": true,
    "release_date": "2026-10-27",
    "retired": false,
-   "speed_tps": 323.4,
-   "time_per_task": 126.39,
-   "ttft": 0.57
+   "speed_tps": 323.6,
+   "time_per_task": 126.31,
+   "ttft": 0.68
   },
   "ling-3-0-flash": {
    "capabilities": {
@@ -13608,7 +13614,7 @@
    "capabilities": {
     "agentic": 67.5,
     "knowledge": -0.1,
-    "knowledgework": 58.0,
+    "knowledgework": 58.1,
     "longcontext": 82.3
    },
    "cost_per_task": 3.185145,
@@ -14362,7 +14368,7 @@
    "capabilities": {
     "agentic": 64.1,
     "knowledge": -10.8,
-    "knowledgework": 55.8,
+    "knowledgework": 56.0,
     "longcontext": 74.3,
     "multimodal": 73.1
    },
@@ -14455,16 +14461,16 @@
    "open_weights": true,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 33.2,
-   "time_per_task": 3967.48,
-   "ttft": 4.05
+   "speed_tps": 32.9,
+   "time_per_task": 4011.25,
+   "ttft": 4.24
   },
   "mimo-v2-6-pro": {
    "aa_id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
    "capabilities": {
     "agentic": 58.6,
     "knowledge": -4.5,
-    "knowledgework": 59.5,
+    "knowledgework": 59.7,
     "longcontext": 86.3
    },
    "cost_per_task": 0.25718,
@@ -14563,8 +14569,8 @@
    "release_date": "2026-09-21",
    "retired": false,
    "speed_tps": 47.5,
-   "time_per_task": 2549.93,
-   "ttft": 4.06
+   "time_per_task": 2550.85,
+   "ttft": 3.97
   },
   "minimax-m2-7": {
    "capabilities": {
@@ -14638,7 +14644,7 @@
     "coding": 65.2,
     "instruction": 82.9,
     "knowledge": -5.5,
-    "knowledgework": 37.5,
+    "knowledgework": 37.6,
     "longcontext": 83.0,
     "multimodal": 78.6,
     "science": 92.9
@@ -14759,7 +14765,7 @@
    "open_weights": true,
    "release_date": "2026-06-01",
    "retired": false,
-   "speed_tps": 87.8,
+   "speed_tps": 92.0,
    "time_history": [
     [
      "2026-07-07",
@@ -14802,15 +14808,15 @@
      254.49
     ]
    ],
-   "time_per_task": 1046.66,
-   "ttft": 1.84
+   "time_per_task": 999.86,
+   "ttft": 1.8
   },
   "minimax-m3-1-flash": {
    "aa_id": "d49c8680-e29b-400e-9511-824f7ddebe07",
    "capabilities": {
     "agentic": 72.5,
     "knowledge": -6.4,
-    "knowledgework": 48.3,
+    "knowledgework": 48.5,
     "longcontext": 79.7,
     "multimodal": 79.1
    },
@@ -14884,9 +14890,36 @@
    "open_weights": true,
    "release_date": "2026-10-19",
    "retired": false,
-   "speed_tps": 120.9,
-   "time_per_task": 1144.17,
-   "ttft": 1.52
+   "speed_tps": 118.6,
+   "time_per_task": 1166.86,
+   "ttft": 1.55
+  },
+  "minimax-m4": {
+   "aa_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+   "capabilities": {
+    "agentic": 70.6,
+    "knowledge": 16.4,
+    "multimodal": 81.4
+   },
+   "cost_per_task": 1.737276,
+   "creator": "MiniMax",
+   "first_seen": "2026-12-04",
+   "intelligence_index": 46.7,
+   "last_seen": "2026-12-04",
+   "name": "MiniMax-M4",
+   "observations": [
+    [
+     "2026-12-04",
+     1.737276,
+     46.7
+    ]
+   ],
+   "open_weights": false,
+   "release_date": "2026-12-03",
+   "retired": false,
+   "speed_tps": null,
+   "time_per_task": null,
+   "ttft": null
   },
   "ministral-3-14b": {
    "capabilities": {
@@ -15312,9 +15345,9 @@
    "open_weights": true,
    "release_date": "2026-10-29",
    "retired": false,
-   "speed_tps": 88.1,
-   "time_per_task": 929.99,
-   "ttft": 3.4
+   "speed_tps": 88.6,
+   "time_per_task": 925.42,
+   "ttft": 3.37
   },
   "mistral-large-4-medium": {
    "aa_id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -15362,9 +15395,9 @@
    "open_weights": true,
    "release_date": "2026-10-29",
    "retired": false,
-   "speed_tps": 84.7,
-   "time_per_task": 664.92,
-   "ttft": 6.15
+   "speed_tps": 85.7,
+   "time_per_task": 656.93,
+   "ttft": 5.53
   },
   "mistral-large-4-preview": {
    "capabilities": {
@@ -15491,7 +15524,7 @@
     "coding": 50.6,
     "instruction": 68.8,
     "knowledge": -38.7,
-    "knowledgework": 13.4,
+    "knowledgework": 13.6,
     "longcontext": 69.3,
     "multimodal": 64.9,
     "science": 74.8
@@ -15540,7 +15573,7 @@
    "open_weights": true,
    "release_date": "2026-04-29",
    "retired": false,
-   "speed_tps": 125.2,
+   "speed_tps": 124.8,
    "time_history": [
     [
      "2026-07-07",
@@ -15623,8 +15656,8 @@
      175.48
     ]
    ],
-   "time_per_task": 315.78,
-   "ttft": 9.67
+   "time_per_task": 316.62,
+   "ttft": 10.28
   },
   "mistral-small-3-1": {
    "capabilities": {
@@ -15850,7 +15883,7 @@
    "open_weights": true,
    "release_date": "2026-03-16",
    "retired": false,
-   "speed_tps": 136.2,
+   "speed_tps": 138.5,
    "time_history": [
     [
      "2026-07-12",
@@ -15865,8 +15898,8 @@
      99.4
     ]
    ],
-   "time_per_task": 105.73,
-   "ttft": 2.63
+   "time_per_task": 103.97,
+   "ttft": 2.49
   },
   "muse-ember": {
    "aa_id": "dbf63365-127f-41ee-9e51-81173adb3502",
@@ -15902,9 +15935,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 334.2,
-   "time_per_task": 252.81,
-   "ttft": 6.5
+   "speed_tps": 329.8,
+   "time_per_task": 256.19,
+   "ttft": 6.45
   },
   "muse-ember-xhigh": {
    "aa_id": "7a64ffc4-36c3-4369-981e-73abdd6ff5e2",
@@ -15940,9 +15973,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 326.7,
-   "time_per_task": 221.53,
-   "ttft": 4.72
+   "speed_tps": 322.3,
+   "time_per_task": 224.53,
+   "ttft": 4.84
   },
   "muse-glimmer": {
    "aa_id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
@@ -15950,7 +15983,7 @@
     "agentic": 6.8,
     "coding": 51.7,
     "knowledge": -32.2,
-    "knowledgework": 14.6,
+    "knowledgework": 14.7,
     "longcontext": 83.3,
     "multimodal": 74.3,
     "science": 83.5
@@ -16075,14 +16108,14 @@
    "open_weights": true,
    "release_date": "2026-08-10",
    "retired": false,
-   "speed_tps": 94.3,
+   "speed_tps": 94.5,
    "time_history": [
     [
      "2026-08-12",
      122.56
     ]
    ],
-   "time_per_task": 276.43,
+   "time_per_task": 275.95,
    "ttft": 1.25
   },
   "muse-spark-1-1": {
@@ -16617,8 +16650,8 @@
    "release_date": "2026-10-15",
    "retired": false,
    "speed_tps": 193.1,
-   "time_per_task": 343.99,
-   "ttft": 1.07
+   "time_per_task": 344.04,
+   "ttft": 1.19
   },
   "muse-wonder": {
    "aa_id": "ff2f3f3d-783f-4e27-8a39-47237501a313",
@@ -16711,9 +16744,9 @@
    "open_weights": false,
    "release_date": "2026-10-12",
    "retired": false,
-   "speed_tps": 91.0,
-   "time_per_task": 1055.44,
-   "ttft": 26.35
+   "speed_tps": 89.3,
+   "time_per_task": 1075.39,
+   "ttft": 28.12
   },
   "muse-wonder-high": {
    "aa_id": "38a98e3d-779b-49ec-b005-230a3a72088a",
@@ -16763,9 +16796,9 @@
    "open_weights": false,
    "release_date": "2026-10-12",
    "retired": false,
-   "speed_tps": 88.7,
-   "time_per_task": 766.23,
-   "ttft": 13.36
+   "speed_tps": 86.9,
+   "time_per_task": 781.52,
+   "ttft": 13.75
   },
   "nemotron-3-5-lightning": {
    "aa_id": "29976311-665a-4b2f-ac72-557c33e0758e",
@@ -16773,7 +16806,7 @@
     "agentic": 0.8,
     "coding": 24.3,
     "knowledge": -15.7,
-    "knowledgework": 7.3,
+    "knowledgework": 7.4,
     "longcontext": 60.3,
     "science": 74.3
    },
@@ -16869,15 +16902,15 @@
    "open_weights": true,
    "release_date": "2026-08-11",
    "retired": false,
-   "speed_tps": 277.2,
+   "speed_tps": 276.0,
    "time_history": [
     [
      "2026-08-12",
      94.72
     ]
    ],
-   "time_per_task": 234.56,
-   "ttft": 0.79
+   "time_per_task": 235.62,
+   "ttft": 0.8
   },
   "nemotron-3-5-super-vl": {
    "aa_id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
@@ -16994,9 +17027,9 @@
    "open_weights": true,
    "release_date": "2026-10-15",
    "retired": false,
-   "speed_tps": 335.7,
-   "time_per_task": 242.55,
-   "ttft": 0.89
+   "speed_tps": 325.6,
+   "time_per_task": 250.14,
+   "ttft": 0.9
   },
   "nvidia-nemotron-3-nano-30b-a3b-reasoning": {
    "capabilities": {
@@ -17257,7 +17290,7 @@
     "coding": 53.9,
     "instruction": 81.4,
     "knowledge": 3.4,
-    "knowledgework": 26.0,
+    "knowledgework": 26.2,
     "longcontext": 79.3,
     "science": 86.7
    },
@@ -17406,7 +17439,7 @@
    "open_weights": true,
    "release_date": "2026-06-04",
    "retired": false,
-   "speed_tps": 177.7,
+   "speed_tps": 178.9,
    "time_history": [
     [
      "2026-07-07",
@@ -17473,8 +17506,8 @@
      193.71
     ]
    ],
-   "time_per_task": 289.68,
-   "ttft": 1.14
+   "time_per_task": 287.63,
+   "ttft": 1.13
   },
   "quasar-1-2-358b": {
    "aa_id": "178d9aca-b55a-441d-89f7-aec7f9ad3fda",
@@ -17499,9 +17532,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 131.6,
-   "time_per_task": 1055.79,
-   "ttft": 2.73
+   "speed_tps": 127.7,
+   "time_per_task": 1088.28,
+   "ttft": 3.58
   },
   "quasar-438b": {
    "capabilities": {
@@ -18882,7 +18915,7 @@
     "agentic": 55.9,
     "coding": 86.1,
     "knowledge": -12.2,
-    "knowledgework": 56.9,
+    "knowledgework": 57.0,
     "longcontext": 79.7,
     "multimodal": 78.6,
     "science": 92.3
@@ -18944,15 +18977,15 @@
    "open_weights": true,
    "release_date": "2026-08-26",
    "retired": false,
-   "speed_tps": 84.0,
+   "speed_tps": 84.6,
    "time_history": [
     [
      "2026-08-27",
      603.37
     ]
    ],
-   "time_per_task": 1761.63,
-   "ttft": 2.94
+   "time_per_task": 1748.23,
+   "ttft": 2.93
   },
   "qwen3-8-max": {
    "capabilities": {
@@ -19275,16 +19308,16 @@
    "open_weights": true,
    "release_date": "2026-12-04",
    "retired": false,
-   "speed_tps": 238.5,
-   "time_per_task": 859.98,
-   "ttft": 2.75
+   "speed_tps": 219.2,
+   "time_per_task": 935.45,
+   "ttft": 2.72
   },
   "qwen4-max": {
    "aa_id": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
    "capabilities": {
     "agentic": 72.6,
     "knowledge": 27.7,
-    "knowledgework": 65.3
+    "knowledgework": 65.5
    },
    "cost_per_task": 3.268133,
    "creator": "Alibaba",
@@ -19327,9 +19360,9 @@
    "open_weights": false,
    "release_date": "2026-11-16",
    "retired": false,
-   "speed_tps": 91.0,
-   "time_per_task": 1153.15,
-   "ttft": 3.61
+   "speed_tps": 90.3,
+   "time_per_task": 1162.59,
+   "ttft": 3.59
   },
   "reflection-beam": {
    "aa_id": "69468cce-7b5c-414a-b498-41df4c34df85",
@@ -19434,8 +19467,8 @@
    "open_weights": true,
    "release_date": "2026-10-16",
    "retired": false,
-   "speed_tps": 362.6,
-   "time_per_task": 94.43,
+   "speed_tps": 361.7,
+   "time_per_task": 94.67,
    "ttft": 0.71
   },
   "ring-2-6-1t": {
@@ -19689,7 +19722,7 @@
    "open_weights": false,
    "release_date": "2026-08-06",
    "retired": false,
-   "speed_tps": 69.9,
+   "speed_tps": 74.3,
    "time_history": [
     [
      "2026-08-14",
@@ -19704,8 +19737,8 @@
      508.87
     ]
    ],
-   "time_per_task": 4458.11,
-   "ttft": 2.59
+   "time_per_task": 4194.58,
+   "ttft": 2.53
   },
   "step-3-7-flash": {
    "capabilities": {
@@ -19901,9 +19934,9 @@
    "open_weights": false,
    "release_date": "2026-11-30",
    "retired": false,
-   "speed_tps": 111.8,
-   "time_per_task": 475.54,
-   "ttft": 2.38
+   "speed_tps": 111.1,
+   "time_per_task": 478.67,
+   "ttft": 2.29
   },
   "tencent-hy4": {
    "aa_id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
@@ -19928,9 +19961,9 @@
    "open_weights": true,
    "release_date": "2026-11-03",
    "retired": false,
-   "speed_tps": 96.4,
-   "time_per_task": 809.81,
-   "ttft": 2.72
+   "speed_tps": 95.9,
+   "time_per_task": 814.32,
+   "ttft": 2.71
   },
   "tencent-hy4-flash": {
    "aa_id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
@@ -19955,9 +19988,9 @@
    "open_weights": true,
    "release_date": "2026-11-16",
    "retired": false,
-   "speed_tps": 154.5,
-   "time_per_task": 268.43,
-   "ttft": 4.07
+   "speed_tps": 153.0,
+   "time_per_task": 271.02,
+   "ttft": 4.22
   },
   "trinity-large-thinking": {
    "capabilities": {
@@ -20036,5 +20069,5 @@
   }
  },
  "updated": "2026-12-04",
- "updated_at": "2026-12-04T09:39:54Z"
+ "updated_at": "2026-12-04T20:49:38Z"
 }
