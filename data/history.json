@@ -78,9 +78,9 @@
    "open_weights": false,
    "release_date": "2026-11-07",
    "retired": false,
-   "speed_tps": 137.5,
-   "time_per_task": 2021.37,
-   "ttft": 3.79
+   "speed_tps": 137.2,
+   "time_per_task": 2025.04,
+   "ttft": 3.78
   },
   "amazon-ergo": {
    "aa_id": "d17d37b6-218d-4933-a82e-02a44da5d142",
@@ -105,9 +105,9 @@
    "open_weights": true,
    "release_date": "2026-12-01",
    "retired": false,
-   "speed_tps": 329.6,
-   "time_per_task": 428.07,
-   "ttft": 14.65
+   "speed_tps": 329.8,
+   "time_per_task": 427.85,
+   "ttft": 14.66
   },
   "apodex-1-1": {
    "aa_id": "08242385-ee91-4de6-be7f-271a6d9780ce",
@@ -164,9 +164,9 @@
    "open_weights": false,
    "release_date": "2026-08-30",
    "retired": false,
-   "speed_tps": 120.1,
-   "time_per_task": 962.25,
-   "ttft": 2.05
+   "speed_tps": 120.6,
+   "time_per_task": 958.31,
+   "ttft": 2.07
   },
   "celeris-1": {
    "capabilities": {
@@ -840,9 +840,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 109.2,
-   "time_per_task": 2506.48,
-   "ttft": 241.01
+   "speed_tps": 109.0,
+   "time_per_task": 2512.22,
+   "ttft": 240.61
   },
   "claude-fable-5-2-high": {
    "aa_id": "fdc1913b-9497-45ef-83f7-17dae756f37e",
@@ -874,9 +874,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 106.3,
-   "time_per_task": 920.45,
-   "ttft": 24.03
+   "speed_tps": 105.2,
+   "time_per_task": 930.25,
+   "ttft": 24.02
   },
   "claude-fable-5-2-low": {
    "aa_id": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
@@ -903,8 +903,8 @@
    "release_date": "2026-11-09",
    "retired": false,
    "speed_tps": 106.3,
-   "time_per_task": 337.31,
-   "ttft": 8.37
+   "time_per_task": 337.33,
+   "ttft": 8.32
   },
   "claude-fable-5-2-medium": {
    "aa_id": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
@@ -937,8 +937,8 @@
    "release_date": "2026-11-09",
    "retired": false,
    "speed_tps": 107.0,
-   "time_per_task": 402.95,
-   "ttft": 10.51
+   "time_per_task": 403.05,
+   "ttft": 10.43
   },
   "claude-fable-5-2-xhigh": {
    "aa_id": "76942526-cc96-46b0-bc27-29561c53ed70",
@@ -964,9 +964,9 @@
    "open_weights": false,
    "release_date": "2026-11-09",
    "retired": false,
-   "speed_tps": 108.4,
-   "time_per_task": 1493.51,
-   "ttft": 62.08
+   "speed_tps": 108.3,
+   "time_per_task": 1495.15,
+   "ttft": 62.63
   },
   "claude-haiku-5-5": {
    "aa_id": "7d064a11-6e78-4030-b535-cdf940615041",
@@ -1017,9 +1017,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 257.8,
-   "time_per_task": 876.66,
-   "ttft": 168.0
+   "speed_tps": 258.1,
+   "time_per_task": 875.66,
+   "ttft": 169.25
   },
   "claude-haiku-5-5-high": {
    "aa_id": "20829974-af06-497e-9f42-77fb958d43b9",
@@ -1076,9 +1076,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 226.1,
-   "time_per_task": 389.51,
-   "ttft": 16.72
+   "speed_tps": 226.3,
+   "time_per_task": 389.13,
+   "ttft": 16.98
   },
   "claude-haiku-5-5-low": {
    "aa_id": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
@@ -1129,9 +1129,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 216.7,
-   "time_per_task": 129.98,
-   "ttft": 5.1
+   "speed_tps": 216.5,
+   "time_per_task": 130.04,
+   "ttft": 5.08
   },
   "claude-haiku-5-5-medium": {
    "aa_id": "af26fff4-8120-41be-a5f0-86aaea023f20",
@@ -1176,9 +1176,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 218.0,
-   "time_per_task": 244.69,
-   "ttft": 9.55
+   "speed_tps": 217.8,
+   "time_per_task": 244.87,
+   "ttft": 9.54
   },
   "claude-haiku-5-5-xhigh": {
    "aa_id": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
@@ -1229,9 +1229,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 237.5,
-   "time_per_task": 573.31,
-   "ttft": 46.4
+   "speed_tps": 237.6,
+   "time_per_task": 573.16,
+   "ttft": 46.03
   },
   "claude-opus-4-7": {
    "capabilities": {
@@ -1434,9 +1434,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 116.1,
-   "time_per_task": 1492.79,
-   "ttft": 331.85
+   "speed_tps": 116.2,
+   "time_per_task": 1492.14,
+   "ttft": 330.07
   },
   "claude-opus-5-5-high": {
    "aa_id": "f314eade-2232-44bf-a3ab-9b326bc67de6",
@@ -1481,9 +1481,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 109.2,
-   "time_per_task": 550.16,
-   "ttft": 20.72
+   "speed_tps": 109.3,
+   "time_per_task": 549.57,
+   "ttft": 20.6
   },
   "claude-opus-5-5-low": {
    "aa_id": "4416ca93-fde6-4b7b-abbc-3a6be109cc3d",
@@ -1528,9 +1528,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 107.8,
-   "time_per_task": 176.86,
-   "ttft": 4.46
+   "speed_tps": 107.6,
+   "time_per_task": 177.16,
+   "ttft": 4.49
   },
   "claude-opus-5-5-medium": {
    "aa_id": "ea9e0da6-169f-43c6-92f5-730a10d6ff8d",
@@ -1581,9 +1581,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 105.7,
-   "time_per_task": 414.56,
-   "ttft": 13.06
+   "speed_tps": 105.6,
+   "time_per_task": 415.04,
+   "ttft": 13.11
   },
   "claude-opus-5-5-xhigh": {
    "aa_id": "df5bf99d-d228-4715-b41b-19ca86118777",
@@ -1635,8 +1635,8 @@
    "release_date": "2026-09-22",
    "retired": false,
    "speed_tps": 112.0,
-   "time_per_task": 923.08,
-   "ttft": 88.2
+   "time_per_task": 923.31,
+   "ttft": 87.88
   },
   "claude-opus-5-high": {
    "capabilities": {
@@ -2119,9 +2119,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 147.3,
-   "time_per_task": 1937.7,
-   "ttft": 266.64
+   "speed_tps": 147.4,
+   "time_per_task": 1936.44,
+   "ttft": 266.89
   },
   "claude-sonnet-5-5-high": {
    "aa_id": "268525e2-f873-4178-bc07-e6a0ee1f002d",
@@ -2178,9 +2178,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 140.0,
-   "time_per_task": 417.38,
-   "ttft": 10.06
+   "speed_tps": 139.9,
+   "time_per_task": 417.49,
+   "ttft": 9.99
   },
   "claude-sonnet-5-5-low": {
    "aa_id": "bbc2ffea-cf6b-43be-8c41-1769347e234d",
@@ -2231,9 +2231,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 135.5,
-   "time_per_task": 153.93,
-   "ttft": 3.28
+   "speed_tps": 135.4,
+   "time_per_task": 154.07,
+   "ttft": 3.27
   },
   "claude-sonnet-5-5-medium": {
    "aa_id": "042e8a37-fcd0-40f4-8f41-99215fb68eda",
@@ -2296,9 +2296,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 139.5,
-   "time_per_task": 220.45,
-   "ttft": 4.59
+   "speed_tps": 138.9,
+   "time_per_task": 221.28,
+   "ttft": 4.71
   },
   "claude-sonnet-5-5-xhigh": {
    "aa_id": "975aeaef-50bd-4a65-9c73-f1015adcd4d4",
@@ -2361,9 +2361,9 @@
    "open_weights": false,
    "release_date": "2026-09-28",
    "retired": false,
-   "speed_tps": 142.8,
-   "time_per_task": 855.54,
-   "ttft": 28.34
+   "speed_tps": 142.7,
+   "time_per_task": 856.1,
+   "ttft": 28.16
   },
   "claude-sonnet-5-high": {
    "capabilities": {
@@ -2801,9 +2801,9 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 202.7,
-   "time_per_task": 685.48,
-   "ttft": 1.11
+   "speed_tps": 203.1,
+   "time_per_task": 684.31,
+   "ttft": 1.09
   },
   "deepseek-v4-1-flash-1017-high": {
    "aa_id": "c3b66080-fdcb-48e4-8ade-6baf77921c7c",
@@ -2853,9 +2853,9 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 213.4,
-   "time_per_task": 517.6,
-   "ttft": 0.95
+   "speed_tps": 214.0,
+   "time_per_task": 515.99,
+   "ttft": 0.94
   },
   "deepseek-v4-1-flash-1017-non-reasoning": {
    "aa_id": "5720fd2f-873a-4765-8640-a153b38bd64d",
@@ -2895,9 +2895,9 @@
    "open_weights": true,
    "release_date": "2026-10-17",
    "retired": false,
-   "speed_tps": 193.1,
-   "time_per_task": 338.42,
-   "ttft": 0.94
+   "speed_tps": 192.5,
+   "time_per_task": 339.48,
+   "ttft": 0.92
   },
   "deepseek-v4-1-flash-non-reasoning": {
    "capabilities": {
@@ -3381,7 +3381,7 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 94.7,
+   "speed_tps": 94.4,
    "time_history": [
     [
      "2026-08-13",
@@ -3400,8 +3400,8 @@
      370.54
     ]
    ],
-   "time_per_task": 1043.1,
-   "ttft": 2.17
+   "time_per_task": 1045.53,
+   "ttft": 2.18
   },
   "deepseek-v4-pro-0424": {
    "capabilities": {
@@ -3592,8 +3592,8 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 87.2,
-   "time_per_task": 806.67,
+   "speed_tps": 87.9,
+   "time_per_task": 800.28,
    "ttft": 2.83
   },
   "deepseek-v4-pro-non-reasoning": {
@@ -3693,9 +3693,9 @@
    "open_weights": true,
    "release_date": "2026-08-13",
    "retired": false,
-   "speed_tps": 86.4,
-   "time_per_task": 828.6,
-   "ttft": 2.6
+   "speed_tps": 86.6,
+   "time_per_task": 826.75,
+   "ttft": 2.61
   },
   "ernie-5-5-flash": {
    "aa_id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
@@ -3727,9 +3727,9 @@
    "open_weights": true,
    "release_date": "2026-11-23",
    "retired": false,
-   "speed_tps": 174.1,
-   "time_per_task": 792.2,
-   "ttft": 3.89
+   "speed_tps": 175.7,
+   "time_per_task": 785.0,
+   "ttft": 3.9
   },
   "gemini-2-5-pro": {
    "capabilities": {
@@ -4123,7 +4123,7 @@
    "open_weights": false,
    "release_date": "2026-07-21",
    "retired": false,
-   "speed_tps": 327.2,
+   "speed_tps": 325.6,
    "time_history": [
     [
      "2026-07-21",
@@ -4138,8 +4138,8 @@
      42.77
     ]
    ],
-   "time_per_task": 92.61,
-   "ttft": 4.45
+   "time_per_task": 93.07,
+   "ttft": 4.37
   },
   "gemini-3-6-flash": {
    "capabilities": {
@@ -4607,9 +4607,9 @@
    "open_weights": false,
    "release_date": "2026-09-30",
    "retired": false,
-   "speed_tps": 59.1,
-   "time_per_task": 1968.47,
-   "ttft": 38.06
+   "speed_tps": 58.8,
+   "time_per_task": 1979.9,
+   "ttft": 37.76
   },
   "gemini-4-argon-medium": {
    "aa_id": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
@@ -4654,9 +4654,9 @@
    "open_weights": false,
    "release_date": "2026-09-30",
    "retired": false,
-   "speed_tps": 60.1,
-   "time_per_task": 1670.95,
-   "ttft": 10.02
+   "speed_tps": 60.5,
+   "time_per_task": 1658.46,
+   "ttft": 10.89
   },
   "gemini-4-carbon": {
    "aa_id": "909ed0ba-bcc5-4f38-8162-08a4e187a772",
@@ -4735,9 +4735,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 76.3,
-   "time_per_task": 1609.07,
-   "ttft": 56.59
+   "speed_tps": 75.5,
+   "time_per_task": 1625.68,
+   "ttft": 56.3
   },
   "gemini-4-carbon-low": {
    "aa_id": "b3866703-a9f7-4ea2-8f3f-b361c90aaf0e",
@@ -4809,9 +4809,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 72.5,
-   "time_per_task": 1188.7,
-   "ttft": 8.69
+   "speed_tps": 73.1,
+   "time_per_task": 1179.04,
+   "ttft": 8.23
   },
   "gemini-4-carbon-medium": {
    "aa_id": "0d3eaafd-54ed-4f78-bdd7-05a2db883986",
@@ -4884,9 +4884,9 @@
    "open_weights": false,
    "release_date": "2026-10-28",
    "retired": false,
-   "speed_tps": 80.6,
-   "time_per_task": 1277.75,
-   "ttft": 22.08
+   "speed_tps": 81.2,
+   "time_per_task": 1268.47,
+   "ttft": 21.9
   },
   "gemini-4-hydrogen": {
    "aa_id": "dad0e3b1-e3e7-477a-99f9-c14457a91114",
@@ -4923,9 +4923,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 187.3,
-   "time_per_task": 824.28,
-   "ttft": 37.93
+   "speed_tps": 187.9,
+   "time_per_task": 821.57,
+   "ttft": 38.74
   },
   "gemini-4-hydrogen-high": {
    "aa_id": "dae0262d-26a4-44d1-925a-6f2731cbda6a",
@@ -4956,9 +4956,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 186.5,
-   "time_per_task": 455.72,
-   "ttft": 14.89
+   "speed_tps": 185.7,
+   "time_per_task": 457.63,
+   "ttft": 14.93
   },
   "gemini-4-hydrogen-low": {
    "aa_id": "88c68c50-03c1-458a-9292-bd398c27adc5",
@@ -4995,9 +4995,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 179.4,
-   "time_per_task": 78.44,
-   "ttft": 6.02
+   "speed_tps": 177.9,
+   "time_per_task": 79.1,
+   "ttft": 5.98
   },
   "gemini-4-hydrogen-medium": {
    "aa_id": "f0537484-af30-4a8a-bf34-368c552e5cfd",
@@ -5028,9 +5028,9 @@
    "open_weights": false,
    "release_date": "2026-11-12",
    "retired": false,
-   "speed_tps": 193.4,
-   "time_per_task": 203.44,
-   "ttft": 11.58
+   "speed_tps": 193.1,
+   "time_per_task": 203.81,
+   "ttft": 11.49
   },
   "gemini-4-neon": {
    "aa_id": "7c667f2d-0149-4eb1-864c-7e66c166ad88",
@@ -5073,9 +5073,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 114.5,
-   "time_per_task": 1236.51,
-   "ttft": 52.37
+   "speed_tps": 114.2,
+   "time_per_task": 1240.16,
+   "ttft": 51.49
   },
   "gemini-4-neon-high": {
    "aa_id": "9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421",
@@ -5106,9 +5106,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 123.6,
-   "time_per_task": 729.87,
-   "ttft": 23.83
+   "speed_tps": 123.3,
+   "time_per_task": 731.33,
+   "ttft": 23.38
   },
   "gemini-4-neon-low": {
    "aa_id": "09fea5f5-7217-452d-b693-fcca01e07bdf",
@@ -5139,9 +5139,9 @@
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 119.2,
-   "time_per_task": 182.32,
-   "ttft": 13.74
+   "speed_tps": 119.7,
+   "time_per_task": 181.46,
+   "ttft": 13.68
   },
   "gemini-4-neon-medium": {
    "aa_id": "2ba1a8f6-e052-4a33-b178-4db1e86157e4",
@@ -5161,14 +5161,20 @@
      1.904556,
      54.9,
      496.38
+    ],
+    [
+     "2026-12-13",
+     1.904556,
+     54.9,
+     396.99
     ]
    ],
    "open_weights": false,
    "release_date": "2026-11-18",
    "retired": false,
-   "speed_tps": 125.4,
-   "time_per_task": 398.78,
-   "ttft": 20.35
+   "speed_tps": 125.9,
+   "time_per_task": 396.99,
+   "ttft": 20.21
   },
   "gemma-4-26b-a4b": {
    "aa_id": "6e1b44ff-c227-496b-aef4-19b70cd18c76",
@@ -5210,9 +5216,9 @@
    "open_weights": true,
    "release_date": "2026-04-02",
    "retired": false,
-   "speed_tps": 111.3,
-   "time_per_task": 1023.63,
-   "ttft": 1.19
+   "speed_tps": 115.2,
+   "time_per_task": 988.76,
+   "ttft": 1.18
   },
   "gemma-4-31b-non-reasoning": {
    "capabilities": {
@@ -5959,9 +5965,9 @@
    "open_weights": true,
    "release_date": "2026-08-26",
    "retired": false,
-   "speed_tps": 59.4,
-   "time_per_task": 2259.56,
-   "ttft": 2.3
+   "speed_tps": 59.8,
+   "time_per_task": 2244.83,
+   "ttft": 2.29
   },
   "glm-5-3-low": {
    "aa_id": "cc1e488b-8ba4-464d-875d-690166b15ad3",
@@ -6088,9 +6094,9 @@
    "open_weights": false,
    "release_date": "2026-12-02",
    "retired": false,
-   "speed_tps": 98.7,
-   "time_per_task": 804.05,
-   "ttft": 2.59
+   "speed_tps": 99.9,
+   "time_per_task": 794.32,
+   "ttft": 2.53
   },
   "glm-5-4-high": {
    "aa_id": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
@@ -6116,9 +6122,9 @@
    "open_weights": false,
    "release_date": "2026-12-02",
    "retired": false,
-   "speed_tps": 94.7,
-   "time_per_task": 593.71,
-   "ttft": 2.61
+   "speed_tps": 95.4,
+   "time_per_task": 589.5,
+   "ttft": 2.55
   },
   "glm-5-4-low": {
    "aa_id": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
@@ -6144,9 +6150,9 @@
    "open_weights": false,
    "release_date": "2026-12-02",
    "retired": false,
-   "speed_tps": 82.2,
-   "time_per_task": 538.98,
-   "ttft": 2.67
+   "speed_tps": 83.3,
+   "time_per_task": 532.03,
+   "ttft": 2.62
   },
   "gpt-4-1-mini": {
    "capabilities": {
@@ -9041,9 +9047,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 63.2,
-   "time_per_task": 947.87,
-   "ttft": 187.91
+   "speed_tps": 63.9,
+   "time_per_task": 937.37,
+   "ttft": 187.48
   },
   "gpt-6-1-terra-high": {
    "aa_id": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
@@ -9101,9 +9107,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 63.4,
-   "time_per_task": 263.96,
-   "ttft": 11.98
+   "speed_tps": 63.9,
+   "time_per_task": 262.15,
+   "ttft": 11.97
   },
   "gpt-6-1-terra-low": {
    "aa_id": "c955b262-a17f-4f1a-b097-6860b866295b",
@@ -9161,8 +9167,8 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 59.3,
-   "time_per_task": 74.6,
+   "speed_tps": 59.8,
+   "time_per_task": 74.01,
    "ttft": 2.94
   },
   "gpt-6-1-terra-medium": {
@@ -9221,9 +9227,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 60.4,
-   "time_per_task": 179.92,
-   "ttft": 5.16
+   "speed_tps": 60.9,
+   "time_per_task": 178.64,
+   "ttft": 5.12
   },
   "gpt-6-1-terra-non-reasoning": {
    "aa_id": "0d3c777f-6817-42d7-9bb9-223314bc5a57",
@@ -9269,9 +9275,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 60.1,
-   "time_per_task": 157.75,
-   "ttft": 2.34
+   "speed_tps": 60.9,
+   "time_per_task": 155.89,
+   "ttft": 2.32
   },
   "gpt-6-1-terra-xhigh": {
    "aa_id": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
@@ -9329,9 +9335,9 @@
    "open_weights": false,
    "release_date": "2026-10-26",
    "retired": false,
-   "speed_tps": 63.6,
-   "time_per_task": 411.72,
-   "ttft": 33.86
+   "speed_tps": 64.2,
+   "time_per_task": 408.09,
+   "ttft": 33.69
   },
   "gpt-6-2-astra": {
    "aa_id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
@@ -9588,9 +9594,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 61.0,
-   "time_per_task": 661.44,
-   "ttft": 117.74
+   "speed_tps": 61.9,
+   "time_per_task": 651.55,
+   "ttft": 116.75
   },
   "gpt-6-2-sol-high": {
    "aa_id": "cd85e412-c43f-4535-bf8e-5ba113d97ca3",
@@ -9633,9 +9639,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 58.7,
-   "time_per_task": 343.54,
-   "ttft": 13.89
+   "speed_tps": 59.7,
+   "time_per_task": 337.47,
+   "ttft": 13.76
   },
   "gpt-6-2-sol-low": {
    "aa_id": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
@@ -9678,8 +9684,8 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 59.3,
-   "time_per_task": 100.84,
+   "speed_tps": 60.0,
+   "time_per_task": 99.66,
    "ttft": 1.87
   },
   "gpt-6-2-sol-medium": {
@@ -9723,9 +9729,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 62.4,
-   "time_per_task": 218.69,
-   "ttft": 3.66
+   "speed_tps": 63.3,
+   "time_per_task": 215.64,
+   "ttft": 3.57
   },
   "gpt-6-2-sol-xhigh": {
    "aa_id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
@@ -9774,9 +9780,9 @@
    "open_weights": false,
    "release_date": "2026-11-17",
    "retired": false,
-   "speed_tps": 61.4,
-   "time_per_task": 396.37,
-   "ttft": 42.7
+   "speed_tps": 62.0,
+   "time_per_task": 392.17,
+   "ttft": 42.56
   },
   "gpt-6-3-astra": {
    "aa_id": "1bb40beb-8574-4b7a-94ed-501ebca201d2",
@@ -9801,9 +9807,9 @@
    "open_weights": false,
    "release_date": "2026-12-11",
    "retired": false,
-   "speed_tps": 57.6,
-   "time_per_task": 774.95,
-   "ttft": 113.29
+   "speed_tps": 57.1,
+   "time_per_task": 781.87,
+   "ttft": 115.16
   },
   "gpt-6-3-astra-high": {
    "aa_id": "76111b32-7646-4ecc-8b47-441b4cac4103",
@@ -9829,9 +9835,9 @@
    "open_weights": false,
    "release_date": "2026-12-11",
    "retired": false,
-   "speed_tps": 56.4,
-   "time_per_task": 248.28,
-   "ttft": 9.58
+   "speed_tps": 55.8,
+   "time_per_task": 250.72,
+   "ttft": 9.64
   },
   "gpt-6-3-astra-low": {
    "aa_id": "0d39b2e4-5c40-4357-a086-3e13895cfadc",
@@ -9857,8 +9863,8 @@
    "open_weights": false,
    "release_date": "2026-12-11",
    "retired": false,
-   "speed_tps": 54.6,
-   "time_per_task": 57.31,
+   "speed_tps": 54.4,
+   "time_per_task": 57.48,
    "ttft": 2.34
   },
   "gpt-6-3-astra-medium": {
@@ -9885,8 +9891,8 @@
    "open_weights": false,
    "release_date": "2026-12-11",
    "retired": false,
-   "speed_tps": 57.4,
-   "time_per_task": 138.3,
+   "speed_tps": 56.7,
+   "time_per_task": 139.94,
    "ttft": 2.93
   },
   "gpt-6-3-astra-persistent": {
@@ -9911,9 +9917,9 @@
    "open_weights": false,
    "release_date": "2026-12-11",
    "retired": false,
-   "speed_tps": null,
-   "time_per_task": null,
-   "ttft": null
+   "speed_tps": 53.8,
+   "time_per_task": 1551.77,
+   "ttft": 232.03
   },
   "gpt-6-3-astra-xhigh": {
    "aa_id": "259b56fc-e0f5-47e6-9021-6ee474af7520",
@@ -9939,9 +9945,9 @@
    "open_weights": false,
    "release_date": "2026-12-11",
    "retired": false,
-   "speed_tps": 58.8,
-   "time_per_task": 342.78,
-   "ttft": 27.2
+   "speed_tps": 58.3,
+   "time_per_task": 345.56,
+   "ttft": 28.62
   },
   "gpt-6-astra": {
    "capabilities": {
@@ -10505,9 +10511,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 150.1,
-   "time_per_task": 501.51,
-   "ttft": 46.44
+   "speed_tps": 150.7,
+   "time_per_task": 499.8,
+   "ttft": 46.8
   },
   "gpt-6-luna-high": {
    "aa_id": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
@@ -10588,9 +10594,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 133.1,
-   "time_per_task": 246.8,
-   "ttft": 8.09
+   "speed_tps": 134.0,
+   "time_per_task": 245.13,
+   "ttft": 8.06
   },
   "gpt-6-luna-low": {
    "aa_id": "bf9708d8-933d-44f6-affa-b696a7a650c9",
@@ -10659,9 +10665,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 120.6,
-   "time_per_task": 27.34,
-   "ttft": 1.8
+   "speed_tps": 120.9,
+   "time_per_task": 27.27,
+   "ttft": 1.79
   },
   "gpt-6-luna-medium": {
    "aa_id": "36667da0-9222-4967-adbb-f7efa15ad213",
@@ -10732,9 +10738,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 133.5,
-   "time_per_task": 148.48,
-   "ttft": 4.22
+   "speed_tps": 133.8,
+   "time_per_task": 148.2,
+   "ttft": 4.19
   },
   "gpt-6-luna-non-reasoning": {
    "aa_id": "63cb48ea-0b0c-4e07-8ded-6d28dec4fa28",
@@ -10815,9 +10821,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 120.8,
-   "time_per_task": 83.29,
-   "ttft": 1.39
+   "speed_tps": 120.9,
+   "time_per_task": 83.18,
+   "ttft": 1.38
   },
   "gpt-6-luna-xhigh": {
    "aa_id": "19813eb2-460a-475c-af65-810bb8660fec",
@@ -10886,9 +10892,9 @@
    "open_weights": false,
    "release_date": "2026-09-22",
    "retired": false,
-   "speed_tps": 145.3,
-   "time_per_task": 302.11,
-   "ttft": 13.16
+   "speed_tps": 145.7,
+   "time_per_task": 301.25,
+   "ttft": 13.26
   },
   "gpt-6-sol": {
    "capabilities": {
@@ -11375,7 +11381,7 @@
    "open_weights": true,
    "release_date": "2025-08-05",
    "retired": false,
-   "speed_tps": 199.9,
+   "speed_tps": 200.5,
    "time_history": [
     [
      "2026-07-07",
@@ -11410,7 +11416,7 @@
      196.63
     ]
    ],
-   "time_per_task": 367.52,
+   "time_per_task": 366.43,
    "ttft": 1.18
   },
   "gpt-oss-120b-low": {
@@ -12591,9 +12597,9 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 96.9,
-   "time_per_task": 1079.0,
-   "ttft": 37.04
+   "speed_tps": 97.9,
+   "time_per_task": 1067.8,
+   "ttft": 35.32
   },
   "grok-4-7-high": {
    "aa_id": "272f5f03-aea9-4675-a244-2b753b618cdf",
@@ -12698,9 +12704,9 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 93.0,
-   "time_per_task": 958.52,
-   "ttft": 23.46
+   "speed_tps": 94.3,
+   "time_per_task": 944.67,
+   "ttft": 21.81
   },
   "grok-4-7-low": {
    "aa_id": "208c16f0-8c5b-4524-ac8a-ac74c02e80a9",
@@ -12770,9 +12776,9 @@
    "open_weights": false,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 95.1,
-   "time_per_task": 448.47,
-   "ttft": 8.68
+   "speed_tps": 96.6,
+   "time_per_task": 441.63,
+   "ttft": 8.37
   },
   "grok-build-0-1-06-16": {
    "capabilities": {
@@ -13032,7 +13038,7 @@
    "open_weights": true,
    "release_date": "2026-07-15",
    "retired": false,
-   "speed_tps": 74.8,
+   "speed_tps": 74.7,
    "time_history": [
     [
      "2026-08-01",
@@ -13055,8 +13061,8 @@
      333.1
     ]
    ],
-   "time_per_task": 685.17,
-   "ttft": 2.15
+   "time_per_task": 686.39,
+   "ttft": 2.13
   },
   "inkling-2-mini": {
    "aa_id": "da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402",
@@ -13094,8 +13100,8 @@
    "open_weights": true,
    "release_date": "2026-11-20",
    "retired": false,
-   "speed_tps": 144.2,
-   "time_per_task": 1053.0,
+   "speed_tps": 144.3,
+   "time_per_task": 1052.41,
    "ttft": 1.91
   },
   "inkling-2-small": {
@@ -13155,8 +13161,8 @@
    "open_weights": true,
    "release_date": "2026-11-05",
    "retired": false,
-   "speed_tps": 127.6,
-   "time_per_task": 1173.59,
+   "speed_tps": 127.2,
+   "time_per_task": 1177.41,
    "ttft": 1.27
   },
   "inkling-high": {
@@ -13200,9 +13206,9 @@
    "open_weights": true,
    "release_date": "2026-07-15",
    "retired": false,
-   "speed_tps": 78.9,
-   "time_per_task": 302.5,
-   "ttft": 2.01
+   "speed_tps": 76.4,
+   "time_per_task": 312.12,
+   "ttft": 2.06
   },
   "inkling-small": {
    "capabilities": {
@@ -13812,8 +13818,8 @@
    "open_weights": true,
    "release_date": "2026-10-23",
    "retired": false,
-   "speed_tps": 29.2,
-   "time_per_task": 2477.61,
+   "speed_tps": 29.0,
+   "time_per_task": 2492.9,
    "ttft": 4.35
   },
   "kimi-k3-low": {
@@ -13947,9 +13953,9 @@
    "open_weights": true,
    "release_date": "2026-10-27",
    "retired": false,
-   "speed_tps": 215.9,
-   "time_per_task": 452.31,
-   "ttft": 0.68
+   "speed_tps": 220.2,
+   "time_per_task": 443.43,
+   "ttft": 0.66
   },
   "lfm3-vl-2b": {
    "aa_id": "2b17227e-a229-474f-a86d-0dacb76212ca",
@@ -13974,9 +13980,9 @@
    "open_weights": true,
    "release_date": "2026-10-27",
    "retired": false,
-   "speed_tps": 222.5,
-   "time_per_task": 183.69,
-   "ttft": 1.16
+   "speed_tps": 225.2,
+   "time_per_task": 181.48,
+   "ttft": 1.14
   },
   "ling-3-0-flash": {
    "capabilities": {
@@ -14153,9 +14159,9 @@
    "open_weights": true,
    "release_date": "2026-12-05",
    "retired": false,
-   "speed_tps": 110.3,
-   "time_per_task": 1711.02,
-   "ttft": 3.42
+   "speed_tps": 110.2,
+   "time_per_task": 1712.7,
+   "ttft": 3.41
   },
   "llama-4-maverick": {
    "capabilities": {
@@ -14961,9 +14967,9 @@
    "open_weights": true,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 37.2,
-   "time_per_task": 3544.14,
-   "ttft": 3.5
+   "speed_tps": 37.7,
+   "time_per_task": 3499.93,
+   "ttft": 3.43
   },
   "mimo-v2-6-pro": {
    "aa_id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -15080,9 +15086,9 @@
    "open_weights": true,
    "release_date": "2026-09-21",
    "retired": false,
-   "speed_tps": 44.9,
-   "time_per_task": 2696.27,
-   "ttft": 5.45
+   "speed_tps": 45.3,
+   "time_per_task": 2669.91,
+   "ttft": 5.39
   },
   "minimax-m2-7": {
    "capabilities": {
@@ -15402,9 +15408,9 @@
    "open_weights": true,
    "release_date": "2026-10-19",
    "retired": false,
-   "speed_tps": 126.3,
-   "time_per_task": 1095.41,
-   "ttft": 1.57
+   "speed_tps": 125.6,
+   "time_per_task": 1101.84,
+   "ttft": 1.55
   },
   "minimax-m4": {
    "aa_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
@@ -15429,9 +15435,9 @@
    "open_weights": false,
    "release_date": "2026-12-03",
    "retired": false,
-   "speed_tps": 75.5,
-   "time_per_task": 1969.25,
-   "ttft": 1.69
+   "speed_tps": 75.6,
+   "time_per_task": 1967.02,
+   "ttft": 1.66
   },
   "minimax-m4-high": {
    "aa_id": "b3d91450-e480-47c1-b1dc-89d7caf309eb",
@@ -15456,9 +15462,9 @@
    "open_weights": false,
    "release_date": "2026-12-03",
    "retired": false,
-   "speed_tps": 77.2,
-   "time_per_task": 1715.65,
-   "ttft": 1.45
+   "speed_tps": 77.7,
+   "time_per_task": 1705.29,
+   "ttft": 1.43
   },
   "minimax-m4-low": {
    "aa_id": "f0e05550-97c8-4e5f-ba99-9bc4ac45f77b",
@@ -15483,9 +15489,9 @@
    "open_weights": false,
    "release_date": "2026-12-03",
    "retired": false,
-   "speed_tps": 75.4,
-   "time_per_task": 1445.13,
-   "ttft": 1.8
+   "speed_tps": 75.5,
+   "time_per_task": 1444.08,
+   "ttft": 1.76
   },
   "minimax-m4-medium": {
    "aa_id": "3f4da354-bff9-4ed7-97a2-2fdbaa3005b8",
@@ -15511,8 +15517,8 @@
    "release_date": "2026-12-03",
    "retired": false,
    "speed_tps": 76.1,
-   "time_per_task": 1630.22,
-   "ttft": 1.52
+   "time_per_task": 1631.06,
+   "ttft": 1.49
   },
   "minimax-m4-xhigh": {
    "aa_id": "6ce80dcf-e45f-448b-b3e7-00a3109617eb",
@@ -15537,9 +15543,9 @@
    "open_weights": false,
    "release_date": "2026-12-03",
    "retired": false,
-   "speed_tps": 80.4,
-   "time_per_task": 1809.0,
-   "ttft": 1.65
+   "speed_tps": 80.3,
+   "time_per_task": 1811.51,
+   "ttft": 1.63
   },
   "ministral-3-14b": {
    "capabilities": {
@@ -15965,9 +15971,9 @@
    "open_weights": true,
    "release_date": "2026-10-29",
    "retired": false,
-   "speed_tps": 80.6,
-   "time_per_task": 1017.08,
-   "ttft": 3.57
+   "speed_tps": 80.9,
+   "time_per_task": 1013.48,
+   "ttft": 3.56
   },
   "mistral-large-4-medium": {
    "aa_id": "27b24366-fd1a-44b7-8011-e24d7501318d",
@@ -16021,9 +16027,9 @@
    "open_weights": true,
    "release_date": "2026-10-29",
    "retired": false,
-   "speed_tps": 80.9,
-   "time_per_task": 696.41,
-   "ttft": 4.29
+   "speed_tps": 81.1,
+   "time_per_task": 694.86,
+   "ttft": 4.19
   },
   "mistral-large-4-preview": {
    "capabilities": {
@@ -16205,7 +16211,7 @@
    "open_weights": true,
    "release_date": "2026-04-29",
    "retired": false,
-   "speed_tps": 141.0,
+   "speed_tps": 139.5,
    "time_history": [
     [
      "2026-07-07",
@@ -16288,8 +16294,8 @@
      175.48
     ]
    ],
-   "time_per_task": 280.32,
-   "ttft": 7.57
+   "time_per_task": 283.39,
+   "ttft": 7.66
   },
   "mistral-small-3-1": {
    "capabilities": {
@@ -16515,7 +16521,7 @@
    "open_weights": true,
    "release_date": "2026-03-16",
    "retired": false,
-   "speed_tps": 129.6,
+   "speed_tps": 131.2,
    "time_history": [
     [
      "2026-07-12",
@@ -16530,8 +16536,8 @@
      99.4
     ]
    ],
-   "time_per_task": 111.14,
-   "ttft": 2.02
+   "time_per_task": 109.8,
+   "ttft": 1.98
   },
   "muse-ember": {
    "aa_id": "dbf63365-127f-41ee-9e51-81173adb3502",
@@ -16599,9 +16605,9 @@
    "open_weights": false,
    "release_date": "2026-12-08",
    "retired": false,
-   "speed_tps": 201.8,
-   "time_per_task": 475.36,
-   "ttft": 15.07
+   "speed_tps": 198.2,
+   "time_per_task": 483.88,
+   "ttft": 15.05
   },
   "muse-ember-xhigh": {
    "aa_id": "7a64ffc4-36c3-4369-981e-73abdd6ff5e2",
@@ -16772,15 +16778,15 @@
    "open_weights": true,
    "release_date": "2026-08-10",
    "retired": false,
-   "speed_tps": 92.4,
+   "speed_tps": 92.8,
    "time_history": [
     [
      "2026-08-12",
      122.56
     ]
    ],
-   "time_per_task": 282.01,
-   "ttft": 1.74
+   "time_per_task": 281.04,
+   "ttft": 1.73
   },
   "muse-spark-1-1": {
    "capabilities": {
@@ -17313,8 +17319,8 @@
    "open_weights": true,
    "release_date": "2026-10-15",
    "retired": false,
-   "speed_tps": 194.2,
-   "time_per_task": 342.17,
+   "speed_tps": 195.8,
+   "time_per_task": 339.35,
    "ttft": 0.98
   },
   "muse-wonder": {
@@ -17414,9 +17420,9 @@
    "open_weights": false,
    "release_date": "2026-10-12",
    "retired": false,
-   "speed_tps": 108.5,
-   "time_per_task": 885.42,
-   "ttft": 22.19
+   "speed_tps": 109.9,
+   "time_per_task": 874.28,
+   "ttft": 22.08
   },
   "muse-wonder-high": {
    "aa_id": "38a98e3d-779b-49ec-b005-230a3a72088a",
@@ -17466,9 +17472,9 @@
    "open_weights": false,
    "release_date": "2026-10-12",
    "retired": false,
-   "speed_tps": 104.4,
-   "time_per_task": 650.4,
-   "ttft": 12.71
+   "speed_tps": 105.9,
+   "time_per_task": 641.16,
+   "ttft": 12.76
   },
   "nemotron-3-5-lightning": {
    "aa_id": "29976311-665a-4b2f-ac72-557c33e0758e",
@@ -17584,15 +17590,15 @@
    "open_weights": true,
    "release_date": "2026-08-11",
    "retired": false,
-   "speed_tps": 308.0,
+   "speed_tps": 307.8,
    "time_history": [
     [
      "2026-08-12",
      94.72
     ]
    ],
-   "time_per_task": 211.13,
-   "ttft": 0.95
+   "time_per_task": 211.26,
+   "ttft": 0.93
   },
   "nemotron-3-5-super-vl": {
    "aa_id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
@@ -17709,9 +17715,9 @@
    "open_weights": true,
    "release_date": "2026-10-15",
    "retired": false,
-   "speed_tps": 345.1,
-   "time_per_task": 236.0,
-   "ttft": 0.83
+   "speed_tps": 347.3,
+   "time_per_task": 234.48,
+   "ttft": 0.85
   },
   "nvidia-nemotron-3-nano-30b-a3b-reasoning": {
    "capabilities": {
@@ -18121,7 +18127,7 @@
    "open_weights": true,
    "release_date": "2026-06-04",
    "retired": false,
-   "speed_tps": 173.9,
+   "speed_tps": 172.2,
    "time_history": [
     [
      "2026-07-07",
@@ -18188,7 +18194,7 @@
      193.71
     ]
    ],
-   "time_per_task": 295.99,
+   "time_per_task": 298.87,
    "ttft": 1.24
   },
   "quasar-1-2-358b": {
@@ -18214,9 +18220,9 @@
    "open_weights": false,
    "release_date": "2026-10-07",
    "retired": false,
-   "speed_tps": 111.8,
-   "time_per_task": 1243.23,
-   "ttft": 11.56
+   "speed_tps": 110.7,
+   "time_per_task": 1255.32,
+   "ttft": 11.42
   },
   "quasar-438b": {
    "capabilities": {
@@ -19659,14 +19665,14 @@
    "open_weights": true,
    "release_date": "2026-08-26",
    "retired": false,
-   "speed_tps": 88.2,
+   "speed_tps": 87.8,
    "time_history": [
     [
      "2026-08-27",
      603.37
     ]
    ],
-   "time_per_task": 1676.63,
+   "time_per_task": 1684.37,
    "ttft": 2.67
   },
   "qwen3-8-max": {
@@ -20008,9 +20014,9 @@
    "open_weights": true,
    "release_date": "2026-12-04",
    "retired": false,
-   "speed_tps": 115.5,
-   "time_per_task": 1775.57,
-   "ttft": 2.56
+   "speed_tps": 116.3,
+   "time_per_task": 1763.18,
+   "ttft": 2.58
   },
   "qwen4-35b-a3b-high": {
    "aa_id": "1a71372e-1a52-40ea-a1c2-6b67b5790700",
@@ -20035,9 +20041,9 @@
    "open_weights": true,
    "release_date": "2026-12-04",
    "retired": false,
-   "speed_tps": 115.0,
-   "time_per_task": 1333.68,
-   "ttft": 2.58
+   "speed_tps": 116.6,
+   "time_per_task": 1315.26,
+   "ttft": 2.59
   },
   "qwen4-35b-a3b-low": {
    "aa_id": "4151e667-9456-4c94-907f-2526f9dc88af",
@@ -20062,8 +20068,8 @@
    "open_weights": true,
    "release_date": "2026-12-04",
    "retired": false,
-   "speed_tps": 112.5,
-   "time_per_task": 1621.94,
+   "speed_tps": 113.7,
+   "time_per_task": 1605.15,
    "ttft": 2.52
   },
   "qwen4-35b-a3b-non-reasoning": {
@@ -20089,9 +20095,9 @@
    "open_weights": true,
    "release_date": "2026-12-04",
    "retired": false,
-   "speed_tps": 92.6,
-   "time_per_task": 818.19,
-   "ttft": 2.53
+   "speed_tps": 94.0,
+   "time_per_task": 805.9,
+   "ttft": 2.52
   },
   "qwen4-max": {
    "aa_id": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
@@ -20141,8 +20147,8 @@
    "open_weights": false,
    "release_date": "2026-11-16",
    "retired": false,
-   "speed_tps": 92.3,
-   "time_per_task": 1137.32,
+   "speed_tps": 92.2,
+   "time_per_task": 1137.8,
    "ttft": 2.99
   },
   "reflection-beam": {
@@ -20248,8 +20254,8 @@
    "open_weights": true,
    "release_date": "2026-10-16",
    "retired": false,
-   "speed_tps": 369.2,
-   "time_per_task": 92.74,
+   "speed_tps": 367.6,
+   "time_per_task": 93.16,
    "ttft": 0.66
   },
   "ring-2-6-1t": {
@@ -20328,9 +20334,9 @@
    "open_weights": false,
    "release_date": "2026-12-08",
    "retired": false,
-   "speed_tps": 285.8,
-   "time_per_task": 681.03,
-   "ttft": 1.85
+   "speed_tps": 287.5,
+   "time_per_task": 676.89,
+   "ttft": 1.88
   },
   "solar-mini4": {
    "capabilities": {
@@ -20542,7 +20548,7 @@
    "open_weights": false,
    "release_date": "2026-08-06",
    "retired": false,
-   "speed_tps": 141.9,
+   "speed_tps": 139.3,
    "time_history": [
     [
      "2026-08-14",
@@ -20557,7 +20563,7 @@
      508.87
     ]
    ],
-   "time_per_task": 2194.41,
+   "time_per_task": 2235.32,
    "ttft": 2.43
   },
   "step-3-7-flash": {
@@ -20754,9 +20760,9 @@
    "open_weights": false,
    "release_date": "2026-11-30",
    "retired": false,
-   "speed_tps": 129.4,
-   "time_per_task": 411.12,
-   "ttft": 1.74
+   "speed_tps": 129.2,
+   "time_per_task": 411.55,
+   "ttft": 1.73
   },
   "tencent-hy4": {
    "aa_id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
@@ -20781,9 +20787,9 @@
    "open_weights": true,
    "release_date": "2026-11-03",
    "retired": false,
-   "speed_tps": 97.0,
-   "time_per_task": 804.71,
-   "ttft": 2.45
+   "speed_tps": 97.2,
+   "time_per_task": 803.11,
+   "ttft": 2.44
   },
   "tencent-hy4-flash": {
    "aa_id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
@@ -20808,8 +20814,8 @@
    "open_weights": true,
    "release_date": "2026-11-16",
    "retired": false,
-   "speed_tps": 140.3,
-   "time_per_task": 295.54,
+   "speed_tps": 139.9,
+   "time_per_task": 296.45,
    "ttft": 3.77
   },
   "trinity-large-thinking": {
@@ -20889,5 +20895,5 @@
   }
  },
  "updated": "2026-12-13",
- "updated_at": "2026-12-13T05:57:38Z"
+ "updated_at": "2026-12-13T21:32:31Z"
 }
