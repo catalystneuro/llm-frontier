@@ -308,10 +308,10 @@ def test_time_slider(browser, site_url):
         # redrawn from the rest.
         page.evaluate("""() => {
             const s = document.getElementById('pfc-frontier-slider-start');
-            s.value = Math.round(Date.parse('2026-08-01T00:00:00Z') / 86400000);
+            s.value = Math.round(Date.parse('2026-10-01T00:00:00Z') / 86400000);
             s.dispatchEvent(new Event('input'));
         }""")
-        assert "released Aug 1, 2026 to today" in page.locator("#pfc-frontier-stage").inner_text()
+        assert "released Oct 1, 2026 to today" in page.locator("#pfc-frontier-stage").inner_text()
         assert page.locator(dots).count() < today
         assert page.locator("#pfc-frontier svg path[data-current='1']").count() == 1
         # The start handle cannot pass the end handle.
@@ -334,13 +334,13 @@ def test_slider_window_in_the_url(browser, site_url):
     page.on("console", lambda m: errors.append(f"console: {m.text}") if m.type == "error" else None)
     try:
         # A shared link opens on its window.
-        page.goto(site_url + "/#index@2026-08-01..2026-09-01")
+        page.goto(site_url + "/#index@2026-10-01..2026-12-01")
         page.wait_for_selector("#pfc-frontier svg")
         assert page.locator("#pfc-frontier-stage").inner_text() == (
-            "Pareto frontier of models released Aug 1, 2026 to Sep 1, 2026")
+            "Pareto frontier of models released Oct 1, 2026 to Dec 1, 2026")
         # Moving a handle rewrites the hash once the handle settles.
         page.locator("#pfc-frontier-slider").press("End")
-        page.wait_for_function("location.hash === '#index@2026-08-01..'")
+        page.wait_for_function("location.hash === '#index@2026-10-01..'")
         page.locator("#pfc-frontier-slider-start").press("Home")
         page.wait_for_function("location.hash === ''")
         # The window combines with the tab and a selection, and a hash typed
@@ -481,13 +481,15 @@ def test_csv_download_has_a_row_per_model(browser, site_url):
     try:
         name, rows = download("/")
         assert name == f"llm-frontier-models-{data['updated']}.csv"
-        assert rows[0][:6] == ["model", "lab", "release_date", "intelligence_index", "index_version", "cost_per_task_usd"]
+        assert rows[0][:7] == ["model", "lab", "release_date", "progress_index", "intelligence_index", "intelligence_index_version", "cost_per_task_usd"]
         assert len(rows) == len(data["models"]) + 1
         assert len({len(r) for r in rows}) == 1
-        assert len(rows[0]) == 9 + sum(1 for c in data["capabilities"] if not c.get("own"))
+        assert len(rows[0]) == 10 + sum(1 for c in data["capabilities"] if not c.get("own"))
         by_name = {r[0]: r for r in rows[1:]}
         m = data["models"][-1]
-        assert by_name[m[0]][1] == m[1] and float(by_name[m[0]][3]) == m[3] and float(by_name[m[0]][5]) == m[4]
+        assert by_name[m[0]][1] == m[1] and float(by_name[m[0]][3]) == m[3] and float(by_name[m[0]][6]) == m[4]
+        ii = {r[0]: r[3] for r in data["intelligence"]["models"]}
+        assert float(by_name[m[0]][4]) == ii[m[0]]
         # No cell can open a formula in a spreadsheet.
         assert not any(cell[:1] in "=+@" for r in rows[1:] for cell in r[:3])
         assert page.locator("#pfc-dl-json").evaluate("a => a.href") == site_url + "/data/llm-frontier.json"
@@ -611,8 +613,54 @@ def test_decision_tab_uses_its_own_models_and_axis(browser, site_url):
         page.wait_for_selector("#pfc-frontier svg text:text('Time per task (log)')")
         # A hash hop back to Overall restores the main models and the eras.
         page.goto(site_url + "/decision/#index")
-        page.wait_for_selector("#pfc-frontier svg text:text('Artificial Analysis Intelligence Index')")
+        page.wait_for_selector("#pfc-frontier svg text:text('Artificial Analysis Progress Index')")
         assert page.locator("#pfc-era-select option").count() >= 2
+        assert errors == []
+    finally:
+        ctx.close()
+
+
+def test_overall_score_switch_and_index_versions(browser, site_url):
+    data = json.loads((REPO / "build/llm-frontier.json").read_text())
+    ii = data["intelligence"]
+    ctx, page, errors = open_page(browser, site_url)
+    try:
+        switch = page.locator("#pfc-score-nav button")
+        tiers = lambda: page.locator("#pfc-tier-table .pfc-td-tier").all_inner_texts()
+        options = page.locator("#pfc-era-select option")
+        assert switch.all_inner_texts() == ["Progress Index", "Intelligence Index"]
+        assert tiers() == [f"≥ {t}" for t in reversed(data["tiers"])]
+        assert options.first.inner_text().startswith("Costs on Index")
+        switch.nth(1).click()
+        assert page.evaluate("location.hash") == "#intelligence"
+        assert tiers() == [f"≥ {t}" for t in reversed(ii["tiers"])]
+        assert "Intelligence Index" in page.locator("#pfc-frontier svg").get_attribute("aria-label")
+        card = page.locator("#pfc-advances .pfc-adv-card").first.get_attribute("href")
+        assert "/advances/intelligence/" in card and (REPO / "build/images" / card.split("/images/")[1]).exists()
+        assert page.locator('#pfc-adv-lead a[href="feed-intelligence.xml"]').count() == 1
+        # Every version is selectable, and an earlier one shows its own scores.
+        assert options.count() == len(data["eras"]) + 1
+        assert all(t.startswith("Intelligence Index v") for t in options.all_inner_texts())
+        page.locator("#pfc-era-select").select_option("0")
+        assert "(v4.1)" in page.locator("#pfc-frontier svg").text_content()
+        archived = page.evaluate("location.hash")
+        assert archived.startswith("#intelligence-through-")
+        end = archived[len("#intelligence-through-"):]
+        first = next(m for m in ii["models"] if m[7] and m[7][0][0] <= end and m[7][-1][0] > end and abs(m[7][0][2] - m[3]) > 3)
+        then = [h for h in first[7] if h[0] <= end][-1][2]
+        page.locator("#pfc-model-search").fill(first[0])
+        page.locator("#pfc-model-search").press("Enter")
+        assert f"Intelligence Index {then:.1f} at" in page.locator("#pfc-model-chip").inner_text()
+        # The version survives a switch of score, and the link restores the view.
+        page.locator("#pfc-score-nav button").nth(0).click()
+        assert page.evaluate("location.hash").startswith(f"#index-through-{end}")
+        page.evaluate(f"location.hash = '{archived}'")
+        page.wait_for_function("document.querySelector('#pfc-score-nav button:nth-child(2)').getAttribute('aria-pressed') === 'true'")
+        assert page.locator("#pfc-era-select").input_value() == "0"
+        # Capability tabs have one score, so no switch.
+        page.locator("#pfc-cap-tabs a", has_text="Coding").click()
+        page.wait_for_selector("#pfc-frontier svg")
+        assert page.locator("#pfc-score-nav").is_hidden()
         assert errors == []
     finally:
         ctx.close()
@@ -647,6 +695,10 @@ def test_phone_never_overflows_even_after_rotation(browser, site_url):
         # Date ticks stay sparse enough to read at this width.
         ticks = page.locator("#pfc-records svg text", has_text="'2").count()
         assert 2 <= ticks <= 5
+        # The longest version label must not push the dropdown off the screen.
+        page.locator("#pfc-score-nav button").nth(1).click()
+        box = page.locator("#pfc-era-select").bounding_box()
+        assert box["x"] + box["width"] <= 390 and overflow() <= 2
         assert errors == []
     finally:
         ctx.close()

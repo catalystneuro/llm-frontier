@@ -24,6 +24,7 @@ from .update import (
     DEFAULT_OVERRIDES,
     apply_overrides,
     era_index,
+    era_opening,
     join_and,
     pareto,
     price_timeline,
@@ -32,11 +33,6 @@ from .update import (
 )
 
 DEFAULT_IMAGES = Path("build/images")
-
-# MiMo-V2.5 took over the frontier below index 38 on this date. Cards after it
-# crop the y axis at 10, trimming empty space while keeping the cheap end of
-# the frontier visible, where small models like Granite 4.2 3B still land.
-Y_MIN_10_AFTER = "2026-04-22"
 
 # Palette shared with the dashboard at llm-frontier.catalystneuro.com.
 C = dict(
@@ -48,8 +44,8 @@ W_PX, H_PX, DPI = 1200, 630, 100
 
 
 # Wording and scale for the metric a card is about. main() swaps this per
-# capability; the default is the overall Intelligence Index.
-INDEX_METRIC = dict(key=None, term="index", axis="Intelligence Index", ceiling="the intelligence ceiling", label=None, percent=False,
+# capability; the default is the overall Progress Index.
+INDEX_METRIC = dict(key=None, term="Progress Index", axis="Artificial Analysis Progress Index", ceiling="the Progress Index ceiling", label=None, percent=False,
                     unit="per task")
 METRIC = dict(INDEX_METRIC)
 
@@ -121,7 +117,8 @@ def state_at(timeline: list, date: str, before: bool = False, models: dict = Non
     """{slug: (cost, iq)} using the last cost change on or before the date
     (strictly before it when before=True). A model appears only if its last
     change belongs to the same index era as the date, matching the frontier
-    logic: values from before a recomposition are not comparable after it."""
+    logic: values from before a recomposition are not comparable after it.
+    Models released before that era count from its start (see era_opening)."""
     state = {}
     last = {}
     for d, cost, slug, iq, _note in timeline:
@@ -131,6 +128,8 @@ def state_at(timeline: list, date: str, before: bool = False, models: dict = Non
     if eras:
         e = era_index(date, eras)
         state = {s: v for s, v in state.items() if era_index(last[s], eras) == e}
+        if models:
+            state = {**era_opening(timeline, models, eras, e), **state}
     return state
 
 
@@ -223,7 +222,7 @@ def draw_push_region(ax, state: dict, front: set, state_before: dict, front_befo
 
 
 def draw_chart(ax, state: dict, models: dict, front: set, state_before: dict = None,
-               front_before: set = None, highlights: set = frozenset(), removed: set = frozenset(), y_min: float = 0):
+               front_before: set = None, highlights: set = frozenset(), removed: set = frozenset(), y_min: float | None = 0):
     import matplotlib.ticker as mticker
 
     costs = [c for c, _iq in state.values()]
@@ -233,7 +232,9 @@ def draw_chart(ax, state: dict, models: dict, front: set, state_before: dict = N
         yhi = min(100, ((int(max(iqs)) + 3) // 10 + 1) * 10)
     else:
         yhi = max(66, ((int(max(iqs)) + 3) // 10 + 1) * 10)
-    if min(iqs) < y_min:
+    # The Progress Index has no meaningful zero, so its cards (y_min None)
+    # start just below the lowest model.
+    if y_min is None or min(iqs) < y_min:
         y_min = (int(min(iqs)) - 3) // 10 * 10
 
     ax.set_xscale("log")
@@ -259,7 +260,7 @@ def draw_chart(ax, state: dict, models: dict, front: set, state_before: dict = N
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(
         lambda v, _p: f"${v:.0f}" if v >= 1 else f"${v:.2f}" if v >= 0.01 else f"${v:.4g}"))
     ax.xaxis.set_minor_locator(mticker.NullLocator())
-    ax.yaxis.set_major_locator(mticker.MultipleLocator(10))
+    ax.yaxis.set_major_locator(mticker.MultipleLocator(10 if METRIC["key"] else 20))
     ax.set_xlabel(f"Cost {METRIC['unit']} (log)", fontsize=12, color=C["ink2"])
     ax.set_ylabel(METRIC["axis"], fontsize=12, color=C["ink2"])
 
@@ -429,7 +430,7 @@ def render_group(group: list, models: dict, timeline: list, path: Path, eras: li
     highlights = {a["slug"] for a in group}
     removed = frozenset(front_cf - front - highlights)
     xlo, xhi = draw_chart(ax, state, models, front, state_cf, front_cf, highlights=highlights, removed=removed,
-                          y_min=(10 if date > Y_MIN_10_AFTER else 0) if METRIC["key"] is None else 0)
+                          y_min=None if METRIC["key"] is None else 0)
     draw_highlights(ax, group, state, xlo, xhi)
     draw_removed(ax, removed, state, models, xlo, xhi)
     add_legend(ax, price_change=any(a["kind"] == "price change" and a["previous_cost"] for a in group),
@@ -439,8 +440,11 @@ def render_group(group: list, models: dict, timeline: list, path: Path, eras: li
 
 def render_current(out: dict, models: dict, timeline: list, path: Path, eras: list = None, cap: dict = None):
     """The site's social card: the current frontier picture. With a
-    capability, that metric's own card for its page."""
+    capability, that metric's own card for its page. A metric no longer
+    measured on the current cost basis keeps the last card it had."""
     state = state_at(timeline, out["updated"], models=models, eras=eras)
+    if not state:
+        return
     front = pareto(state)
     live = sum(1 for m in models.values() if not m["retired"])
     if cap:
@@ -462,15 +466,15 @@ def render_current(out: dict, models: dict, timeline: list, path: Path, eras: li
         title = f"LLM Frontier: {cap['label']}"
     else:
         summary = (f"The cheapest way to reach each level of the Artificial Analysis "
-                   f"Intelligence Index, across {live} live models.")
-        s50 = (out.get("tier_summary") or {}).get("50")
-        if s50 and s50.get("halving_days"):
-            first = dt.date.fromisoformat(s50["first_date"])
-            summary += (f" Index ≥ 50 cost has fallen {s50['collapse']:g}x since "
-                        f"{first.strftime('%B %Y')}, halving about every {s50['halving_days']} days.")
+                   f"Progress Index, across {live} live models.")
+        top = (out.get("tier_summary") or {}).get("300")
+        if top and top.get("halving_days"):
+            first = dt.date.fromisoformat(top["first_date"])
+            summary += (f" Progress Index ≥ 300 cost has fallen {top['collapse']:g}x since "
+                        f"{first.strftime('%B %Y')}, halving about every {top['halving_days']} days.")
         title = "The LLM Frontier"
     fig, ax = new_figure(f"Updated {long_date(out['updated'])}", title, wrap(summary))
-    draw_chart(ax, state, models, front, y_min=10 if not cap and out["updated"] > Y_MIN_10_AFTER else 0)
+    draw_chart(ax, state, models, front, y_min=0 if cap else None)
     save(fig, path)
 
 
@@ -506,14 +510,20 @@ def main(argv=None):
     decision = json.loads(args.decision_history.read_text()) if args.decision_history.exists() else {"models": {}}
     decision_eras = json.loads(args.decision_eras.read_text()) if args.decision_eras.exists() else []
     out = build_output(history, events, overrides, eras, decision, decision_eras)
-    models = history["models"]
 
-    from .update import CAPABILITIES, DECISION, capability_models, decision_frontier_models
+    from .update import CAPABILITIES, DECISION, INTELLIGENCE, capability_models, decision_frontier_models, progress_models
+
+    models = progress_models(history["models"])
 
     global METRIC
     # One card set per metric: the overall index in advances/, and each
     # capability in advances/<key>/, matching the paths the dashboard links.
     metric_sets = [(dict(INDEX_METRIC), models, out["advances"], args.out / "advances")]
+    # The other Overall score, in advances/intelligence/. It has no page of its
+    # own, so it gets no summary card.
+    met = dict(key=INTELLIGENCE["key"], term=INTELLIGENCE["metric"], axis=f"Artificial Analysis {INTELLIGENCE['metric']}",
+               ceiling=f"the {INTELLIGENCE['metric']} ceiling", label=INTELLIGENCE["label"], percent=False, unit="per task", no_page=True)
+    metric_sets.append((met, history["models"], out["intelligence"]["advances"], args.out / "advances" / INTELLIGENCE["key"]))
     for c in CAPABILITIES:
         advs = (out.get("cap_advances") or {}).get(c["key"]) or []
         if advs:
@@ -531,12 +541,12 @@ def main(argv=None):
         metric_sets.append((met, dm, advs, args.out / "advances" / d["key"]))
 
     rendered = skipped = 0
-    timeline = price_timeline(models, events)
+    timeline = price_timeline(models, events, eras)
     for met, mset, advs, outdir in metric_sets:
         METRIC = met
         ev = [] if met.get("own") else events
         er = decision_eras if met.get("own") else eras
-        tl = timeline if met["key"] is None else price_timeline(mset, ev)
+        tl = timeline if met["key"] is None else price_timeline(mset, ev, er)
         groups = {}
         for a in advs:
             groups.setdefault((a["date"], a["base"]), []).append(a)
@@ -548,14 +558,16 @@ def main(argv=None):
             render_group(group, mset, tl, path, er)
             rendered += 1
     for met, mset, advs, outdir in metric_sets[1:]:
+        if met.get("no_page"):
+            continue
         METRIC = met
         c = next(cc for cc in CAPABILITIES + [DECISION] if cc["key"] == met["key"])
         own = met.get("own")
-        render_current(out, mset, price_timeline(mset, [] if own else events), args.out / f"{met['key']}-card.png",
+        render_current(out, mset, price_timeline(mset, [] if own else events, decision_eras if own else eras), args.out / f"{met['key']}-card.png",
                        decision_eras if own else eras, cap=c)
     METRIC = dict(INDEX_METRIC)
     render_current(out, models, timeline, args.out / "frontier-card.png", eras)
-    print(f"rendered {rendered} advance cards ({skipped} already existed) and {len(metric_sets)} summary cards in {args.out}")
+    print(f"rendered {rendered} advance cards ({skipped} already existed) and {sum(1 for ms in metric_sets if not ms[0].get('no_page'))} summary cards in {args.out}")
     return 0
 
 

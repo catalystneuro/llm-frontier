@@ -4,7 +4,7 @@
   <link href="https://llm-frontier.catalystneuro.com/multimodal/" />
   <link rel="self" href="https://llm-frontier.catalystneuro.com/feed-multimodal.xml" />
   <id>https://llm-frontier.catalystneuro.com/feed-multimodal.xml</id>
-  <updated>2026-12-13T06:00:00Z</updated>
+  <updated>2026-12-22T06:00:00Z</updated>
   <author><name>CatalystNeuro</name></author>
   <subtitle>Each entry is a date on which a model became the cheapest way to reach some level of MMMU-Pro, through a release or a price change.</subtitle>
   <entry>
@@ -37,7 +37,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-11-17-gpt-6-2-astra.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-11-17/gpt-6-2-astra</id>
     <updated>2026-11-17T00:00:00Z</updated>
-    <summary>GPT-6.2 Astra (Max): pushed the MMMU-Pro ceiling from 89.2% to 89.5%, at $4.00 per task, taking it from Gemini 4 Carbon, which left the frontier. Proprietary.</summary>
+    <summary>GPT-6.2 Astra (Max): pushed the MMMU-Pro ceiling from 89.2% to 89.5%, at $4.00 per task, taking it from Gemini 4 Carbon and Gemini 4 Argon, both of which left the frontier. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-11-17: GPT-6.2 Astra (Xhigh) (new model, MMMU-Pro 87.9%)</title>
@@ -45,7 +45,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-11-17-gpt-6-2-astra.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-11-17/gpt-6-2-astra-xhigh</id>
     <updated>2026-11-17T00:00:00Z</updated>
-    <summary>GPT-6.2 Astra (Xhigh): now the cheapest way to reach MMMU-Pro 87.7% to 87.9% at $2.52 per task, taking it from Gemini 4 Carbon. Proprietary.</summary>
+    <summary>GPT-6.2 Astra (Xhigh): now the cheapest way to reach MMMU-Pro 87.7% to 87.9% at $2.52 per task, taking it from Gemini 4 Argon. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-11-17: GPT-6.2 Astra (High) (new model, MMMU-Pro 87.7%)</title>
@@ -53,7 +53,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-11-17-gpt-6-2-astra.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-11-17/gpt-6-2-astra-high</id>
     <updated>2026-11-17T00:00:00Z</updated>
-    <summary>GPT-6.2 Astra (High): now the cheapest way to reach MMMU-Pro 86.1% to 87.7% at $2.07 per task, taking it from Gemini 4 Carbon and GPT-6 Astra; GPT-6 Astra left the frontier. Proprietary.</summary>
+    <summary>GPT-6.2 Astra (High): now the cheapest way to reach MMMU-Pro 86.1% to 87.7% at $2.07 per task, taking it from Gemini 4 Argon and GPT-6 Astra; GPT-6 Astra left the frontier. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-11-17: GPT-6.2 Astra (Medium) (new model, MMMU-Pro 86.1%)</title>
@@ -77,7 +77,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-11-12-gemini-4-carbon.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-11-12/gemini-4-carbon-medium</id>
     <updated>2026-11-12T00:00:00Z</updated>
-    <summary>Gemini 4 Carbon (Medium): price moved from $6.586 to $4.68 per task; now the cheapest way to reach MMMU-Pro 86.4% to 89.2%, taking it from GPT-6 Astra and Claude Opus 5.5; Claude Opus 5.5 left the frontier. Proprietary.</summary>
+    <summary>Gemini 4 Carbon (Medium): price moved from $6.586 to $4.68 per task; now the cheapest way to reach MMMU-Pro 88.3% to 89.2%. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-10-28: Gemini 4 Carbon (Medium) (new model, MMMU-Pro 89.2%)</title>
@@ -85,15 +85,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-10-28-gemini-4-carbon.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-10-28/gemini-4-carbon-medium</id>
     <updated>2026-10-28T00:00:00Z</updated>
-    <summary>Gemini 4 Carbon (Medium): pushed the MMMU-Pro ceiling from 87.7% to 89.2%, at $6.59 per task, taking it from Claude Opus 5.5. Proprietary.</summary>
-  </entry>
-  <entry>
-    <title>2026-10-26: GPT-6.1 Terra (Max) (new model, MMMU-Pro 84.7%)</title>
-    <link href="https://llm-frontier.catalystneuro.com/multimodal/#advances" />
-    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-10-26-gpt-6-1-terra.png" />
-    <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-10-26/gpt-6-1-terra</id>
-    <updated>2026-10-26T00:00:00Z</updated>
-    <summary>GPT-6.1 Terra (Max): now the cheapest way to reach MMMU-Pro 83.8% to 84.7% at $0.96 per task. Proprietary.</summary>
+    <summary>Gemini 4 Carbon (Medium): pushed the MMMU-Pro ceiling from 88.3% to 89.2%, at $6.59 per task. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-10-26: GPT-6.1 Terra (High) (new model, MMMU-Pro 83.8%)</title>
@@ -101,15 +93,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-10-26-gpt-6-1-terra.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-10-26/gpt-6-1-terra-high</id>
     <updated>2026-10-26T00:00:00Z</updated>
-    <summary>GPT-6.1 Terra (High): now the cheapest way to reach MMMU-Pro 82.8% to 83.8% at $0.26 per task. Proprietary.</summary>
-  </entry>
-  <entry>
-    <title>2026-10-26: GPT-6.1 Terra (Medium) (new model, MMMU-Pro 82.8%)</title>
-    <link href="https://llm-frontier.catalystneuro.com/multimodal/#advances" />
-    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-10-26-gpt-6-1-terra.png" />
-    <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-10-26/gpt-6-1-terra-medium</id>
-    <updated>2026-10-26T00:00:00Z</updated>
-    <summary>GPT-6.1 Terra (Medium): now the cheapest way to reach MMMU-Pro 82.5% to 82.8% at $0.17 per task. Proprietary.</summary>
+    <summary>GPT-6.1 Terra (High): now the cheapest way to reach MMMU-Pro 83.1% to 83.8% at $0.26 per task, taking it from GPT-6.1 Sol. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-10-26: GPT-6.1 Terra (Low) (new model, MMMU-Pro 82.5%)</title>
@@ -117,15 +101,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-10-26-gpt-6-1-terra.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-10-26/gpt-6-1-terra-low</id>
     <updated>2026-10-26T00:00:00Z</updated>
-    <summary>GPT-6.1 Terra (Low): now the cheapest way to reach MMMU-Pro 0.0% to 82.5% at $0.071 per task. Proprietary.</summary>
-  </entry>
-  <entry>
-    <title>2026-09-30: Gemini 4 Argon (Medium) (new model, MMMU-Pro 88.3%)</title>
-    <link href="https://llm-frontier.catalystneuro.com/multimodal/#advances" />
-    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-09-30-gemini-4-argon.png" />
-    <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-09-30/gemini-4-argon-medium</id>
-    <updated>2026-09-30T00:00:00Z</updated>
-    <summary>Gemini 4 Argon (Medium): pushed the MMMU-Pro ceiling from 87.7% to 88.3%, at $4.31 per task, taking it from Claude Opus 5.5, which left the frontier. Proprietary.</summary>
+    <summary>GPT-6.1 Terra (Low): now the cheapest way to reach MMMU-Pro 77.9% to 82.5% at $0.071 per task, taking it from GPT-6.1 Sol and GPT-6 Luna. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-09-29: GPT-6.1 Sol (Max) (new model, MMMU-Pro 86.0%)</title>
@@ -253,7 +229,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-09-22-gpt-6-luna.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-09-22/gpt-6-luna-low</id>
     <updated>2026-09-22T00:00:00Z</updated>
-    <summary>GPT-6 Luna (Low): now the cheapest way to reach MMMU-Pro 0.0% to 76.0% at $0.0045 per task, taking it from GPT-5.6 Luna. New cost record for MMMU-Pro ≥ 70%. Proprietary.</summary>
+    <summary>GPT-6 Luna (Low): now the cheapest way to reach MMMU-Pro 0.0% to 76.0% at $0.0045 per task, taking it from GPT-5.6 Luna and Gemma 4 E4B; Gemma 4 E4B left the frontier. New cost record for MMMU-Pro ≥ 70%. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-09-03: GPT-6 Astra (Max) (new model, MMMU-Pro 86.9%)</title>
@@ -333,7 +309,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-07-30-gpt-5-6-luna.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-07-30/gpt-5-6-luna-low</id>
     <updated>2026-07-30T00:00:00Z</updated>
-    <summary>GPT-5.6 Luna (Low): price moved from $0.044 to $0.0088 per task; now the cheapest way to reach MMMU-Pro 51.4% to 74.0%, taking it from MiMo-V2.5. New cost record for MMMU-Pro ≥ 70%. Proprietary.</summary>
+    <summary>GPT-5.6 Luna (Low): price moved from $0.044 to $0.0088 per task; now the cheapest way to reach MMMU-Pro 0.0% to 74.0%, taking it from MiMo-V2.5. New cost record for MMMU-Pro ≥ 70%. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-07-24: Claude Opus 5 (Max) (new model, MMMU-Pro 84.7%)</title>
@@ -429,15 +405,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-04-22-mimo-v2-5.png" />
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-04-22/mimo-v2-5-0424</id>
     <updated>2026-04-22T00:00:00Z</updated>
-    <summary>MiMo-V2.5: now the cheapest way to reach MMMU-Pro 51.4% to 75.4% at $0.010 per task, taking it from Gemini 3.1 Flash-Lite, GPT-5 mini, Llama 4 Maverick, and Llama 4 Scout; GPT-5 mini, Llama 4 Maverick, and Llama 4 Scout left the frontier. New cost record for MMMU-Pro ≥ 70%. Open weights.</summary>
-  </entry>
-  <entry>
-    <title>2026-04-03: Gemma 4 E4B (Reasoning) (new model, MMMU-Pro 51.4%)</title>
-    <link href="https://llm-frontier.catalystneuro.com/multimodal/#advances" />
-    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2026-04-03-gemma-4-e4b.png" />
-    <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2026-04-03/gemma-4-e4b</id>
-    <updated>2026-04-03T00:00:00Z</updated>
-    <summary>Gemma 4 E4B (Reasoning): now the cheapest way to reach MMMU-Pro 0.0% to 51.4% at $0.0082 per task, taking it from Llama 4 Scout. New cost record for MMMU-Pro ≥ 50%. Open weights.</summary>
+    <summary>MiMo-V2.5: now the cheapest way to reach MMMU-Pro 0.0% to 75.4% at $0.010 per task, taking it from Gemini 3.1 Flash-Lite, GPT-5 mini, Llama 4 Maverick, and Llama 4 Scout; GPT-5 mini, Llama 4 Maverick, and Llama 4 Scout left the frontier. New cost record for MMMU-Pro ≥ 70%. Open weights.</summary>
   </entry>
   <entry>
     <title>2026-03-03: Gemini 3.1 Flash-Lite (new model, MMMU-Pro 75.5%)</title>
@@ -486,5 +454,29 @@
     <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2025-08-07/gpt-5-mini</id>
     <updated>2025-08-07T00:00:00Z</updated>
     <summary>GPT-5 mini (High): now the cheapest way to reach MMMU-Pro 62.1% to 70.1% at $0.036 per task, taking it from Gemini 2.5 Pro. New cost record for MMMU-Pro ≥ 70%. Proprietary.</summary>
+  </entry>
+  <entry>
+    <title>2025-06-05: Gemini 2.5 Pro (new model, MMMU-Pro 74.9%)</title>
+    <link href="https://llm-frontier.catalystneuro.com/multimodal/#advances" />
+    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2025-06-05-gemini-2-5-pro.png" />
+    <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2025-06-05/gemini-2-5-pro</id>
+    <updated>2025-06-05T00:00:00Z</updated>
+    <summary>Gemini 2.5 Pro: pushed the MMMU-Pro ceiling from 62.1% to 74.9%, at $0.22 per task. New cost record for MMMU-Pro ≥ 70%. Proprietary.</summary>
+  </entry>
+  <entry>
+    <title>2025-04-05: Llama 4 Maverick (new model, MMMU-Pro 62.1%)</title>
+    <link href="https://llm-frontier.catalystneuro.com/multimodal/#advances" />
+    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2025-04-05-llama-4-maverick.png" />
+    <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2025-04-05/llama-4-maverick</id>
+    <updated>2025-04-05T00:00:00Z</updated>
+    <summary>Llama 4 Maverick: now the cheapest way to reach MMMU-Pro 52.9% to 62.1% at $0.036 per task. New cost record for MMMU-Pro ≥ 60%. Open weights.</summary>
+  </entry>
+  <entry>
+    <title>2025-04-05: Llama 4 Scout (new model, MMMU-Pro 52.9%)</title>
+    <link href="https://llm-frontier.catalystneuro.com/multimodal/#advances" />
+    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/multimodal/2025-04-05-llama-4-scout.png" />
+    <id>https://llm-frontier.catalystneuro.com/multimodal/advance/2025-04-05/llama-4-scout</id>
+    <updated>2025-04-05T00:00:00Z</updated>
+    <summary>Llama 4 Scout: now the cheapest way to reach MMMU-Pro 0.0% to 52.9% at $0.011 per task. New cost record for MMMU-Pro ≥ 50%. Open weights.</summary>
   </entry>
 </feed>

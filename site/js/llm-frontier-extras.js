@@ -69,7 +69,7 @@
     return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
   }
   function yesNo(v) { return v == null ? '' : v ? 'yes' : 'no'; }
-  // The index version a row's scores were measured under, from the era list:
+  // The index version a row was last measured under, from the era list:
   // era 0 is before the first boundary, and each later era starts at one.
   function versionOf(era, eras) {
     if (!eras || !eras.length) return '';
@@ -78,12 +78,15 @@
   }
   function mainTable(d) {
     var caps = (d.capabilities || []).filter(function (c) { return !c.own; });
-    var head = ['model', 'lab', 'release_date', 'intelligence_index', 'index_version', 'cost_per_task_usd',
+    var head = ['model', 'lab', 'release_date', 'progress_index', 'intelligence_index', 'intelligence_index_version', 'cost_per_task_usd',
                 'time_per_task_s', 'open_weights', 'retired'];
     caps.forEach(function (c) { head.push(c.label + ' (' + c.metric + (c.percent ? ', %' : '') + ')'); });
     var rows = [head];
+    // The latest Intelligence Index score, from the version its cost was measured on.
+    var intel = {};
+    ((d.intelligence || {}).models || []).forEach(function (m) { intel[m[0]] = m[3]; });
     d.models.forEach(function (m) {
-      var row = [m[0], m[1], m[2], m[3], versionOf(m[9], d.eras), m[4], m[10], yesNo(m[6]), yesNo(m[5])];
+      var row = [m[0], m[1], m[2], m[3], intel[m[0]], versionOf(m[9], d.eras), m[4], m[10], yesNo(m[6]), yesNo(m[5])];
       caps.forEach(function (c, i) { row.push(m[8] ? m[8][i] : null); });
       rows.push(row);
     });

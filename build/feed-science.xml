@@ -4,7 +4,7 @@
   <link href="https://llm-frontier.catalystneuro.com/science/" />
   <link rel="self" href="https://llm-frontier.catalystneuro.com/feed-science.xml" />
   <id>https://llm-frontier.catalystneuro.com/feed-science.xml</id>
-  <updated>2026-12-13T06:00:00Z</updated>
+  <updated>2026-12-22T06:00:00Z</updated>
   <author><name>CatalystNeuro</name></author>
   <subtitle>Each entry is a date on which a model became the cheapest way to reach some level of GPQA Diamond, through a release or a price change.</subtitle>
   <entry>
@@ -69,7 +69,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/science/2026-08-25-granite-4-2-3b.png" />
     <id>https://llm-frontier.catalystneuro.com/science/advance/2026-08-25/granite-4-2-3b</id>
     <updated>2026-08-25T00:00:00Z</updated>
-    <summary>Granite 4.2 3B: now the cheapest way to reach GPQA Diamond 0.0% to 55.9% at $0.0047 per task, taking it from Gemma 4 E4B. Open weights.</summary>
+    <summary>Granite 4.2 3B: now the cheapest way to reach GPQA Diamond 0.0% to 55.9% at $0.0047 per task, taking it from GPT-5.6 Luna. Open weights.</summary>
   </entry>
   <entry>
     <title>2026-08-21: DeepSeek V4 Flash Vision (Max) (new model, GPQA Diamond 91.3%)</title>
@@ -133,7 +133,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/science/2026-07-30-gpt-5-6-luna.png" />
     <id>https://llm-frontier.catalystneuro.com/science/advance/2026-07-30/gpt-5-6-luna-low</id>
     <updated>2026-07-30T00:00:00Z</updated>
-    <summary>GPT-5.6 Luna (Low): price moved from $0.044 to $0.0088 per task; now the cheapest way to reach GPQA Diamond 57.6% to 83.5%, taking it from MiMo-V2.5. New cost record for GPQA Diamond ≥ 80%. Proprietary.</summary>
+    <summary>GPT-5.6 Luna (Low): price moved from $0.044 to $0.0088 per task; now the cheapest way to reach GPQA Diamond 0.0% to 83.5%, taking it from MiMo-V2.5. New cost record for GPQA Diamond ≥ 80%. Proprietary.</summary>
   </entry>
   <entry>
     <title>2026-07-06: Hy3 (new model, GPQA Diamond 89.7%)</title>
@@ -181,15 +181,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/science/2026-04-22-mimo-v2-5.png" />
     <id>https://llm-frontier.catalystneuro.com/science/advance/2026-04-22/mimo-v2-5-0424</id>
     <updated>2026-04-22T00:00:00Z</updated>
-    <summary>MiMo-V2.5: now the cheapest way to reach GPQA Diamond 57.6% to 84.9% at $0.010 per task, taking it from MiniMax-M2.7, GPT-5 mini, NVIDIA Nemotron 3 Nano 30B A3B, gpt-oss-120b, and Llama 4 Scout; GPT-5 mini, NVIDIA Nemotron 3 Nano 30B A3B, gpt-oss-120b, and Llama 4 Scout left the frontier. New cost record for GPQA Diamond ≥ 80%. Open weights.</summary>
-  </entry>
-  <entry>
-    <title>2026-04-03: Gemma 4 E4B (Reasoning) (new model, GPQA Diamond 57.6%)</title>
-    <link href="https://llm-frontier.catalystneuro.com/science/#advances" />
-    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/science/2026-04-03-gemma-4-e4b.png" />
-    <id>https://llm-frontier.catalystneuro.com/science/advance/2026-04-03/gemma-4-e4b</id>
-    <updated>2026-04-03T00:00:00Z</updated>
-    <summary>Gemma 4 E4B (Reasoning): now the cheapest way to reach GPQA Diamond 0.0% to 57.6% at $0.0082 per task, taking it from Llama 4 Scout. Open weights.</summary>
+    <summary>MiMo-V2.5: now the cheapest way to reach GPQA Diamond 0.0% to 84.9% at $0.010 per task, taking it from MiniMax-M2.7, GPT-5 mini, NVIDIA Nemotron 3 Nano 30B A3B, gpt-oss-120b, and Llama 4 Scout; GPT-5 mini, NVIDIA Nemotron 3 Nano 30B A3B, gpt-oss-120b, and Llama 4 Scout left the frontier. New cost record for GPQA Diamond ≥ 80%. Open weights.</summary>
   </entry>
   <entry>
     <title>2026-03-18: MiniMax-M2.7 (new model, GPQA Diamond 87.4%)</title>

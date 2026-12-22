@@ -52,6 +52,7 @@
 
     <div class="pfc-tabs" id="pfc-cap-tabs" role="tablist" aria-label="Capability metric"></div>
     <div class="pfc-navrow">
+      <div class="pfc-eranav" id="pfc-score-nav" role="group" aria-label="Overall score" hidden></div>
       <div class="pfc-eraselect" id="pfc-era-nav" hidden></div>
       <div class="pfc-eranav" id="pfc-axis-nav" hidden></div>
       <div class="pfc-model-find">
@@ -64,7 +65,7 @@
     <div class="pfc-cols">
     <section>
     <h2>The Pareto Frontier Over Time</h2>
-    <p class="pfc-lead" id="pfc-frontier-lead">The cheapest model at each level of the metric, and how that frontier has moved. The tabs switch between the aggregate <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">Intelligence Index</a> and single evaluations that map onto specific applications.</p>
+    <p class="pfc-lead" id="pfc-frontier-lead">The cheapest model at each level of the metric, and how that frontier has moved. The tabs switch between the aggregate <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index">Progress Index</a>, which puts models of any age on one scale, and single evaluations that map onto specific applications. The switch above changes the Overall score to the <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">Intelligence Index</a>.</p>
     <figure class="pfc-figure">
       <div class="pfc-side">
         <div class="pfc-side-chart" id="pfc-frontier"></div>
@@ -72,7 +73,7 @@
       </div>
       <figcaption>
         <details class="pfc-how"><summary>How to read this chart</summary>
-        <p>The dark line is the Pareto frontier on the date set by the slider's right handle: the cheapest way to reach a given level of the selected metric among models released by then, at the prices then in effect. Dragging the right handle back hides models released after that date and moves each model to the price it had then. Dragging the left handle forward hides models released before it, so every frontier is drawn only from models released between the two handles. The gray lines are the frontier on earlier dates, labeled at their right end and marked by ticks under the slider; clicking a tick jumps to that date. Points are colored by provider, and thin lines in the same color join the reasoning levels of one model, from lowest to highest effort. Hollow points are open weights, filled are proprietary, and hovering any point names the model behind it. The cost axis is the same measured cost per Intelligence Index task on every capability tab, so switching between them only moves models vertically; the Decisions tab is the exception, with its own contestants, including dedicated decision models that are not language models, and the Decision Index's own measured cost per 1,000 tasks. Capability scores are the latest measured values; only prices are tracked over time. The current view scores every model on the current index composition and estimates its pre-recomposition costs from the model's own price history, so earlier frontiers are comparable with today's; the archive views instead show exactly the scores and measured costs in effect at the time. Models never measured under the current composition appear only in the archives. On the current view, the Cost / Time per task toggle above the figure swaps the cost axis for Artificial Analysis's measured end-to-end time per task; speeds are only recorded going forward, so positions before a model's first speed measurement use its latest measured speed.</p>
+        <p>The dark line is the Pareto frontier on the date set by the slider's right handle: the cheapest way to reach a given level of the selected metric among models released by then, at the prices then in effect. Dragging the right handle back hides models released after that date and moves each model to the price it had then. Dragging the left handle forward hides models released before it, so every frontier is drawn only from models released between the two handles. The gray lines are the frontier on earlier dates, labeled at their right end and marked by ticks under the slider; clicking a tick jumps to that date. Points are colored by provider, and thin lines in the same color join the reasoning levels of one model, from lowest to highest effort. Hollow points are open weights, filled are proprietary, and hovering any point names the model behind it. The cost axis is the same measured cost per Intelligence Index task on every capability tab, so switching between them only moves models vertically; the Decisions tab is the exception, with its own contestants, including dedicated decision models that are not language models, and the Decision Index's own measured cost per 1,000 tasks. Capability scores are the latest measured values; only prices are tracked over time. Costs are measured on the tasks of Artificial Analysis's Intelligence Index, which changes with each version of that index. The current view puts every cost on the current version and estimates earlier costs from the model's own price history, so earlier frontiers are comparable with today's; the archive views in the dropdown instead show the costs measured on each earlier version. Models never measured on the current version appear only in the archives. When Overall is set to the Intelligence Index, the dropdown selects the version of the scores as well as the costs. On the current view, the Cost / Time per task toggle above the figure swaps the cost axis for Artificial Analysis's measured end-to-end time per task; speeds are only recorded going forward, so positions before a model's first speed measurement use its latest measured speed.</p>
         </details>
       </figcaption>
     </figure>
@@ -87,7 +88,7 @@
 
     <section>
     <h2 id="pfc-records-title">Cost Records by Capability Tier</h2>
-    <p class="pfc-lead" id="pfc-records-lead">The cheapest measured cost per task achieved by any released model at or above each Intelligence Index tier, by release date. Each step is a model that set a new low for its tier.</p>
+    <p class="pfc-lead" id="pfc-records-lead">The cheapest measured cost per task achieved by any released model at or above each Progress Index tier, by release date. Each step is a model that set a new low for its tier.</p>
     <figure class="pfc-figure">
       <div class="pfc-side">
         <div class="pfc-side-chart" id="pfc-records"></div>
@@ -95,7 +96,7 @@
       </div>
       <figcaption>
         <details class="pfc-how"><summary>How to read this chart</summary>
-        <p>Markers are colored by provider, and hollow markers are open weights models. Each model is placed at the price in effect on each date: observed prices from August 2026 onward, and recorded price events before that (see the <a href="../methodology/">methodology</a>). A dashed vertical line marks a recomposition of the underlying benchmark; the running minimum resets there, since neither scores nor measured costs are comparable across it.</p>
+        <p>Markers are colored by provider, and hollow markers are open weights models. Each model is placed at the price in effect on each date: observed prices from August 2026 onward, and recorded price events before that (see the <a href="../methodology/">methodology</a>). A dashed vertical line marks a recomposition of the underlying benchmark; the running minimum resets there, since measured costs are not comparable across it.</p>
         </details>
       </figcaption>
     </figure>
@@ -110,7 +111,7 @@
     </div>
 
     <h2 id="advances">Recent Frontier Advances</h2>
-    <p class="pfc-lead" id="pfc-adv-lead">Each entry is a date on which a model became the cheapest way to reach some level of the Intelligence Index, through a release or a price change. Subscribe to the <a href="../feed-coding.xml">Atom feed</a> to be notified of new ones.</p>
+    <p class="pfc-lead" id="pfc-adv-lead">Each entry is a date on which a model became the cheapest way to reach some level of the Progress Index, through a release or a price change. Subscribe to the <a href="../feed-coding.xml">Atom feed</a> to be notified of new ones.</p>
     <div class="pfc-advances" id="pfc-advances"></div>
     <nav class="pfc-pager" id="pfc-adv-pager" aria-label="Frontier advances pages" hidden>
       <button type="button" id="pfc-adv-prev">Previous</button>
