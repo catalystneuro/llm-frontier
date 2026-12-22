@@ -57,9 +57,11 @@
     <p>Everything the dashboard draws comes from one file, <a href="../data/llm-frontier.json">data/llm-frontier.json</a>, rebuilt every three hours. Its main keys:</p>
     <ul>
       <li><code>updated</code> and <code>updated_at</code>: the date of the data, and the time it last changed.</li>
-      <li><code>models</code>: one row per model, as an array: name, lab, release date, Intelligence Index, cost per task in US dollars, retired flag, open weights flag, the dated changes in cost and index, the capability scores in the order of <code>capabilities</code>, the index era the scores belong to, and the measured time per task, output speed, and time to first answer token.</li>
-      <li><code>capabilities</code>: the metric behind each tab. <code>eras</code>: the dates on which the source recomposed the Intelligence Index.</li>
-      <li><code>tiers</code>, <code>tier_cost</code>, and <code>tier_summary</code>: the cost records for each Intelligence Index tier, with the collapse and halving time derived from them. Keys beginning <code>cap_</code> hold the same for each capability, and keys containing <code>time</code> hold the speed records.</li>
+      <li><code>models</code>: one row per model, as an array: name, lab, release date, Progress Index, cost per task in US dollars, retired flag, open weights flag, the dated changes in cost, the capability scores in the order of <code>capabilities</code>, the index era the cost belongs to, and the measured time per task, output speed, and time to first answer token.</li>
+      <li><code>capabilities</code>: the metric behind each tab, and <code>score</code>, the default one behind Overall. <code>eras</code>: the dates on which the source recomposed the Intelligence Index.</li>
+      <li><code>tiers</code>, <code>tier_cost</code>, and <code>tier_summary</code>: the cost records for each Progress Index tier, with the collapse and halving time derived from them. Keys beginning <code>cap_</code> hold the same for each capability, and keys containing <code>time</code> hold the speed records.</li>
+      <li><code>intelligence</code>: the Overall entries scored on the Intelligence Index, under the same names (<code>models</code>, <code>tiers</code>, <code>tier_cost</code>, <code>advances</code> and so on). The dated changes of its model rows carry the score measured on each date.</li>
+      <li><code>cost_basis</code>: for each model in the current view, its dated costs on the current Intelligence Index version. Costs from earlier versions are scaled onto it.</li>
       <li><code>advances</code>: every date on which the frontier changed, newest first.</li>
       <li><code>decision_models</code>: the Decision Index contestants, in the same row shape, with costs per 1,000 tasks.</li>
     </ul>

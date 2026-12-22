@@ -26,8 +26,11 @@ from llm_cost_frontier.update import (
 REPO = Path(__file__).resolve().parents[1]
 
 
-def model(name, release, iq, cost, open_weights=False, retired=False, caps=None, obs=None, last_seen="2026-09-01"):
+def model(name, release, iq, cost, open_weights=False, retired=False, caps=None, obs=None, last_seen="2026-09-01", progress=None):
+    """A stored model. Its Progress Index is its Intelligence Index plus 250
+    unless given, which puts the fixtures' 40s and 50s among the tiers."""
     return dict(
+        progress_index=iq + 250 if progress is None else progress,
         name=name, creator="Lab", release_date=release, intelligence_index=iq,
         cost_per_task=cost, open_weights=open_weights, capabilities=caps or {},
         retired=retired, first_seen=release, last_seen=last_seen,
@@ -114,7 +117,9 @@ def test_extract_models_skips_invalid_entries():
         source_object(id="undated", release="release-without-a-date"),
         source_object(id="kept"),
     ]
-    assert set(extract_models(payload_for(objs))) == {"kept"}
+    got = extract_models(payload_for(objs))
+    assert set(got) == {"kept", "undated"}
+    assert got["undated"]["release_date"] is None  # assign_slugs() dates it
 
 
 def leaderboard_row(aa_id, name, release="rel"):
@@ -136,7 +141,7 @@ def test_assign_slugs_keeps_known_slugs_by_id_then_name():
     got = assign_slugs(rows, models, no_fetch)
     assert set(got) == {"by-id", "by-name", "gone"}
     assert got["by-id"]["name"] == "New Name"  # a rename upstream keeps its history
-    assert "release" not in got["by-id"]
+    assert got["by-id"]["release"] == "rel"  # stored, so its page can be read again
 
 
 def test_assign_slugs_reads_new_slugs_from_the_release_page():
@@ -209,6 +214,144 @@ def test_merge_records_the_source_id_and_keeps_it():
     assert history["models"]["m"]["aa_id"] == "id-a"
     merge(history, {"n": live_record("N", "2026-01-01", 50.0, 1.0)}, "2026-09-04")
     assert "aa_id" not in history["models"]["n"]
+
+
+# ---- the Progress Index ----
+
+def release_row(id, slug, progress, release="rel", date="2026-01-01"):
+    return dict(id=id, slug=slug, name=slug, releaseDate=date, progressIndex=progress, release=dict(slug=release))
+
+
+def test_assign_slugs_dates_models_from_history_then_the_release_page(capsys):
+    models = {"known": dict(model("Known", "2025-05-05", 50.0, 1.0), aa_id="id-k")}
+    rows = {i: dict(leaderboard_row(i, n), release_date=None) for i, n in (("id-k", "Known"), ("id-n", "New"), ("id-u", "Undated"))}
+    page = payload_for([release_row("id-n", "new", 300.0, date="2026-12-11"), dict(id="id-u", slug="undated")])
+    got = assign_slugs(rows, models, lambda url: page)
+    assert {s: r["release_date"] for s, r in got.items()} == {"known": "2025-05-05", "new": "2026-12-11"}
+    assert "no release date found for Undated" in capsys.readouterr().out
+
+
+def every_slot(models, fetch):
+    from llm_cost_frontier.update import PROGRESS_GROUPS, refresh_progress
+    return sum(refresh_progress(models, slot, fetch, pause=0) for slot in range(PROGRESS_GROUPS))
+
+
+def test_refresh_progress_matches_by_id_then_by_slug_and_date():
+    # The source gave DeepSeek V4.1 Flash's slug to its December update.
+    models = {
+        "renamed": dict(model("A", "2026-01-01", 40.0, 1.0, progress=290.0), aa_id="id-a", release="rel"),
+        "same": dict(model("B", "2026-01-01", 40.0, 1.0, progress=290.0), release="rel"),
+        "reused": dict(model("C", "2025-09-10", 40.0, 1.0, progress=290.0), release="rel"),
+    }
+    page = payload_for([release_row("id-a", "elsewhere", 291.26), release_row("id-b", "same", 292.0),
+                        release_row("id-c", "reused", 333.0), release_row("id-z", "unscored", None)])
+    assert every_slot(models, lambda url: page) == 2
+    assert {s: m["progress_index"] for s, m in models.items()} == {"renamed": 291.3, "same": 292.0, "reused": 290.0}
+
+
+def test_refresh_progress_reads_each_release_once_a_cycle_and_unscored_ones_at_once():
+    from llm_cost_frontier.update import PROGRESS_GROUPS, progress_due
+    models = {f"m{i}": dict(model(f"M{i}", "2026-01-01", 40.0, 1.0), release=f"rel-{i}") for i in range(60)}
+    slots = [progress_due(models, s) for s in range(PROGRESS_GROUPS)]
+    assert sorted(r for due in slots for r in due) == sorted(f"rel-{i}" for i in range(60))
+    models["m0"]["progress_index"] = None
+    assert all("rel-0" in progress_due(models, s) for s in range(PROGRESS_GROUPS))
+    models["m0"]["retired"] = True
+    assert sum("rel-0" in progress_due(models, s) for s in range(PROGRESS_GROUPS)) == 1
+
+
+def test_refresh_progress_refuses_a_rescaled_index_and_survives_a_missing_page(capsys):
+    from llm_cost_frontier.update import refresh_progress
+    from zlib import crc32
+    models = {f"m{i}": dict(model(f"M{i}", "2026-01-01", 40.0 + i, 1.0), aa_id=f"id-{i}", release="rel") for i in range(9)}
+    before = json.dumps(models)
+    slot = crc32(b"rel")
+    page = payload_for([release_row(f"id-{i}", f"m{i}", 295.0 + i) for i in range(9)])
+    with pytest.raises(RuntimeError, match="refresh-progress"):
+        refresh_progress(models, slot, lambda url: page, pause=0)
+
+    def gone(url):
+        raise OSError("page gone")
+
+    assert refresh_progress(models, slot, gone, pause=0) == 0
+    assert "could not read the Progress Index of 1 releases" in capsys.readouterr().out
+    assert json.dumps(models) == before
+
+
+def test_build_output_scores_models_on_the_progress_index():
+    models = three_model_history()
+    models["alpha"]["observations"].append(["2026-05-01", 1.0, 30.0])  # re-scored on the Intelligence Index only
+    models["beta"]["progress_index"] = None
+    out = build_output({"updated": "2026-09-04", "models": models}, events=[])
+    rows = {r[0]: r for r in out["models"]}
+    assert set(rows) == {"Alpha", "Gamma"}  # no score, no row
+    assert rows["Alpha"][3] == 290.0 and rows["Alpha"][7] == 0
+    assert out["score"]["metric"] == "Progress Index"
+    assert models["alpha"]["intelligence_index"] == 40.0  # the history keeps the source's index
+
+
+def test_progress_view_converts_costs_never_measured_on_the_current_basis():
+    # Live tripled across the boundary, so Old's and Cheaper's costs do too.
+    models = {
+        "old": model("Old", "2026-01-01", 40.0, 8.0, retired=True),
+        "cheaper": model("Cheaper", "2026-03-02", 40.0, 2.0, retired=True),
+        "live": model("Live", "2026-08-01", 40.0, 1.0, obs=[["2026-08-01", 1.0, 40.0], ["2026-09-05", 3.0, 30.0]]),
+    }
+    out = build_output({"updated": "2026-09-06", "models": models}, events=[], eras=ERAS)
+    assert [r[:3] for r in out["tier_cost_rebased"]["280"]] == [
+        ["2026-01-01", 24.0, "Old"], ["2026-03-02", 6.0, "Cheaper"], ["2026-08-01", 3.0, "Live"]]
+    assert out["tier_summary_rebased"]["280"]["collapse"] == 8.0
+    assert out["cost_basis"]["Old"] == [["2026-01-01", 24.0]]
+    # The Intelligence Index's scores do not carry over, so neither do its models.
+    assert set(out["intelligence"]["cost_basis"]) == {"Live"}
+
+
+def test_costs_are_scaled_across_every_boundary():
+    from llm_cost_frontier.update import rebased_models
+    eras = [{"start": "2026-03-01"}, {"start": "2026-06-01"}]
+    models = {
+        # Doubled at the first boundary, halved its price, tripled at the second.
+        "m": model("M", "2026-01-01", 40.0, 3.0, obs=[["2026-01-01", 1.0, 40.0], ["2026-03-01", 2.0, 40.0],
+                                                    ["2026-04-01", 1.0, 40.0], ["2026-06-01", 3.0, 40.0]]),
+        "gone": model("Gone", "2026-01-01", 40.0, 0.5, obs=[["2026-01-01", 0.5, 40.0]]),
+    }
+    out = rebased_models(models, eras, convert=True)
+    assert [o[1] for o in out["m"]["observations"]] == [6.0, 6.0, 3.0, 3.0]
+    assert [o[1] for o in out["gone"]["observations"]] == [3.0] and out["gone"]["converted"]
+    assert set(rebased_models(models, eras)) == {"m"}
+
+
+def test_a_fading_capability_warns_and_a_renamed_one_refuses(capsys):
+    from llm_cost_frontier.update import MIN_CAPABILITY_LIVE, check_live_set
+    live = {f"m{i}": dict(live_record(f"M{i}", "2026-01-01", 50.0, 1.0), capabilities={}) for i in range(60)}
+
+    def history(n):
+        return {"models": {s: model(r["name"], "2026-01-01", 50.0, 1.0, caps={"instruction": 80.0} if i < n else {})
+                           for i, (s, r) in enumerate(live.items())}}
+
+    check_live_set(live, history(MIN_CAPABILITY_LIVE - 1), [], "2026-09-04")
+    assert "no live model reports IFBench" in capsys.readouterr().out
+    with pytest.raises(RuntimeError, match="IFBench"):
+        check_live_set(live, history(MIN_CAPABILITY_LIVE), [], "2026-09-04")
+
+
+def test_summary_card_is_kept_when_a_metric_has_no_current_models(tmp_path):
+    from llm_cost_frontier.render import render_current
+    models = {"old": model("Old", "2026-01-01", 40.0, 1.0)}
+    card = tmp_path / "card.png"
+    card.write_bytes(b"last card")
+    render_current({"updated": "2026-09-06"}, models, price_timeline(models, []), card, ERAS, cap=CAPABILITIES[0])
+    assert card.read_bytes() == b"last card"
+
+
+def test_a_cost_first_measured_after_a_boundary_stays_out_of_the_release_era():
+    models = {"rival": model("Rival", "2026-08-01", 40.0, 2.0, obs=[["2026-08-01", 2.0, 40.0], ["2026-09-05", 4.0, 40.0]]),
+              "late": model("Late", "2026-09-01", 40.0, 1.0, obs=[["2026-09-06", 1.0, 40.0]])}
+    recs = tier_records(models, [], tiers=[40], eras=ERAS)["40"]
+    assert [(r[0], r[2]) for r in recs] == [("2026-08-01", "Rival"), ("2026-09-05", "Rival"), ("2026-09-06", "Late")]
+    out = build_output({"updated": "2026-09-06", "models": models}, events=[], eras=ERAS)
+    late = next(r for r in out["models"] if r[0] == "Late")
+    assert late[2] == "2026-09-01" and late[7] == [["2026-09-06", 1.0, 290.0]]  # the row says when measuring began
 
 
 # ---- history merging ----
@@ -368,7 +511,7 @@ def three_model_history():
 
 def test_frontier_advances_for_releases():
     models = three_model_history()
-    advances = frontier_advances(models, [], tier_records(models, []))
+    advances = frontier_advances(models, [], tier_records(models, [], tiers=[40]))
     by_model = {a["model"]: a for a in advances}
     assert list(by_model) == ["Gamma", "Beta", "Alpha"]  # newest first
 
@@ -430,11 +573,14 @@ def test_tier_summary_collapse_and_halving():
     recs = {"40": [["2026-01-01", 1.0, "A", 45.0], ["2026-03-02", 0.25, "C", 46.0]],
             "60": [["2026-01-01", 1.0, "A", 60.0]],
             "70": []}
-    out = tier_summary(recs)
+    out = tier_summary(recs, "2026-03-02")
     assert out["40"]["collapse"] == 4.0
     assert out["40"]["halving_days"] == 30  # 60 days / log2(4)
     assert out["60"]["collapse"] == 1.0 and out["60"]["halving_days"] is None
     assert out["70"] is None
+    # Sixty more days without a new record double the halving time.
+    later = tier_summary(recs, "2026-05-01")["40"]
+    assert later["collapse"] == 4.0 and later["halving_days"] == 60
 
 
 def test_tier_summary_pools_declines_across_eras():
@@ -443,10 +589,10 @@ def test_tier_summary_pools_declines_across_eras():
     # The ratio 0.25 -> 0.6 across the boundary must contribute nothing.
     recs = {"40": [["2026-01-01", 1.0, "A", 45.0], ["2026-03-02", 0.25, "C", 46.0],
                    ["2026-09-05", 0.6, "C", 41.0], ["2026-10-15", 0.3, "D", 42.0]]}
-    out = tier_summary(recs, eras=ERAS)["40"]
+    out = tier_summary(recs, "2026-10-25", eras=ERAS)["40"]
     assert out["first_date"] == "2026-01-01" and out["last_date"] == "2026-10-15"
     assert out["collapse"] == 8.0  # 4x within the old era times 2x within the new
-    assert out["halving_days"] == 33  # (60 + 40) days per 3 halvings
+    assert out["halving_days"] == 99  # (246 + 50) days per 3 halvings: to the old era's last day, and to the data's
 
 
 def test_tier_summary_ignores_a_cost_rise_at_the_boundary_only():
@@ -454,9 +600,9 @@ def test_tier_summary_ignores_a_cost_rise_at_the_boundary_only():
     # cost is not a regression, and the old decline still sets the estimate.
     recs = {"40": [["2026-01-01", 1.0, "A", 45.0], ["2026-03-02", 0.25, "C", 46.0],
                    ["2026-09-05", 0.6, "C", 41.0]]}
-    out = tier_summary(recs, eras=ERAS)["40"]
+    out = tier_summary(recs, "2026-09-05", eras=ERAS)["40"]
     assert out["collapse"] == 4.0
-    assert out["halving_days"] == 30
+    assert out["halving_days"] == 123  # 246 days of the old era per 2 halvings
     assert out["last_cost"] == 0.6  # the current record is still the new-era one
 
 
@@ -549,6 +695,21 @@ def test_models_released_after_the_boundary_still_advance():
     assert new[0]["ceiling_from"] == 42.0
 
 
+def test_a_release_in_the_measurement_gap_competes_with_remeasured_models():
+    # Fresh is re-measured three days after the boundary. Two models released
+    # in between must be compared with it, on the site and on the cards.
+    from llm_cost_frontier.render import state_at
+    from llm_cost_frontier.update import price_timeline
+    models = era_history()
+    models["fresh"]["observations"][-1][0] = "2026-09-08"
+    models["worse"] = model("Worse", "2026-09-06", 41.0, 0.50, obs=[["2026-09-08", 0.50, 41.0]])
+    models["better"] = model("Better", "2026-09-07", 45.0, 0.60, obs=[["2026-09-08", 0.60, 45.0]])
+    new = [a for a in frontier_advances(models, [], {}, eras=ERAS) if a["date"] >= "2026-09-05"]
+    assert [(a["model"], a["owns_from"], a["ceiling_from"]) for a in new] == [("Better", 42.0, 42.0)]
+    state = state_at(price_timeline(models, [], ERAS), "2026-09-06", models=models, eras=ERAS)
+    assert state == {"fresh": (0.30, 42.0), "worse": (0.50, 41.0)}
+
+
 def test_post_boundary_price_cut_still_advances():
     models = era_history()
     models["fresh"]["observations"].append(["2026-09-10", 0.25, 42.0])
@@ -559,8 +720,9 @@ def test_post_boundary_price_cut_still_advances():
 
 def test_readded_models_do_not_leak_old_scores_into_the_new_era():
     # "Readded" is dropped at the boundary and only re-measured on Sep 7, so
-    # between the boundary and its re-measurement it must not sit on the
-    # frontier at its old score, and its re-measurement is not an advance.
+    # it must never sit on the new era's frontier at its old score. It counts
+    # from the boundary at its new score, and the re-measurement is not an
+    # advance.
     models = era_history()
     models["readded"] = model("Readded", "2026-03-01", 60.0, 0.05,
                               obs=[["2026-03-01", 0.05, 60.0], ["2026-09-07", 0.40, 45.0]])
@@ -569,8 +731,9 @@ def test_readded_models_do_not_leak_old_scores_into_the_new_era():
     advances = frontier_advances(models, [], {}, eras=ERAS)
     new = {a["model"]: a for a in advances if a["date"] >= "2026-09-05"}
     assert set(new) == {"Newcomer"}
-    # Newcomer pushed the ceiling above Fresh's 42; Readded's old 60 is gone.
-    assert new["Newcomer"]["ceiling_from"] == 42.0
+    # Newcomer is the cheapest at 44, but not the ceiling: Readded scores 45.
+    assert new["Newcomer"]["ceiling_from"] is None
+    assert new["Newcomer"]["taken_from"] == ["Readded", "Fresh"]
 
 
 def test_mass_move_dates_detects_correlated_shifts():
@@ -848,7 +1011,7 @@ def test_build_output_with_eras():
     by_name = {r[0]: r for r in out["models"]}
     assert by_name["Stale"][9] == 0 and by_name["Fresh"][9] == 1
     assert all(a["date"] < "2026-09-05" for a in out["advances"])
-    s = out["tier_summary"]["40"]
+    s = out["tier_summary"]["280"]
     # First crossed in the old era, current record in the new; the collapse
     # pools within-era declines, which are both flat here.
     assert s["first_date"] == "2026-01-01" and s["last_date"] == "2026-09-05"
@@ -901,7 +1064,7 @@ def test_describe_price_change_and_records():
                             taken_from=["Beta"], displaced=["Beta"]))
     assert "price moved from $0.500 to $0.40 per task" in text
     assert "taking it from Beta, which left the frontier" in text
-    assert "New cost record for index ≥ 40." in text
+    assert "New cost record for Progress Index ≥ 40." in text
     assert text.endswith("Proprietary.")
 
 
@@ -943,12 +1106,12 @@ def test_prerender_writes_what_the_script_writes(tmp_path):
     # The tier table: one row per tier, newest tier first, with its record.
     tiers = home[home.index('id="pfc-tier-table"'):home.index("</tbody>", home.index('id="pfc-tier-table"'))]
     assert tiers.count("<tr>") == len(TIERS)
-    assert "\u2265 50" in tiers and "$2.00" in tiers and "February 1, 2026" in tiers and "Beta (High)" in tiers
-    assert "not yet reached" in tiers  # nothing has reached index 60
+    assert "\u2265 300" in tiers and "$2.00" in tiers and "February 1, 2026" in tiers and "Beta (High)" in tiers
+    assert "not yet reached" in tiers  # nothing has reached 320
     # The advances, in the dashboard's sentences, grouped under their dates.
     adv = home[home.index('id="pfc-advances"'):home.index('id="pfc-adv-pager"')]
     assert adv.count('class="pfc-adv-day"') == 3
-    assert "Now the cheapest way to reach index 0.0 to 45.0 at $0.50 per task" in adv
+    assert "Now the cheapest way to reach Progress Index 0.0 to 295.0 at $0.50 per task" in adv
     assert '<span class="pfc-adv-variant">High: </span>' in adv
     assert "images/advances/2026-02-01-beta.png" in adv and "open weights" in adv
     # The tabs are real links, so the metric pages are reachable without the script.
@@ -958,7 +1121,7 @@ def test_prerender_writes_what_the_script_writes(tmp_path):
     assert '"dateModified":"2026-09-04"' in home
     # A metric page gets its own data: its tiers, its table, its lead.
     coding = out[site / "coding" / "index.html"]
-    assert "\u2265 70%" in coding and "72.5%" in coding and "index 0.0" not in coding
+    assert "\u2265 70%" in coding and "72.5%" in coding and "Progress Index 0.0" not in coding
     assert 'id="pfc-cap-table-wrap" hidden' not in coding and 'id="pfc-cap-table-wrap" hidden' in home
     assert "Measured for 3 of 3 tracked models." in coding
     assert 'href="../">Overall</a>' in coding and '<span class="pfc-tab" role="tab" aria-selected="true">Coding</span>' in coding
@@ -1008,20 +1171,20 @@ def test_prerender_writes_a_page_per_model(tmp_path):
     index = out[site / "models" / "index.html"]
     assert index.count("<tr><td><a href=") == 3 and 'href="beta-high/"' in index and "<h1>Models</h1>" in index
     beta = out[site / "models" / "beta-high" / "index.html"]
-    assert "<h1>Beta (High)</h1>" in beta and "<title>Beta (High): cost per task and Intelligence Index" in beta
+    assert "<h1>Beta (High)</h1>" in beta and "<title>Beta (High): cost per task and Progress Index" in beta
     assert 'rel="canonical" href="https://llm-frontier.catalystneuro.com/models/beta-high/"' in beta
-    assert 'content="Beta (High) by Lab: Intelligence Index score 50.0 at a measured $2.00 per task' in beta
+    assert 'content="Beta (High) by Lab: Progress Index score 300.0 at a measured $2.00 per task' in beta
     # The top of the frontier: cheapest above the next model down, and the ceiling.
-    assert "cheapest way to reach any Intelligence Index level above 45.0 and up to 50.0" in beta
+    assert "cheapest way to reach any Progress Index level above 295.0 and up to 300.0" in beta
     assert "highest-scoring model measured" in beta
     assert 'href="../../#index~beta-high"' in beta and 'href="../../coding/#coding~beta-high"' in beta and "72.5%" in beta
-    assert "cheapest model at Intelligence Index \u2265 50, at $2.00 per task" in beta and "(the current record)" in beta
+    assert "cheapest model at Progress Index \u2265 300, at $2.00 per task" in beta and "(the current record)" in beta
     # The chrome is the home page's, lifted two levels, with the model as the h1.
     assert '<div class="site-title"><a href="../../">' in beta and beta.count("<h1") == 1
     assert 'href="../../models/" aria-current="page"' in beta and 'href="../../style.css"' in beta
     # A dominated model names what beats it; a retired one says so.
     alpha = out[site / "models" / "alpha" / "index.html"]
-    assert "is not on the current Pareto frontier" in alpha and '<a href="../gamma/">Gamma</a> reaches Intelligence Index 45.0 for $0.50' in alpha
+    assert "is not on the current Pareto frontier" in alpha and '<a href="../gamma/">Gamma</a> reaches Progress Index 295.0 for $0.50' in alpha
     assert "retired from live benchmarking" in alpha
     gamma = out[site / "models" / "gamma" / "index.html"]
     assert "open weights" in gamma and "Other Lab models" in gamma
@@ -1323,3 +1486,21 @@ def test_real_history_rebuild_invariants():
         for a in advs:
             assert a["model"] in names
     json.dumps(out)
+
+
+def test_output_carries_both_overall_scores():
+    # The Progress Index is one value on every date; the Intelligence Index is
+    # the value measured then, so an earlier version keeps its own scores.
+    models = era_history()
+    models["fresh"].update(progress_index=300.0, intelligence_index=42.0, cost_per_task=0.30)
+    models["stale"]["progress_index"] = None  # listed only under the Intelligence Index
+    out = build_output({"updated": "2026-09-10", "models": models}, [], None, ERAS)
+    assert [(m[0], m[3]) for m in out["models"]] == [("Fresh", 300.0)]
+    ii = out["intelligence"]
+    assert ii["score"]["metric"] == "Intelligence Index"
+    assert {m[0]: m[3] for m in ii["models"]} == {"Stale": 55.0, "Fresh": 42.0}
+    fresh = next(m for m in ii["models"] if m[0] == "Fresh")
+    assert [h[2] for h in fresh[7]] == [50.0, 42.0]
+    assert out["tiers"] == TIERS and ii["tiers"] == [30, 40, 50, 60]
+    assert [r[2] for r in ii["tier_cost"]["50"]] == ["Stale"]
+    assert set(ii) - {"score"} <= set(out)

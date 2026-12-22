@@ -4,7 +4,7 @@
   <link href="https://llm-frontier.catalystneuro.com/instruction/" />
   <link rel="self" href="https://llm-frontier.catalystneuro.com/feed-instruction.xml" />
   <id>https://llm-frontier.catalystneuro.com/feed-instruction.xml</id>
-  <updated>2026-12-13T06:00:00Z</updated>
+  <updated>2026-12-22T06:00:00Z</updated>
   <author><name>CatalystNeuro</name></author>
   <subtitle>Each entry is a date on which a model became the cheapest way to reach some level of IFBench, through a release or a price change.</subtitle>
   <entry>
@@ -24,20 +24,12 @@
     <summary>Nemotron 3 Ultra 550B A55B (Reasoning): price moved from $0.577 to $0.47 per task; now the cheapest way to reach IFBench 81.3% to 81.4%, taking it from MiniMax-M3. Open weights.</summary>
   </entry>
   <entry>
-    <title>2026-09-23: Ministral 3 8B (price change, IFBench 29.1%)</title>
-    <link href="https://llm-frontier.catalystneuro.com/instruction/#advances" />
-    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/instruction/2026-09-23-ministral-3-8b.png" />
-    <id>https://llm-frontier.catalystneuro.com/instruction/advance/2026-09-23/ministral-3-8b</id>
-    <updated>2026-09-23T00:00:00Z</updated>
-    <summary>Ministral 3 8B: price moved from $0.066 to $0.011 per task; now the cheapest way to reach IFBench 26.8% to 29.1%, taking it from gpt-oss-20b. Open weights.</summary>
-  </entry>
-  <entry>
     <title>2026-09-23: Ministral 3 3B (price change, IFBench 26.8%)</title>
     <link href="https://llm-frontier.catalystneuro.com/instruction/#advances" />
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/instruction/2026-09-23-ministral-3-3b.png" />
     <id>https://llm-frontier.catalystneuro.com/instruction/advance/2026-09-23/ministral-3-3b</id>
     <updated>2026-09-23T00:00:00Z</updated>
-    <summary>Ministral 3 3B: price moved from $0.042 to $0.0078 per task; now the cheapest way to reach IFBench 0.0% to 26.8%, taking it from gpt-oss-20b. Open weights.</summary>
+    <summary>Ministral 3 3B: price moved from $0.042 to $0.0078 per task; now the cheapest way to reach IFBench 0.0% to 26.8%, taking it from Gemma 4 E4B. Open weights.</summary>
   </entry>
   <entry>
     <title>2026-09-11: gpt-oss-20b (High) (price change, IFBench 65.1%)</title>
@@ -45,7 +37,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/instruction/2026-09-11-gpt-oss-20b.png" />
     <id>https://llm-frontier.catalystneuro.com/instruction/advance/2026-09-11/gpt-oss-20b</id>
     <updated>2026-09-11T00:00:00Z</updated>
-    <summary>gpt-oss-20b (High): price moved from $0.014 to $0.011 per task; now the cheapest way to reach IFBench 0.0% to 65.1%. Open weights.</summary>
+    <summary>gpt-oss-20b (High): price moved from $0.014 to $0.011 per task; now the cheapest way to reach IFBench 44.2% to 65.1%. Open weights.</summary>
   </entry>
   <entry>
     <title>2026-06-01: MiniMax-M3 (new model, IFBench 82.9%)</title>
@@ -77,15 +69,7 @@
     <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/instruction/2026-04-22-mimo-v2-5.png" />
     <id>https://llm-frontier.catalystneuro.com/instruction/advance/2026-04-22/mimo-v2-5-0424</id>
     <updated>2026-04-22T00:00:00Z</updated>
-    <summary>MiMo-V2.5: now the cheapest way to reach IFBench 44.2% to 67.1% at $0.010 per task, taking it from NVIDIA Nemotron 3 Nano 30B A3B and gpt-oss-120b; gpt-oss-120b left the frontier. New cost record for IFBench ≥ 60%. Open weights.</summary>
-  </entry>
-  <entry>
-    <title>2026-04-03: Gemma 4 E4B (Reasoning) (new model, IFBench 44.2%)</title>
-    <link href="https://llm-frontier.catalystneuro.com/instruction/#advances" />
-    <link rel="enclosure" type="image/png" href="https://llm-frontier.catalystneuro.com/images/advances/instruction/2026-04-03-gemma-4-e4b.png" />
-    <id>https://llm-frontier.catalystneuro.com/instruction/advance/2026-04-03/gemma-4-e4b</id>
-    <updated>2026-04-03T00:00:00Z</updated>
-    <summary>Gemma 4 E4B (Reasoning): now the cheapest way to reach IFBench 0.0% to 44.2% at $0.0082 per task, taking it from gpt-oss-120b and Llama 4 Scout; Llama 4 Scout left the frontier. Open weights.</summary>
+    <summary>MiMo-V2.5: now the cheapest way to reach IFBench 0.0% to 67.1% at $0.010 per task, taking it from NVIDIA Nemotron 3 Nano 30B A3B, gpt-oss-120b, and Llama 4 Scout; gpt-oss-120b and Llama 4 Scout left the frontier. New cost record for IFBench ≥ 60%. Open weights.</summary>
   </entry>
   <entry>
     <title>2026-03-03: Gemini 3.1 Flash-Lite (new model, IFBench 77.2%)</title>

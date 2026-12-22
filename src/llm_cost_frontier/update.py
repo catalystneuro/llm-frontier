@@ -1,9 +1,11 @@
-"""Track the Pareto frontier of LLM intelligence against measured cost per task.
+"""Track the Pareto frontier of LLM capability against measured cost per task.
 
 The model leaderboard on artificialanalysis.ai embeds a row for every model it
-currently lists, including the measured cost per Intelligence Index task. This
-module fetches that page, parses the rows, merges them into a cumulative
-history, applies known price events, and writes the JSON and Atom feed that the
+currently lists, including the measured cost per Intelligence Index task. The
+capability score is the Artificial Analysis Progress Index, which is on one
+scale for models of any age and is read from each release's own page. This
+module fetches those pages, merges them into a cumulative history, applies
+known price events, and writes the JSON and Atom feed that the
 dashboard at llm-frontier.catalystneuro.com renders.
 
 The history keeps every observed (date, cost, index) per model, appending an
@@ -20,7 +22,10 @@ import json
 import math
 import os
 import re
+import statistics
+import time
 import urllib.request
+import zlib
 from pathlib import Path
 
 DEFAULT_HISTORY = Path("data/history.json")
@@ -40,9 +45,35 @@ FEED_ENTRIES = 60
 # models included; the source then moved that dataset into a separate encrypted
 # file, which this updater does not read.
 SOURCE_PAGE = "https://artificialanalysis.ai/leaderboards/models"
-# A release's own page, read only to learn the slugs of models that are new.
+# A release's own page. It lists every reasoning level of the release with its
+# id, slug, release date and Progress Index, so it is read once for a release
+# that is new, and again in rotation to pick up refits of the Progress Index.
 MODEL_PAGE = "https://artificialanalysis.ai/models/"
-TIERS = [30, 40, 50, 60]
+# The Overall score. The Intelligence Index is recomposed every few months and
+# its versions are not comparable; the Progress Index is the source's item
+# response theory estimate of capability on one scale over time, and the one
+# its own cost-over-time charts set thresholds on. The tiers are those charts'.
+PROGRESS_NAME = "Progress Index"
+PROGRESS_VERSION = "v1"
+PROGRESS_URL = "https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index"
+TIERS = [200, 240, 260, 280, 300, 320, 340]
+# The other Overall score. Each version is on its own scale, so its tiers
+# compare models within a version, not across versions.
+INTELLIGENCE_TIERS = [30, 40, 50, 60]
+INTELLIGENCE = {"key": "intelligence", "label": "Intelligence Index", "metric": "Intelligence Index", "percent": False,
+                "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+                "page": "#intelligence"}
+# Release pages are re-read in this many groups, one group per three-hourly
+# run, so each is read about every two days.
+PROGRESS_GROUPS = 16
+# A median move this large across the models re-read in one run is a new
+# version or a rescaling of the Progress Index, not a refit.
+PROGRESS_MAX_SHIFT = 3.0
+PROGRESS_MIN_COMPARED = 8
+# A capability field that vanishes from the live rows stops the update when at
+# least this many live models had it (a rename); below that the source has been
+# winding the evaluation down, and the tab keeps its archives.
+MIN_CAPABILITY_LIVE = 10
 # The Decision Index's cost record tiers are fixed at 60 to 75 in steps of five,
 # the band its live contestants occupy (about 58 to 77 under v2.1).
 DECISION_TIERS = [60, 65, 70, 75]
@@ -175,8 +206,9 @@ def enclosing_object(s: str, idx: int) -> dict:
 def extract_models(payload: str) -> dict:
     """The leaderboard's rows as {source id: record}, in the shape merge()
     takes plus the slug of each row's release. A row carries no slug of its
-    own and no release date: assign_slugs() supplies the first, and the
-    second comes from the list of releases the same page embeds."""
+    own and no release date; assign_slugs() supplies both. Until December 14,
+    2026 the page also embedded a list of releases with their dates, which is
+    still used if it is there."""
     released = {}
     for m in re.finditer(r'"releaseDate":\s*"', payload):
         o = enclosing_object(payload, m.start())
@@ -188,7 +220,7 @@ def extract_models(payload: str) -> dict:
         cost = o.get("intelligenceIndexCostPerTask")
         iq = o.get("intelligenceIndex")
         release = (o.get("release") or {}).get("slug")
-        if cost is None or iq is None or not o.get("id") or not o.get("name") or release not in released:
+        if cost is None or iq is None or not o.get("id") or not o.get("name") or not release:
             continue
         if float(cost) <= 0:
             continue  # free or promotional endpoints distort the cost axis
@@ -207,7 +239,7 @@ def extract_models(payload: str) -> dict:
             release=release,
             name=o["name"],
             creator=o.get("modelCreatorName") or "",
-            release_date=released[release],
+            release_date=released.get(release),
             intelligence_index=round(float(iq), 1),
             cost_per_task=round(float(cost), 6),
             open_weights=bool(o.get("isOpenWeights")),
@@ -219,8 +251,97 @@ def extract_models(payload: str) -> dict:
     return models
 
 
+def release_rows(payload: str) -> dict:
+    """The models a release's page lists, as {source id: {slug, release,
+    release_date, progress_index}}. The page also lists the models it
+    compares the release with, and those rows are just as good."""
+    out = {}
+    for m in re.finditer(r'"releaseDate":\s*"', payload):
+        try:
+            o = enclosing_object(payload, m.start())
+        except ValueError:  # a fragment that is not plain JSON
+            continue
+        if not o.get("id") or not o.get("slug"):
+            continue
+        p = o.get("progressIndex")
+        out[o["id"]] = dict(slug=o["slug"], release=(o.get("release") or {}).get("slug"), release_date=o["releaseDate"][:10],
+                            progress_index=round(float(p), 1) if isinstance(p, (int, float)) else None)
+    return out
+
+
+def progress_due(models: dict, slot: int) -> list:
+    """The releases whose pages this run reads: one group of them in rotation,
+    and any with a live model that has no Progress Index yet. A model whose
+    release is not recorded has no page to read."""
+    due = set()
+    for m in models.values():
+        release = m.get("release")
+        if release and (zlib.crc32(release.encode()) % PROGRESS_GROUPS == slot % PROGRESS_GROUPS
+                        or (not m.get("retired") and m.get("progress_index") is None)):
+            due.add(release)
+    return sorted(due)
+
+
+def refresh_progress(models: dict, slot: int, fetch=None, pause: float = 0.5) -> int:
+    """Read the due release pages and record each model's Progress Index.
+
+    Only the latest value is kept: the source fits all models jointly, so a
+    refit moves old models too, and the newest fit is the best estimate for
+    every date. Rows are matched by the source's id. A model stored before ids
+    were recorded is matched by slug and release date together, since the
+    source hands a slug on to a successor (DeepSeek V4.1 Flash's went to its
+    December update). A page that cannot be read leaves its
+    models' values as they were. Refuses a refresh in which the scores moved
+    together, before changing any of them."""
+    fetch = fetch or fetch_payload
+    rows, failed = {}, []
+    for i, release in enumerate(progress_due(models, slot)):
+        if i and pause:
+            time.sleep(pause)
+        try:
+            rows.update(release_rows(fetch(MODEL_PAGE + release)))
+        except Exception as err:  # noqa: BLE001
+            failed.append(f"{release} ({' '.join(str(err).split())})")
+    if failed:
+        print(f"::warning::could not read the Progress Index of {len(failed)} releases: {', '.join(failed)}")
+    by_slug = {r["slug"]: r for r in rows.values()}
+    new = {}
+    for slug, m in models.items():
+        row = rows.get(m["aa_id"]) if m.get("aa_id") else by_slug.get(slug)
+        if row and not m.get("aa_id") and row["release_date"] != m["release_date"]:
+            continue
+        if row and row["progress_index"] is not None:
+            new[slug] = row["progress_index"]
+    shifts = sorted(abs(v - models[s]["progress_index"]) for s, v in new.items() if models[s].get("progress_index") is not None)
+    if len(shifts) >= PROGRESS_MIN_COMPARED and shifts[len(shifts) // 2] > PROGRESS_MAX_SHIFT:
+        raise RuntimeError(
+            f"median Progress Index shift is {shifts[len(shifts) // 2]:.1f} points across {len(shifts)} models; if the source "
+            f"released a new version, every model must be re-read at once (--refresh-progress)")
+    for slug, v in new.items():
+        models[slug]["progress_index"] = v
+    return len(new)
+
+
+def progress_models(models: dict) -> dict:
+    """The models with the Progress Index standing in for the Intelligence
+    Index, so the frontier machinery applies unchanged. Like a capability
+    score it is the latest value on every date. Eras still matter: the cost
+    is measured on the Intelligence Index's tasks, which each recomposition
+    changes. A model with no Progress Index is left out."""
+    out = {}
+    for slug, m in models.items():
+        v = m.get("progress_index")
+        if v is None:
+            continue
+        mm = dict(m)
+        mm["intelligence_index"] = v
+        mm["observations"] = [[o[0], o[1], v] + list(o[3:]) for o in (m.get("observations") or [])]
+        out[slug] = mm
+    return out
+
+
 def assign_slugs(rows: dict, models: dict, fetch=None) -> dict:
-    """Key the leaderboard rows by the slugs the history uses.
+    """Key the leaderboard rows by the slugs the history uses, and date them.
 
     A model the history already has keeps its slug: it is matched by the
     source's id for the model, which the source documents as stable, or, for
@@ -235,7 +356,11 @@ def assign_slugs(rows: dict, models: dict, fetch=None) -> dict:
     Step 5 Preview off the step-5 page when it released Step 5, and taking
     that slug would merge the new model into the older model's history. The
     new model then gets the slug with its release date appended. Known models
-    are keyed before new ones, so the result does not depend on row order."""
+    are keyed before new ones, so the result does not depend on row order.
+
+    A known model keeps its release date and a new one takes the date on its
+    release's page. A new model with no date is left out with a warning until
+    a later run finds one, since every derivation is by date."""
     fetch = fetch or fetch_payload
     by_id = {m["aa_id"]: slug for slug, m in models.items() if m.get("aa_id")}
     by_name = {}
@@ -245,22 +370,30 @@ def assign_slugs(rows: dict, models: dict, fetch=None) -> dict:
     out = {}
     new = []
     for aa_id, row in rows.items():
-        rec = {k: v for k, v in row.items() if k != "release"}
+        rec = dict(row)
         slug = by_id.get(aa_id) or by_name.get(rec["name"])
         if slug is None:
             new.append((aa_id, row["release"], rec))
             continue
         if slug in out:
             raise RuntimeError(f"{out[slug]['name']} and {rec['name']} both resolve to the slug {slug}; refusing to update")
+        rec["release_date"] = rec["release_date"] or models[slug]["release_date"]
         out[slug] = rec
     pages = {}
+    dates = {}
     for aa_id, release, rec in new:
         if release not in pages:
             try:
-                pages[release] = dict(re.findall(r'\{"id":\s*"([^"]+)",\s*"slug":\s*"([^"]+)"', fetch(MODEL_PAGE + release)))
+                page = fetch(MODEL_PAGE + release)
+                pages[release] = dict(re.findall(r'\{"id":\s*"([^"]+)",\s*"slug":\s*"([^"]+)"', page))
+                dates.update({i: r["release_date"] for i, r in release_rows(page).items()})
             except Exception as err:  # noqa: BLE001
                 print(f"::warning::could not read the page of release {release}: {' '.join(str(err).split())}")
                 pages[release] = {}
+        rec["release_date"] = rec["release_date"] or dates.get(aa_id)
+        if not rec["release_date"]:
+            print(f"::warning::no release date found for {rec['name']}; leaving it out until one is")
+            continue
         slug = pages[release].get(aa_id)
         if slug is None:
             slug = slugify(rec["name"])
@@ -402,7 +535,7 @@ def merge(history: dict, live: dict, today: str) -> dict:
             capabilities=rec.get("capabilities") or prev.get("capabilities") or {},
             time_per_task=tpt or prev.get("time_per_task"),
             **({"time_history": prev["time_history"]} if prev.get("time_history") else {}),
-            **({"aa_id": rec.get("aa_id") or prev["aa_id"]} if rec.get("aa_id") or prev.get("aa_id") else {}),
+            **{k: rec.get(k) or prev[k] for k in ("aa_id", "release", "progress_index") if rec.get(k) or prev.get(k)},
             speed_tps=rec.get("speed_tps") or prev.get("speed_tps"),
             ttft=rec.get("ttft") or prev.get("ttft"),
             retired=False,
@@ -521,16 +654,22 @@ def model_era(m: dict, eras: list) -> int:
     return era_index(last, eras)
 
 
-def cost_changes(slug: str, m: dict, events: list) -> list:
+def cost_changes(slug: str, m: dict, events: list, eras: list = None) -> list:
     """Dated changes for one model: [[date, cost, iq, note], ...], starting at
     release. An entry is added whenever the cost or the index moves, so the
-    index a model had on a given date is recoverable."""
+    index a model had on a given date is recoverable.
+
+    The first observation is dated to the release, unless an era boundary
+    lies between them: that cost was measured on the later era's tasks, so it
+    starts at the observation and never competes in the era of the release."""
     obs = sorted(m.get("observations") or [[m.get("last_seen", m["release_date"]), m["cost_per_task"], m["intelligence_index"]]])
     first_cost, first_iq = obs[0][1], obs[0][2]
     first_t = obs[0][3] if len(obs[0]) > 3 else None
     out = []
     ev = next((e for e in events if slug.startswith(e["slug_prefix"])), None)
-    if ev and m["release_date"] < ev["cut_date"]:
+    if era_index(obs[0][0], eras) > era_index(m["release_date"], eras):
+        out.append([obs[0][0], first_cost, first_iq, first_t, None])
+    elif ev and m["release_date"] < ev["cut_date"]:
         out.append([m["release_date"], first_cost * ev["multiplier_before"], first_iq, first_t, "at launch price"])
         out.append([ev["cut_date"], first_cost, first_iq, first_t, f"price cut (released {m['release_date']})"])
     else:
@@ -545,12 +684,12 @@ def cost_changes(slug: str, m: dict, events: list) -> list:
     return out
 
 
-def price_timeline(models: dict, events: list) -> list:
+def price_timeline(models: dict, events: list, eras: list = None) -> list:
     """All dated changes across models as (date, cost, slug, iq, note), with
     the cost and index in effect on each date."""
     out = []
     for slug, m in models.items():
-        for date, cost, iq, _t, note in cost_changes(slug, m, events):
+        for date, cost, iq, _t, note in cost_changes(slug, m, events, eras):
             out.append([date, cost, slug, iq, note])
     out.sort(key=lambda e: (e[0], e[1]))
     return out
@@ -564,7 +703,7 @@ def tier_records(models: dict, events: list, tiers: list = None, eras: list = No
     the source recomposed, models released in the gap would otherwise hold
     the era's minimum alone until every live model is re-measured, and that
     re-measurement would count as a cost decline."""
-    timeline = price_timeline(models, events)
+    timeline = price_timeline(models, events, eras)
     starts = [e["start"] for e in eras or []]
     obs_dates = sorted({o[0] for m in models.values() for o in m.get("observations") or []})
     for s in starts:
@@ -613,7 +752,7 @@ def mass_move_dates(models: dict, events: list, eras: list = None) -> list:
     at once: at least MASS_MOVE_MIN of them and MASS_MOVE_FRACTION of the
     models measured at that point. These are re-measurements of the evaluation
     suite, not waves of price changes."""
-    timeline = price_timeline(models, events)
+    timeline = price_timeline(models, events, eras)
     by_date = {}
     for date, cost, slug, iq, note in timeline:
         by_date.setdefault(date, []).append((cost, slug))
@@ -634,6 +773,21 @@ def mass_move_dates(models: dict, events: list, eras: list = None) -> list:
     return out
 
 
+def era_opening(timeline: list, models: dict, eras: list, era: int) -> dict:
+    """{slug: (cost, iq)} at the start of an era: every model released before
+    the boundary, at its first measurement inside the era. The source can take
+    days to publish that measurement, and a model released in the gap would
+    otherwise be compared against an empty frontier."""
+    if not era:
+        return {}
+    start = eras[era - 1]["start"]
+    state = {}
+    for date, cost, slug, iq, _note in timeline:
+        if slug not in state and models[slug]["release_date"] < start and era_index(date, eras) == era:
+            state[slug] = (cost, iq)
+    return state
+
+
 def frontier_advances(models: dict, events: list, records: dict, eras: list = None) -> list:
     """Dates on which the Pareto frontier changed, newest first.
 
@@ -643,7 +797,7 @@ def frontier_advances(models: dict, events: list, records: dict, eras: list = No
     it moves the frontier because the yardstick changed, which is not news
     about the model.
     """
-    timeline = price_timeline(models, events)
+    timeline = price_timeline(models, events, eras)
     mass_days = set(mass_move_dates(models, events, eras))
     record_keys = {(r[0], r[2]): t for t, recs in records.items() for r in recs}
     state = {}
@@ -658,11 +812,9 @@ def frontier_advances(models: dict, events: list, records: dict, eras: list = No
         ev_era = era_index(date, eras)
         if ev_era > cur_era:
             # Everything measured so far predates the boundary, so nothing in
-            # the state is comparable in the new era. Models re-enter at their
-            # first in-era observation (a rebase), which also covers models the
-            # source drops at the boundary and re-measures days later.
-            state = {}
-            current = set()
+            # the state is comparable in the new era.
+            state = era_opening(timeline, models, eras, ev_era)
+            current = pareto(state)
             cur_era = ev_era
         changed = {}
         state_before = dict(state)
@@ -764,42 +916,63 @@ def settled_date(models: dict, events: list, eras: list) -> str:
     return settled
 
 
-def rebased_models(models: dict, eras: list) -> dict:
+def era_costs(models: dict, eras: list) -> tuple:
+    """Each model's settled observations by era, {slug: {era: [obs, ...]}}, and
+    the median cost ratio across each boundary among the models measured on
+    both sides. Measurements from an era's unsettled window are dropped, since
+    they were revised en masse, unless a model has no others in that era."""
+    settled = [""] + [settled_date(models, [], eras[:e + 1]) for e in range(len(eras))]
+    by_era = {}
+    for slug, m in models.items():
+        groups = {}
+        for o in sorted(m.get("observations") or [[m.get("last_seen", m["release_date"]), m["cost_per_task"], m["intelligence_index"]]]):
+            if o[1] > 0:
+                groups.setdefault(era_index(o[0], eras), []).append(o)
+        by_era[slug] = {e: [o for o in obs if o[0] >= settled[e]] or obs[-1:] for e, obs in groups.items()}
+    ratios = []
+    for e in range(len(eras)):
+        rs = [g[e + 1][0][1] / g[e][-1][1] for g in by_era.values() if e in g and e + 1 in g]
+        ratios.append(statistics.median(rs) if rs else None)
+    return by_era, ratios
+
+
+def rebased_models(models: dict, eras: list, convert: bool = False) -> dict:
     """Models projected onto the current era's basis, so history is drawable
     in one continuous series: scores are the current measurements, and costs
-    before the last boundary are today's cost scaled by the model's own price
-    ratios (a price change is a ratio, so it survives the basis change, while
-    suite changes never leak in). Within the current era, measurements before
-    the settled date are dropped, since they were revised en masse. Models
-    never measured on the current basis are excluded; they belong to the
-    archived eras."""
+    from earlier eras are scaled onto the current tasks. At each boundary a
+    model measured on both sides is scaled by its own cost ratio across it, so
+    its price changes within an era carry over and suite changes never leak in.
+
+    A model never measured on the current basis is left out, unless convert is
+    set: then the boundaries after its last era are crossed with the median
+    ratio of the models measured on both sides, and it is marked `converted`.
+    That needs a score that means the same in every era, as the Progress Index
+    does."""
     if not eras:
         return models
-    boundary = eras[-1]["start"]
-    settled = settled_date(models, [], eras)
+    by_era, ratios = era_costs(models, eras)
     out = {}
     for slug, m in models.items():
-        if model_era(m, eras) < len(eras):
+        groups = by_era[slug]
+        if not groups:
             continue
-        obs = sorted(m.get("observations") or [[m.get("last_seen", m["release_date"]), m["cost_per_task"], m["intelligence_index"]]])
-        cur_iq, cur_cost = m["intelligence_index"], m["cost_per_task"]
-        old = [o for o in obs if o[0] < boundary]
-        settled_obs = [o for o in obs if o[0] >= settled]
-        # The scaled old history anchors at the first settled measurement, so
-        # the series is continuous there and later price changes within the
-        # current era are not projected backward.
-        anchor = settled_obs[0][1] if settled_obs else cur_cost
-        robs = []
-        if old and old[-1][1] > 0:
-            last_old = old[-1][1]
-            robs += [[o[0], round(anchor * o[1] / last_old, 6), cur_iq] for o in old]
-        robs += [[o[0], o[1], cur_iq] for o in settled_obs]
-        if not robs:
-            robs = [[m["release_date"], cur_cost, cur_iq]]
-        mm = dict(m)
-        mm["observations"] = robs
-        out[slug] = mm
+        last = max(groups)
+        missing = ratios[last:]
+        if missing and (not convert or None in missing):
+            continue
+        factor = {last: math.prod(missing)}
+        order = sorted(groups)
+        for before, after in reversed(list(zip(order, order[1:]))):
+            factor[before] = factor[after] * groups[after][0][1] / groups[before][-1][1]
+        obs = [[o[0], round(o[1] * factor[e], 6), m["intelligence_index"]] for e in order for o in groups[e]]
+        out[slug] = dict(m, observations=obs, cost_per_task=obs[-1][1], converted=bool(missing))
     return out
+
+
+def cost_basis(rebased: dict, events: list) -> dict:
+    """{name: [[date, cost], ...]}: each model's cost on the current basis from
+    its release on, which the current view draws."""
+    return {m["name"]: [[c[0], round(c[1], 6)] for c in cost_changes(slug, m, events)] for slug, m in rebased.items()}
 
 
 def time_models(models: dict, eras: list) -> dict:
@@ -938,7 +1111,7 @@ def capability_models(models: dict, key: str) -> dict:
     return out
 
 
-def tier_summary(records: dict, eras: list = None) -> dict:
+def tier_summary(records: dict, end: str, eras: list = None) -> dict:
     """Collapse and halving time per tier, using the full record history.
 
     A cost ratio is only ever taken within one era, since a recomposition
@@ -946,7 +1119,11 @@ def tier_summary(records: dict, eras: list = None) -> dict:
     and its own span of days, and the contributions are pooled. The collapse
     is the product of the within-era ratios, and the halving time is the
     pooled days per pooled halving, so older eras keep informing the estimate
-    without a cost ever being compared across a boundary."""
+    without a cost ever being compared across a boundary.
+
+    A span runs to `end`, the date of the data (or to its era's last day), not
+    to the last record: the days since a record that nothing has beaten are
+    days in which the cost did not fall."""
     out = {}
     for t, recs in records.items():
         if not recs:
@@ -958,8 +1135,11 @@ def tier_summary(records: dict, eras: list = None) -> dict:
             groups.setdefault(era_index(r[0], eras), []).append(r)
         days = 0
         log_drop = 0.0
-        for g in groups.values():
-            days += (dt.date.fromisoformat(g[-1][0]) - dt.date.fromisoformat(g[0][0])).days
+        for e, g in groups.items():
+            stop = dt.date.fromisoformat(end)
+            if eras and e < len(eras):
+                stop = min(stop, dt.date.fromisoformat(eras[e]["start"]) - dt.timedelta(days=1))
+            days += (stop - dt.date.fromisoformat(g[0][0])).days
             log_drop += math.log2(g[0][1] / g[-1][1])
         out[t] = dict(
             first_date=first[0], first_model=first[2], first_cost=first[1],
@@ -983,7 +1163,7 @@ def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> 
     rows = []
     for slug, m in sorted(dmodels.items(), key=lambda kv: (kv[1]["release_date"], kv[1]["name"])):
         real_t = dated_times(m)
-        changes = [[d, round(c, 6), iq] + ([real_t[d]] if real_t.get(d) else []) for d, c, iq, _t, _n in cost_changes(slug, m, [])]
+        changes = [[d, round(c, 6), iq] + ([real_t[d]] if real_t.get(d) else []) for d, c, iq, _t, _n in cost_changes(slug, m, [], eras)]
         ow = m.get("open_weights")
         rows.append([m["name"], m["creator"], m["release_date"], m["intelligence_index"], m["cost_per_task"], int(m["retired"]),
                      None if ow is None else int(ow), changes if len(changes) > 1 else 0, [], model_era(m, eras),
@@ -995,7 +1175,8 @@ def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> 
     # open_weights stays unknown (None) on the rows; the derivations want a bool.
     fm = {s: dict(m, open_weights=bool(m.get("open_weights"))) for s, m in dmodels.items()}
     recs = tier_records(fm, [], tiers, eras=eras)
-    recs_r = tier_records(rebased_models(fm, eras), [], tiers)
+    on_basis = rebased_models(fm, eras)
+    recs_r = tier_records(on_basis, [], tiers)
     tm = time_models(fm, eras)
     recs_t = tier_records(tm, [], tiers)
     era_tier_time, era_time_advances = [], []
@@ -1006,10 +1187,12 @@ def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> 
         era_time_advances.append(frontier_advances(etm, [], recs_e))
     if today is None:
         today = dt.date.fromisoformat(max(m.get("last_seen") or m["release_date"] for m in dmodels.values()))
-    return dict(rows=rows, tiers=tiers, tier_cost=recs, tier_summary=tier_summary(recs, eras=eras),
-                tier_cost_rebased=recs_r, tier_summary_rebased=tier_summary(recs_r),
+    # The last day this page was read: a failed fetch is not a day without a decline.
+    end = max(m.get("last_seen") or m["release_date"] for m in dmodels.values())
+    return dict(rows=rows, tiers=tiers, cost_basis=cost_basis(on_basis, []), tier_cost=recs, tier_summary=tier_summary(recs, end, eras=eras),
+                tier_cost_rebased=recs_r, tier_summary_rebased=tier_summary(recs_r, end),
                 advances=frontier_advances(fm, [], recs, eras=eras),
-                tier_time=recs_t, tier_time_summary=tier_summary(recs_t),
+                tier_time=recs_t, tier_time_summary=tier_summary(recs_t, end),
                 time_advances=frontier_advances(tm, [], recs_t),
                 era_tier_time=era_tier_time, era_time_advances=era_time_advances,
                 eras=[[e["start"], e.get("note", ""), e.get("label", ""), e.get("label_before", ""), settled_date(fm, [], eras)] for e in eras],
@@ -1019,13 +1202,8 @@ def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> 
                             llm=sum(1 for m in live if m.get("kind") != "decision")))
 
 
-def build_output(history: dict, events: list, overrides: dict | None = None, eras: list | None = None,
-                 decision: dict | None = None, decision_eras: list | None = None) -> dict:
-    today = dt.date.fromisoformat(history["updated"])
-    models = history["models"]
-    if overrides:
-        apply_overrides(models, overrides)
-    current_era = len(eras or [])
+def model_rows(models: dict, events: list, eras: list) -> list:
+    """The dashboard's row per model, oldest release first."""
     rows = []
     for slug, m in sorted(models.items(), key=lambda kv: (kv[1]["release_date"], kv[1]["name"])):
         # Change rows carry a time only on dates it was actually measured;
@@ -1034,7 +1212,7 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
         # Backfilled measurements on dates without a change row are added as
         # display-only rows carrying the cost and index then in effect.
         real_t = dated_times(m)
-        cc = cost_changes(slug, m, events)
+        cc = cost_changes(slug, m, events, eras)
         changes = [[d, round(c, 6), iq] + ([real_t[d]] if real_t.get(d) else []) for d, c, iq, _t, _n in cc]
         for d in sorted(set(real_t) - {r[0] for r in changes}):
             eff = [r for r in cc if r[0] <= d]
@@ -1043,15 +1221,49 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
         changes.sort(key=lambda r: r[0])
         caps = m.get("capabilities") or {}
         row = [m["name"], m["creator"], m["release_date"], m["intelligence_index"], m["cost_per_task"], int(m["retired"]), int(m["open_weights"]),
-               changes if len(changes) > 1 else 0,
+               changes if len(changes) > 1 or changes[0][0] != m["release_date"] else 0,
                [caps.get(c["key"]) for c in CAPABILITIES],
                model_era(m, eras),
                m.get("time_per_task"), m.get("speed_tps"), m.get("ttft")]
         rows.append(row)
-    records = tier_records(models, events, eras=eras)
-    advances = frontier_advances(models, events, records, eras=eras)
+    return rows
+
+
+def overall_output(models: dict, events: list, eras: list, tiers: list, end: str, convert: bool = False) -> dict:
+    """One Overall score's dashboard entries. The Progress Index's are the
+    file's top-level keys; the Intelligence Index's are the same keys under
+    `intelligence`. Given the stored models as they are, every score is the one
+    measured at the time, so an earlier index version shows its own scores.
+    `convert` is for a score on one scale over time (see rebased_models)."""
+    eras = eras or []
+    records = tier_records(models, events, tiers, eras=eras)
+    on_basis = rebased_models(models, eras, convert)
+    rebased = tier_records(on_basis, events, tiers)
+    tmodels = time_models(models, eras)
+    tier_time = tier_records(tmodels, [], tiers)
+    era_tier_time, era_time_advances = [], []
+    for e in range(len(eras)):
+        etm = era_time_models(models, eras, e)
+        recs = tier_records(etm, [], tiers)
+        era_tier_time.append(recs)
+        era_time_advances.append(frontier_advances(etm, [], recs))
+    return dict(tiers=list(tiers), models=model_rows(models, events, eras), cost_basis=cost_basis(on_basis, events),
+                advances=frontier_advances(models, events, records, eras=eras),
+                tier_cost=records, tier_summary=tier_summary(records, end, eras=eras),
+                tier_cost_rebased=rebased, tier_summary_rebased=tier_summary(rebased, end),
+                tier_time=tier_time, tier_time_summary=tier_summary(tier_time, end),
+                time_advances=frontier_advances(tmodels, [], tier_time),
+                era_tier_time=era_tier_time, era_time_advances=era_time_advances)
+
+
+def build_output(history: dict, events: list, overrides: dict | None = None, eras: list | None = None,
+                 decision: dict | None = None, decision_eras: list | None = None) -> dict:
+    today = dt.date.fromisoformat(history["updated"])
+    if overrides:
+        apply_overrides(history["models"], overrides)
+    models = progress_models(history["models"])
+    overall = overall_output(models, events, eras, TIERS, history["updated"], convert=True)
     rebased = rebased_models(models, eras or [])
-    records_rebased = tier_records(rebased, events)
     # Per-capability tiers are derived from each metric's range: the top four
     # multiples of ten at or below the highest score among models whose
     # measurements are current-era.
@@ -1059,36 +1271,34 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
     cap_tier_cost_rebased, cap_tier_summary_rebased = {}, {}
     cap_tier_time, cap_tier_time_summary, cap_time_advances = {}, {}, {}
     tmodels = time_models(models, eras or [])
-    tier_time = tier_records(tmodels, [], TIERS)
-    time_advances = frontier_advances(tmodels, [], tier_time)
     for c in CAPABILITIES:
         cm = capability_models(models, c["key"])
-        current = [m for m in cm.values() if model_era(m, eras) == current_era]
-        if not current:
+        # A metric with no model on the current cost basis keeps its archives,
+        # with tiers from the last era it was measured in.
+        last_era = max((model_era(m, eras) for m in cm.values()), default=None)
+        if last_era is None:
             continue
+        current = [m for m in cm.values() if model_era(m, eras) == last_era]
         hi = int(max(m["intelligence_index"] for m in current) // 10) * 10
         tiers = [t for t in (hi - 30, hi - 20, hi - 10, hi) if t > 0]
         recs = tier_records(cm, events, tiers, eras=eras)
         cap_tiers[c["key"]] = tiers
         cap_tier_cost[c["key"]] = recs
-        cap_tier_summary[c["key"]] = tier_summary(recs, eras=eras)
+        cap_tier_summary[c["key"]] = tier_summary(recs, history["updated"], eras=eras)
         cap_advances[c["key"]] = frontier_advances(cm, events, recs, eras=eras)
         cmr = capability_models(rebased, c["key"])
         recs_r = tier_records(cmr, events, tiers)
         cap_tier_cost_rebased[c["key"]] = recs_r
-        cap_tier_summary_rebased[c["key"]] = tier_summary(recs_r)
+        cap_tier_summary_rebased[c["key"]] = tier_summary(recs_r, history["updated"])
         cmt = capability_models(tmodels, c["key"])
         recs_t = tier_records(cmt, [], tiers)
         cap_tier_time[c["key"]] = recs_t
-        cap_tier_time_summary[c["key"]] = tier_summary(recs_t)
+        cap_tier_time_summary[c["key"]] = tier_summary(recs_t, history["updated"])
         cap_time_advances[c["key"]] = frontier_advances(cmt, [], recs_t)
-    era_tier_time, era_cap_tier_time = [], {k: [] for k in cap_tiers}
-    era_time_advances, era_cap_time_advances = [], {k: [] for k in cap_tiers}
+    era_cap_tier_time = {k: [] for k in cap_tiers}
+    era_cap_time_advances = {k: [] for k in cap_tiers}
     for e in range(len(eras or [])):
         etm = era_time_models(models, eras or [], e)
-        recs_e = tier_records(etm, [], TIERS)
-        era_tier_time.append(recs_e)
-        era_time_advances.append(frontier_advances(etm, [], recs_e))
         for k, tiers_k in cap_tiers.items():
             cet = capability_models(etm, k)
             recs_ek = tier_records(cet, [], tiers_k)
@@ -1115,11 +1325,13 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
         # Indexed by the Decision Index's own eras, not the main ones.
         era_cap_tier_time[k] = d["era_tier_time"]
         era_cap_time_advances[k] = d["era_time_advances"]
-        extra = dict(decision_models=d["rows"], decision_counts=d["counts"],
+        extra = dict(decision_models=d["rows"], decision_cost_basis=d["cost_basis"], decision_counts=d["counts"],
                      decision_eras=d["eras"], decision_era_snapshots=d["era_snapshots"])
     return dict(
         **extra,
-        advances=advances,
+        **overall,
+        intelligence=dict(overall_output(history["models"], events, eras, INTELLIGENCE_TIERS, history["updated"]),
+                          score={k: INTELLIGENCE[k] for k in ("metric", "url")}),
         cap_advances=cap_advances,
         cap_tiers=cap_tiers,
         cap_tier_cost=cap_tier_cost,
@@ -1128,29 +1340,19 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
         era_snapshots=era_snapshots(eras, today, models, events),
         updated=history["updated"],
         updated_at=history.get("updated_at"),
-        source="Artificial Analysis (artificialanalysis.ai), measured cost per Intelligence Index task",
+        source="Artificial Analysis (artificialanalysis.ai), Progress Index and measured cost per Intelligence Index task",
+        score=dict(metric=PROGRESS_NAME, version=PROGRESS_VERSION, url=PROGRESS_URL),
         snapshots=snapshots(today),
-        tiers=TIERS,
         capabilities=caps_meta,
-        models=rows,
-        tier_cost=records,
-        tier_summary=tier_summary(records, eras=eras),
-        tier_cost_rebased=records_rebased,
-        tier_summary_rebased=tier_summary(records_rebased),
         cap_tier_cost_rebased=cap_tier_cost_rebased,
         cap_tier_summary_rebased=cap_tier_summary_rebased,
-        tier_time=tier_time,
-        tier_time_summary=tier_summary(tier_time),
         cap_tier_time=cap_tier_time,
         cap_tier_time_summary=cap_tier_time_summary,
-        era_tier_time=era_tier_time,
         era_cap_tier_time=era_cap_tier_time,
-        time_advances=time_advances,
         cap_time_advances=cap_time_advances,
-        era_time_advances=era_time_advances,
         era_cap_time_advances=era_cap_time_advances,
         price_events=events,
-        counts=dict(total=len(rows), live=sum(1 for m in models.values() if not m["retired"]), retired=sum(1 for m in models.values() if m["retired"])),
+        counts=dict(total=len(models), live=sum(1 for m in models.values() if not m["retired"]), retired=sum(1 for m in models.values() if m["retired"])),
     )
 
 
@@ -1189,9 +1391,9 @@ def xml_escape(t: str) -> str:
 
 def describe(a: dict, cap: dict | None = None) -> str:
     unit = (cap or {}).get("unit", "per task")
-    term = cap["metric"] if cap else "index"
+    term = cap["metric"] if cap else PROGRESS_NAME
     pct = "%" if cap and cap["percent"] else ""
-    ceiling = f"the {cap['metric']} ceiling" if cap else "the intelligence ceiling"
+    ceiling = f"the {term} ceiling"
     cost = f"${a['cost_per_task']:.4f}" if a["cost_per_task"] < 0.01 else f"${a['cost_per_task']:.3f}" if a["cost_per_task"] < 0.1 else f"${a['cost_per_task']:.2f}"
     if f"{a['owns_to']:.1f}" == f"{a['owns_from']:.1f}":
         span = f"{term} {a['owns_to']:.1f}{pct}"
@@ -1217,12 +1419,14 @@ def write_feed(out: dict, feed_path: Path, site: str, cap: dict | None = None) -
     """The Atom feed of frontier advances; with a capability, that metric's
     own feed, served beside its page (feed-<key>.xml)."""
     key = cap["key"] if cap else None
-    entries = (out["cap_advances"].get(key, []) if cap else out["advances"])[:FEED_ENTRIES]
+    source = out["intelligence"]["advances"] if key == INTELLIGENCE["key"] else out["cap_advances"].get(key, []) if cap else out["advances"]
+    entries = source[:FEED_ENTRIES]
     updated = out["updated"] + "T06:00:00Z"
-    page = f"{site}/{key}/" if cap else f"{site}/"
+    page = f"{site}/{cap.get('page') or key + '/'}" if cap else f"{site}/"
+    anchor = page if "#" in page else page + "#advances"
     self_name = f"feed-{key}.xml" if cap else "feed.xml"
     what = cap["metric"] if cap else "frontier"
-    measure = cap["metric"] if cap else "the Artificial Analysis Intelligence Index"
+    measure = cap["metric"] if cap else "the Artificial Analysis Progress Index"
     pct = "%" if cap and cap["percent"] else ""
     lines = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom">',
              f"  <title>LLM Frontier: {what} advances</title>",
@@ -1233,12 +1437,12 @@ def write_feed(out: dict, feed_path: Path, site: str, cap: dict | None = None) -
              "  <author><name>CatalystNeuro</name></author>",
              f"  <subtitle>Each entry is a date on which a model became the cheapest way to reach some level of {measure}, through a release or a price change.</subtitle>"]
     for a in entries:
-        term = cap["metric"] if cap else "index"
+        term = cap["metric"] if cap else PROGRESS_NAME
         title = f"{a['date']}: {a['model']} ({'price change' if a['kind'] == 'price change' else 'new model'}, {term} {a['intelligence_index']:.1f}{pct})"
         # The advance's social card, rendered per (date, base model) group.
         card = f"{site}/images/advances/{key + '/' if cap else ''}{a['date']}-{slugify(a['base'])}.png"
         lines += ["  <entry>", f"    <title>{xml_escape(title)}</title>",
-                  f'    <link href="{page}#advances" />',
+                  f'    <link href="{anchor}" />',
                   f'    <link rel="enclosure" type="image/png" href="{card}" />',
                   f"    <id>{site}/{key + '/' if cap else ''}advance/{a['date']}/{a['slug']}</id>",
                   f"    <updated>{a['date']}T00:00:00Z</updated>",
@@ -1258,8 +1462,11 @@ def check_live_set(live: dict, history: dict, eras: list, today: str) -> None:
     # A capability that history has scores for but no live model reports means
     # the source renamed or dropped its field; merging would erase the scores.
     for cap in CAPABILITIES:
-        had = any(cap["key"] in (m.get("capabilities") or {}) for m in history["models"].values() if not m.get("retired"))
+        had = sum(1 for m in history["models"].values() if not m.get("retired") and cap["key"] in (m.get("capabilities") or {}))
         if had and not any(cap["key"] in (rec.get("capabilities") or {}) for rec in live.values()):
+            if had < MIN_CAPABILITY_LIVE:
+                print(f"::warning::no live model reports {cap['metric']} any more ({had} did); its tab keeps only its archives")
+                continue
             raise RuntimeError(
                 f"no live model reports {cap['metric']} (field {cap['field']!r}); "
                 f"the source may have renamed the field")
@@ -1292,6 +1499,8 @@ def parse_args(argv=None):
     p.add_argument("--decision-history", type=Path, default=DEFAULT_DECISION_HISTORY, help="cumulative Decision Index history (read and rewritten)")
     p.add_argument("--decision-source", default=DECISION_PAGE, help="Artificial Analysis page to read the Decision Index from")
     p.add_argument("--decision-eras", type=Path, default=DEFAULT_DECISION_ERAS, help="hand-declared Decision Index era boundaries")
+    p.add_argument("--refresh-progress", action="store_true",
+                   help="re-read every release's Progress Index, accepting any shift; for a new version of the index")
     p.add_argument("--offline", action="store_true", help="rebuild the outputs from the stored history without fetching")
     return p.parse_args(argv)
 
@@ -1306,17 +1515,35 @@ def main(argv=None):
     decision_eras = json.loads(args.decision_eras.read_text()) if args.decision_eras.exists() else []
     if not args.offline:
         today = dt.date.today().isoformat()
-        payload = fetch_payload(args.source)
-        live = assign_slugs(extract_models(payload), history["models"])
+        pages = {}
+
+        def fetch_once(url):  # a new release's page serves both its slugs and its scores
+            if url not in pages:
+                pages[url] = fetch_payload(url)
+            return pages[url]
+
+        live = assign_slugs(extract_models(fetch_payload(args.source)), history["models"], fetch_once)
         check_live_set(live, history, eras, today)
         before = json.dumps({k: v for k, v in history.items() if k != "updated_at"}, sort_keys=True)
         history = merge(history, live, today)
+        if args.refresh_progress:
+            kept = {s: m.pop("progress_index", None) for s, m in history["models"].items()}
+            scored = sum(refresh_progress(history["models"], slot, fetch_once) for slot in range(PROGRESS_GROUPS))
+            for s, v in kept.items():  # a page that has gone keeps its last value
+                if v is not None:
+                    history["models"][s].setdefault("progress_index", v)
+        else:
+            now = dt.datetime.now(dt.timezone.utc)
+            scored = refresh_progress(history["models"], now.toordinal() * 8 + now.hour // 3, fetch_once)
+        missing = [m["name"] for m in history["models"].values() if not m["retired"] and m.get("progress_index") is None]
+        if missing:
+            print(f"::warning::live models without a {PROGRESS_NAME}, left off the site: {', '.join(missing)}")
         # The moment the data last changed, shown on the dashboard. A run that
         # changes nothing leaves it alone, so it never forces a commit.
         if json.dumps({k: v for k, v in history.items() if k != "updated_at"}, sort_keys=True) != before:
             history["updated_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         args.history.write_text(json.dumps(history, indent=1, sort_keys=True) + "\n")
-        print(f"merged {len(live)} live models; history now {len(history['models'])} models")
+        print(f"merged {len(live)} live models and read {scored} {PROGRESS_NAME} scores; history now {len(history['models'])} models")
         # The Decision Index comes from a second page. A failure there must not
         # hold back the main update, so the stored Decision Index history is
         # kept and the failure is reported: as a GitHub Actions warning
@@ -1339,11 +1566,12 @@ def main(argv=None):
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, separators=(",", ":")) + "\n")
     write_feed(out, args.feed, args.site)
+    write_feed(out, args.feed.parent / f"feed-{INTELLIGENCE['key']}.xml", args.site, cap=INTELLIGENCE)
     for c in METRIC_PAGES:
         if c["key"] in out["cap_advances"] or not c.get("own"):
             write_feed(out, args.feed.parent / f"feed-{c['key']}.xml", args.site, cap=c)
-    print(f"wrote {args.out}, {args.feed}, and {len(METRIC_PAGES)} metric feeds ({out['counts']}) as of {out['updated']}")
-    for t, s in out["tier_summary"].items():
+    print(f"wrote {args.out}, {args.feed}, and {len(METRIC_PAGES) + 1} metric feeds ({out['counts']}) as of {out['updated']}")
+    for t, s in out["tier_summary_rebased"].items():
         if s:
-            print(f"  index >= {t}: {s['collapse']}x from {s['first_date']} to {s['last_date']}, halving ~{s['halving_days']} d")
+            print(f"  {PROGRESS_NAME} >= {t}: {s['collapse']}x from {s['first_date']} to {s['last_date']}, halving ~{s['halving_days']} d")
     return 0

@@ -30,7 +30,7 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
-from .update import DEFAULT_SITE, join_and, slugify, split_variant, taken_clause
+from .update import DEFAULT_SITE, PROGRESS_NAME, PROGRESS_VERSION, join_and, slugify, split_variant, taken_clause
 
 ADV_DAYS_PER_PAGE = 6  # the dashboard's first page of advances
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -198,7 +198,7 @@ def frontier_lead(data: dict, cap: dict) -> str:
 
 def records_lead(cap: dict | None) -> str:
     text = (f"The cheapest cost {cost_unit(cap)} achieved by any released model at or above each "
-            f"{'Intelligence Index' if cap is None else metric_name(cap)} tier, by release date. "
+            f"{PROGRESS_NAME if cap is None else metric_name(cap)} tier, by release date. "
             "Each step is a model that set a new low for its tier.")
     if own(cap):
         text = text.replace("released model", "measured model").replace("by release date", "by date first measured")
@@ -266,8 +266,12 @@ def tier_table_rows(data: dict, cap: dict | None) -> str:
     tiers, summary = tier_summary_for(data, cap)
     known = {m["name"] for m in page_models(data, cap)}
 
+    # Costs from before the current version began are estimates on its basis.
+    eras = page_eras(data, cap)
+    basis_from = eras[-1][0] if eras else ""
+
     def event(date, model, cost):
-        return (f'<div class="pfc-ev"><div class="pfc-ev-top"><span class="pfc-ev-cost">{fmt_cost(cost)}</span>'
+        return (f'<div class="pfc-ev"><div class="pfc-ev-top"><span class="pfc-ev-cost">{"≈" if date < basis_from else ""}{fmt_cost(cost)}</span>'
                 f' · {esc(fmt_date(date))}</div><div class="pfc-ev-model">{name_span(model, known)}</div></div>')
 
     rows = []
@@ -289,11 +293,11 @@ def tier_table_rows(data: dict, cap: dict | None) -> str:
 def advance_sentences(a: dict, cap: dict | None, with_variant: bool) -> tuple:
     """One advance as (variant or None, sentence, record note or ""), in the
     words the script's advanceLine() writes."""
-    term = "index" if cap is None else metric_name(cap)
+    term = PROGRESS_NAME if cap is None else metric_name(cap)
     unit = cost_unit(cap)
     lo, hi = fmt_score(a["owns_from"], cap), fmt_score(a["owns_to"], cap)
     span = f"{term} {hi}" if fixed(a["owns_to"], 1) == fixed(a["owns_from"], 1) else f"{term} {lo} to {hi}"
-    ceiling = "the intelligence ceiling" if cap is None else f"the {metric_name(cap)} ceiling"
+    ceiling = f"the {term} ceiling"
     if a["kind"] == "price change" and a.get("previous_cost"):
         s1 = (f"price moved from {fmt_cost(a['previous_cost'])} to {fmt_cost(a['cost_per_task'])} {unit}; "
               f"now the cheapest way to reach {span}")
@@ -343,7 +347,7 @@ def advances_html(data: dict, cap: dict | None, images_root: str) -> str:
         if d_era < shown_era and snaps:
             shown_era = d_era
             ver = era_label(d_era, eras)
-            versioned = cap is None or own(cap)
+            versioned = own(cap)
             out.append('<div class="pfc-adv-era">' + esc(
                 f"Measured under {metric_name(cap) if own(cap) else 'Intelligence Index'}{' ' + ver if ver else ''}, "
                 f"through {fmt_date(snaps[d_era][-1][0])}. {'Scores and costs' if versioned else 'Costs'} "
@@ -495,7 +499,7 @@ def main_models(data: dict) -> list:
 
 def current_frontier(models: list, n_eras: int) -> list:
     """The frontier the chart draws today, lowest score first: the models
-    measured under the current index that no other such model beats on both
+    whose cost is measured on the current Intelligence Index that no other such model beats on both
     score and cost. Each entry is (model, the score the range starts above)."""
     cur = [m for m in models if m["era"] == n_eras and m["score"] is not None and m["cost"] is not None]
     front = [m for m in cur if not any(
@@ -580,7 +584,7 @@ def model_link(m: dict, here: str = "../") -> str:
 
 
 def version_phrase(m: dict, data: dict) -> tuple:
-    """(label of the index version the model's score is from, whether that
+    """(label of the index version the model's cost is from, whether that
     is the current one, the last day of that version or None)."""
     eras = data.get("eras") or []
     label = era_label(m["era"], eras)
@@ -594,7 +598,7 @@ def model_page(m: dict, data: dict, models: list, frontier: list, home: str) -> 
     root = "../../"
     eras = data.get("eras") or []
     label, current, era_end = version_phrase(m, data)
-    index_name = "Intelligence Index" + (f" {label}" if label else "")
+    basis = "Intelligence Index" + (f" {label}" if label else "")
     cur_label = era_label(len(eras), eras)
     license_ = None if m["open"] is None else "open weights" if m["open"] else "proprietary"
     status = "retired from live benchmarking" if m["retired"] else "live"
@@ -602,32 +606,36 @@ def model_page(m: dict, data: dict, models: list, frontier: list, home: str) -> 
     # ---- where it stands on the frontier
     on = next(((fm, below) for fm, below in frontier if fm is m), None)
     if not current:
-        standing = (f"{esc(m['name'])} was not re-scored under the current Intelligence Index"
+        standing = (f"{esc(m['name'])} was not re-measured on the tasks of the current Intelligence Index"
                     + (f" ({esc(cur_label)})" if cur_label else "") + ", so it is not on the current chart. "
-                    f"Its score and cost are from {esc(index_name)}"
+                    f"Its cost is from {esc(basis)}"
                     + (f", which ran through {esc(fmt_date(era_end))}" if era_end else "") + ". "
-                    "Scores and measured costs from different index versions are not comparable.")
-        headline = f"Last measured under {index_name}"
+                    f"Costs measured on different versions are not comparable; {PROGRESS_NAME} scores are.")
+        headline = f"Cost last measured on {basis}"
     elif on:
         lo, hi = fixed(on[1], 1), fixed(m["score"], 1)
-        span = f"Intelligence Index {hi}" if lo == hi else f"any Intelligence Index level above {lo} and up to {hi}"
+        span = f"{PROGRESS_NAME} {hi}" if lo == hi else f"any {PROGRESS_NAME} level above {lo} and up to {hi}"
         top = on[0] is frontier[-1][0]
         standing = (f"{esc(m['name'])} is on the current Pareto frontier: it is the cheapest way to reach {span} "
-                    f"among the models measured under {esc(index_name)}, at {fmt_cost(m['cost'])} per task."
+                    f"among the models with costs measured on {esc(basis)}, at {fmt_cost(m['cost'])} per task."
                     + (" It is also the highest-scoring model measured." if top else ""))
         headline = "On the current Pareto frontier"
     else:
         better = next((fm for fm, _ in frontier if fm["score"] >= m["score"]), None)
         standing = f"{esc(m['name'])} is not on the current Pareto frontier"
         if better:
-            standing += (f": {model_link(better)} reaches Intelligence Index {fixed(better['score'], 1)} "
+            standing += (f": {model_link(better)} reaches {PROGRESS_NAME} {fixed(better['score'], 1)} "
                          f"for {fmt_cost(better['cost'])} per task, against {fixed(m['score'], 1)} for {fmt_cost(m['cost'])} here")
         standing += "."
         headline = "Not on the current frontier"
 
     # ---- facts
-    facts = [("Intelligence Index", fixed(m["score"], 1), label or ""),
-             ("Cost per task", fmt_cost(m["cost"]), "measured by Artificial Analysis")]
+    facts = [(PROGRESS_NAME, fixed(m["score"], 1), PROGRESS_VERSION)]
+    intelligence = next((r[3] for r in (data.get("intelligence") or {}).get("models") or [] if r[0] == m["name"]), None)
+    if intelligence is not None:
+        facts.append(("Intelligence Index", fixed(intelligence, 1), label or "latest"))
+    facts += [
+             ("Cost per task", fmt_cost(m["cost"]), f"on {basis}")]
     if m["time"]:
         facts.append(("Time per task", fmt_time(m["time"]), "end to end"))
     if m["tps"]:
@@ -651,15 +659,15 @@ def model_page(m: dict, data: dict, models: list, frontier: list, home: str) -> 
         for r in (data.get("tier_cost") or {}).get(str(t)) or []:
             if r[2] == m["name"]:
                 holds = (summary.get(str(t)) or {}).get("last_model") == m["name"] and era_of(r[0], eras) == len(eras)
-                records.append(f"<li>{esc(fmt_date(r[0]))}: cheapest model at Intelligence Index {esc(tier_label(t, None))}, "
-                               f"at {fmt_cost(r[1])} per task under {esc('Intelligence Index ' + era_label(era_of(r[0], eras), eras)).strip()}"
+                records.append(f"<li>{esc(fmt_date(r[0]))}: cheapest model at {PROGRESS_NAME} {esc(tier_label(t, None))}, "
+                               f"at {fmt_cost(r[1])} per task on {esc('Intelligence Index ' + era_label(era_of(r[0], eras), eras)).strip()}"
                                + (" (the current record)" if holds else "") + ".</li>")
     advances = [a for a in data.get("advances") or [] if a["model"] == m["name"]]
     if records or advances:
         body.append("    <h2>Frontier history</h2>")
     if advances:
         items = "".join(f"<li>{esc(fmt_date(a['date']))}: {esc(''.join(advance_sentences(a, None, False)[1:]).strip())}</li>" for a in advances)
-        body.append(f'    <p>Dates on which this model became the cheapest way to reach some level of the index:</p>\n    <ul class="mdl-events">{items}</ul>')
+        body.append(f'    <p>Dates on which this model became the cheapest way to reach some level of the {PROGRESS_NAME}:</p>\n    <ul class="mdl-events">{items}</ul>')
     if records:
         body.append(f'    <p>Tier cost records it set:</p>\n    <ul class="mdl-events">{"".join(records)}</ul>')
 
@@ -678,25 +686,23 @@ def model_page(m: dict, data: dict, models: list, frontier: list, home: str) -> 
     # ---- price history
     hist, last = [], None
     for h in m["hist"]:
-        key = (h[1], h[2] if len(h) > 2 else None)
-        if key != last:
+        if h[1] != last:
             hist.append(h)
-            last = key
+            last = h[1]
     if len(hist) > 1:
         rows = "".join(
             f'<tr><td>{esc(fmt_date(h[0]))}</td><td class="pfc-td-num">{fmt_cost(h[1])}</td>'
-            f'<td class="pfc-td-num">{fixed(h[2], 1) if len(h) > 2 and h[2] is not None else ""}</td>'
             f'<td>{esc(era_label(era_of(h[0], eras), eras))}</td></tr>' for h in hist)
-        body.append('    <h2>Cost and score history</h2>\n    <p>Every dated change in the measured cost per task or the index score. '
-                    'A new index version re-scores every model on a different evaluation suite, so rows from different '
+        body.append('    <h2>Cost history</h2>\n    <p>Every dated change in the measured cost per task. '
+                    'A new Intelligence Index version measures every model on a different set of tasks, so costs from different '
                     'versions are not comparable.</p>\n'
                     '    <div class="pfc-table-wrap"><table class="pfc-table mdl-table"><thead><tr><th>Date</th><th class="num">Cost per task</th>'
-                    f'<th class="num">Index</th><th>Index version</th></tr></thead><tbody>{rows}</tbody></table></div>')
+                    f'<th>Index version</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
     # ---- related models
     siblings = [o for o in models if o is not m and o["creator"] == m["creator"] and o["base"] == m["base"] and (o["variant"] or m["variant"])]
     if siblings:
-        items = "".join(f"<li>{model_link(o)} <span class=\"mdl-dim\">Index {fixed(o['score'], 1)} at {fmt_cost(o['cost'])}</span></li>"
+        items = "".join(f"<li>{model_link(o)} <span class=\"mdl-dim\">{PROGRESS_NAME} {fixed(o['score'], 1)} at {fmt_cost(o['cost'])}</span></li>"
                         for o in sorted(siblings, key=lambda o: o["cost"]))
         body.append(f'    <h2>Other reasoning levels of {esc(m["base"])}</h2>\n    <ul class="mdl-links">{items}</ul>')
     others = [o for o in models if o is not m and o["creator"] == m["creator"] and o not in siblings]
@@ -707,10 +713,10 @@ def model_page(m: dict, data: dict, models: list, frontier: list, home: str) -> 
     body.append(f'    <p class="mdl-foot">Data as of {esc(fmt_date(data["updated"]))}, from <a href="https://artificialanalysis.ai/">Artificial Analysis</a>\'s '
                 f'measured cost per Intelligence Index task. The <a href="{root}methodology/">methodology</a> explains every number.</p>')
 
-    title = f"{m['name']}: cost per task and Intelligence Index \u00b7 LLM Frontier"
-    description = (f"{m['name']} by {m['creator']}: {index_name} score {fixed(m['score'], 1)} at a measured {fmt_cost(m['cost'])} per task, "
+    title = f"{m['name']}: cost per task and {PROGRESS_NAME} \u00b7 LLM Frontier"
+    description = (f"{m['name']} by {m['creator']}: {PROGRESS_NAME} score {fixed(m['score'], 1)} at a measured {fmt_cost(m['cost'])} per task, "
                    f"released {fmt_date(m['date'])}. " + ("On the current Pareto frontier." if on and current else
-                                                         "Not on the current Pareto frontier." if current else "Retired before the current index version."))
+                                                         "Not on the current Pareto frontier." if current else "Not measured on the current index version."))
     return page_shell(home, root, f"models/{m['slug']}/", title, description, "\n".join(body))
 
 
@@ -722,23 +728,23 @@ def models_index(data: dict, models: list, home: str) -> str:
     order = sorted(labs, key=lambda c: (-len(labs[c]), c))
     jump = " \u00b7 ".join(f'<a href="#{esc(slugify(c))}">{esc(c)}</a> <span class="mdl-dim">{len(labs[c])}</span>' for c in order)
     body = ['    <div class="page-head">\n      <h1>Models</h1>\n'
-            f'      <p class="subtitle">Every model the dashboard tracks, {len(models)} in all, with its Intelligence Index score and '
+            f'      <p class="subtitle">Every model the dashboard tracks, {len(models)} in all, with its Progress Index score and '
             'measured cost per task. Each has a page of its own.</p>\n    </div>',
             f'    <p class="mdl-jump">{jump}</p>']
     for c in order:
         rows = "".join(
             f'<tr><td>{model_link(m, "")}</td><td>{esc(fmt_date(m["date"]))}</td>'
-            f'<td class="pfc-td-num">{fixed(m["score"], 1)}</td><td>{esc(era_label(m["era"], eras))}</td>'
-            f'<td class="pfc-td-num">{fmt_cost(m["cost"])}</td><td>{"retired" if m["retired"] else "live"}</td></tr>'
+            f'<td class="pfc-td-num">{fixed(m["score"], 1)}</td><td class="pfc-td-num">{fmt_cost(m["cost"])}</td>'
+            f'<td>{esc(era_label(m["era"], eras))}</td><td>{"retired" if m["retired"] else "live"}</td></tr>'
             for m in sorted(labs[c], key=lambda m: (m["date"], m["name"]), reverse=True))
         body.append(f'    <h2 id="{esc(slugify(c))}">{esc(c)}</h2>\n'
                     '    <div class="pfc-table-wrap"><table class="pfc-table mdl-table"><thead><tr><th>Model</th><th>Released</th>'
-                    '<th class="num">Index</th><th>Index version</th><th class="num">Cost per task</th><th>Status</th></tr></thead>'
+                    '<th class="num">Progress Index</th><th class="num">Cost per task</th><th>Cost basis</th><th>Status</th></tr></thead>'
                     f'<tbody>{rows}</tbody></table></div>')
-    body.append(f'    <p class="mdl-foot">Data as of {esc(fmt_date(data["updated"]))}. Scores from different index versions are not comparable; '
+    body.append(f'    <p class="mdl-foot">Data as of {esc(fmt_date(data["updated"]))}. The cost basis is the Intelligence Index version whose tasks were run; costs on different versions are not comparable, and '
                 'the <a href="../methodology/">methodology</a> explains why.</p>')
-    return page_shell(home, "../", "models/", "All tracked LLMs: Intelligence Index and cost per task \u00b7 LLM Frontier",
-                      f"All {len(models)} language models the LLM Frontier tracks, by lab, with each model's Intelligence Index score and "
+    return page_shell(home, "../", "models/", "All tracked LLMs: Progress Index and cost per task \u00b7 LLM Frontier",
+                      f"All {len(models)} language models the LLM Frontier tracks, by lab, with each model's Progress Index score and "
                       "measured cost per task from Artificial Analysis.", "\n".join(body))
 
 

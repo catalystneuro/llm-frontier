@@ -24,7 +24,7 @@ HOME_TITLE = "LLM Frontier: the cost of LLM capability over time"
 HOME_DESCRIPTION = ("The cheapest way to reach each level of LLM capability, and how fast that cost is falling. "
                     "Refreshed every three hours from Artificial Analysis measurements.")
 HOME_OG_DESCRIPTION = "The cheapest way to reach each level of LLM capability, and how fast that cost is falling."
-HOME_IMAGE_ALT = "Scatter of LLM Intelligence Index against measured cost per task, with the current Pareto frontier drawn through the cheapest models"
+HOME_IMAGE_ALT = "Scatter of the LLM Progress Index against measured cost per task, with the current Pareto frontier drawn through the cheapest models"
 
 # What someone searching for a metric's page would call the job, for the
 # page title: "Cheapest LLMs for coding: cost vs Terminal-Bench 2.1".

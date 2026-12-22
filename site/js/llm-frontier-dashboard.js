@@ -19,13 +19,14 @@
     surface: '#ffffff', grid: '#edf1f9', axis: '#d9e1f0',
     ink: '#101642', ink2: '#55607a', muted: '#5b6580', deemph: '#c2cbdc', retired: '#9aa4bb',
     mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-    ord: ['#86b6ef', '#3987e5', '#1c5cab', '#0d366b']
+    ord: ['#86b6ef', '#3987e5', '#1c5cab', '#0d366b'],
+    ord7: ['#a9cdf6', '#7db1ee', '#4f95e6', '#2f78d0', '#1f5dab', '#143f7a', '#0a2246']
   };
   var SNAPS = [];
-  var TIERS = [];
   var CAPS = [];   // capability metric metadata from the data file
-  var CAP = -1;    // active tab: -1 = overall Intelligence Index, else index into CAPS
-  var ERAS = [];   // index era boundaries [date, note]; scores are only comparable within an era
+  var CAP = -1;    // active tab: -1 = Overall, else index into CAPS
+  var IDX = 'progress'; // the score Overall uses: 'progress' or 'intelligence'
+  var ERAS = [];   // index era boundaries [date, note]; measured costs are only comparable within an era
   var ALL_ERAS = []; // the Intelligence Index boundaries from the data file
   var OWN_ERAS = []; // the Decision Index's own boundaries; ERAS points at these on its tab
   var ERA_VIEW = 0; // which era the Overall frontier chart shows; defaults to the current era
@@ -38,25 +39,33 @@
   // dedicated decision models) on its own cost axis; while it is active they
   // replace the main models, and its own eras replace the main ones, since
   // the source versions the Decision Index separately.
-  var mainModels = [], ownModels = [], modelSet = null;
+  var mainModels = [], ownModels = [], intelModels = [], modelSet = null;
   var lastDrawnView = null;
   function capMeta() { return CAP >= 0 ? CAPS[CAP] : null; }
-  function curTiers() { return CAP < 0 ? TIERS : ((DATA.cap_tiers || {})[capMeta().key] || []); }
-  function curTierCost() { return CAP < 0 ? DATA.tier_cost : ((DATA.cap_tier_cost || {})[capMeta().key] || {}); }
-  function curTierSummary() { return CAP < 0 ? DATA.tier_summary : ((DATA.cap_tier_summary || {})[capMeta().key] || {}); }
+  // Overall on the Intelligence Index: the data file holds that score's models,
+  // tiers, records and advances under `intelligence`, in the same shapes as
+  // the Progress Index's at the top level.
+  function intel() { return CAP < 0 && IDX === 'intelligence' && !!DATA.intelligence; }
+  function overall() { return intel() ? DATA.intelligence : DATA; }
+  function curTiers() { return CAP < 0 ? overall().tiers : ((DATA.cap_tiers || {})[capMeta().key] || []); }
+  function curTierCost() { return CAP < 0 ? overall().tier_cost : ((DATA.cap_tier_cost || {})[capMeta().key] || {}); }
+  function curTierSummary() { return CAP < 0 ? overall().tier_summary : ((DATA.cap_tier_summary || {})[capMeta().key] || {}); }
   function ownTab() { var c = capMeta(); return !!(c && c.own); }
   function score(m) { return CAP < 0 || ownTab() ? m.iq : (m.caps ? m.caps[CAP] : null); }
   // Whether the active tab's scores are versioned in each model's change
-  // history: the index itself and the Decision Index are, so an archived era
-  // shows the scores measured then; capability scores are latest values only.
-  function versioned() { return CAP < 0 || ownTab(); }
+  // history: the Decision Index's and the Intelligence Index's are, so an
+  // archived era shows the scores measured then. The Progress Index is on one scale over time and
+  // capability scores are latest values only, so on the other tabs an era
+  // is a cost basis: the Intelligence Index version whose tasks were run.
+  function versioned() { return ownTab() || intel(); }
+  function tierColor(i, n) { return (n > C.ord.length ? C.ord7 : C.ord)[i]; }
   // The per-era snapshot dates of the active tab's eras.
   function eraSnaps() { return ownTab() ? DATA.decision_era_snapshots : DATA.era_snapshots; }
   function eraEndDate(view) { var sn = eraSnaps()[view]; return sn[sn.length - 1][0]; }
-  // What an index version is called on the active tab: "Index v5.0.1", or
+  // What an era is called on the active tab: "Costs on Index v5.1", or
   // "Decision Index v2.0" where the tab has an index of its own.
-  function indexWord() { return ownTab() ? metricName() : 'Index'; }
-  function eraPhrase(view) { return (ownTab() ? metricName() : 'index') + ' ' + (eraShortLabel(view) || 'in this era'); }
+  function indexWord() { return versioned() ? metricName() : 'Costs on Index'; }
+  function eraPhrase(view) { return (ownTab() ? metricName() : 'Intelligence Index') + ' ' + (eraShortLabel(view) || 'in this era'); }
   // The unit costs are shown in: per task, or per 1K tasks on the Decision
   // Index tab, whose cheapest models cost thousandths of a cent per task.
   function costUnit() { var c = capMeta(); return c && c.unit ? c.unit : 'per task'; }
@@ -65,7 +74,7 @@
   function kindText(m) { return m && m.kind ? (m.kind === 'decision' ? 'decision model' : 'language model') : null; }
   function joinFacts(parts) { return parts.filter(function (x) { return x; }).join(' \u00b7 '); }
   function fmtScore(v) { var c = capMeta(); return v.toFixed(1) + (c && c.percent ? '%' : ''); }
-  function metricName() { var c = capMeta(); return c ? c.metric : 'Index'; }
+  function metricName() { var c = capMeta(); return c ? c.metric : DATA && intel() ? DATA.intelligence.score.metric : (DATA && DATA.score ? DATA.score.metric : 'Progress Index'); }
   function tierLabel(t) { var c = capMeta(); return '≥ ' + t + (c && c.percent ? '%' : ''); }
   // Cost in effect on a given date: the last recorded change at or before it.
   function costAt(m, date) {
@@ -100,22 +109,21 @@
     t.setUTCDate(t.getUTCDate() - 1);
     return t.toISOString().slice(0, 10);
   }
-  // Cost on the current era's basis at any date. Within the current era it is
-  // the cost measured then; before the recomposition it is the first settled
-  // measurement scaled by the model's own price ratio from its dated history,
-  // so price changes carry over, suite changes never leak in, and the series
-  // is continuous at the settle point. Between the recomposition and the
-  // settle point the basis is unsettled (or unmeasured, if the updater was
-  // down), so those days hold the last pre-recomposition cost, projected.
+  // Cost on the current era's basis at any date, from the data file's
+  // cost_basis: measured costs within the current era, and before it costs
+  // scaled onto the current tasks across each recomposition (see
+  // rebased_models in update.py), so suite changes never leak in.
   function basisCostAt(m, date) {
-    if (!ERAS.length) return costAt(m, date);
-    var start = ERAS[ERAS.length - 1][0];
-    var settled = ERAS[ERAS.length - 1][4] || start;
-    if (date >= settled) return costAt(m, date);
-    var anchor = costAt(m, settled);
-    var lastOld = costAt(m, dayBefore(start));
-    return lastOld > 0 ? anchor * costAt(m, date < start ? date : dayBefore(start)) / lastOld : m.mcost;
+    if (!m.basis) return costAt(m, date);
+    var c = m.basis[0][1];
+    for (var i = 0; i < m.basis.length; i++) { if (m.basis[i][0] <= date) c = m.basis[i][1]; else break; }
+    return c;
   }
+  // A model never measured on the current basis whose cost was converted onto
+  // it. Only the Progress Index view has these: its scores mean the same in
+  // every era. From the day the current version began they are drawn faded and
+  // stay off the frontier, so today's frontier rests on measured costs alone.
+  function converted(m) { return CAP < 0 && !intel() && !!m.basis && m.era < ERAS.length; }
   // Whether a model had been measured under the era of snapDate by that date;
   // a model dropped at a boundary and re-measured later must not appear at
   // its old score in between.
@@ -162,7 +170,7 @@
     return false;
   }
   function eraHasTime(e) {
-    var recs = ownTab() ? ((DATA.era_cap_tier_time || {})[capMeta().key] || [])[e] : (DATA.era_tier_time || [])[e];
+    var recs = ownTab() ? ((DATA.era_cap_tier_time || {})[capMeta().key] || [])[e] : (overall().era_tier_time || [])[e];
     if (!recs) return false;
     for (var t in recs) if ((recs[t] || []).length) return true;
     return false;
@@ -179,7 +187,6 @@
   function loadData(d) {
     DATA = d;
     SNAPS = d.snapshots.map(function (s) { return [s[0], s[1]]; });
-    TIERS = d.tiers.slice();
     CAPS = d.capabilities || [];
     ALL_ERAS = ERAS = d.eras || [];
     OWN_ERAS = d.decision_eras && d.decision_era_snapshots ? d.decision_eras : [];
@@ -190,21 +197,26 @@
                time: m[10] != null ? m[10] : null, tps: m[11] != null ? m[11] : null, ttft: m[12] != null ? m[12] : null,
                kind: m[13] || null };
     }
-    mainModels = d.models.map(row);
-    ownModels = (d.decision_models || []).map(row);
+    function rows(list, basis) {
+      return (list || []).map(row).map(function (m) { m.basis = (basis || {})[m.name] || null; return m; });
+    }
+    mainModels = rows(d.models, d.cost_basis);
+    ownModels = rows(d.decision_models, d.decision_cost_basis);
+    intelModels = d.intelligence ? rows(d.intelligence.models, d.intelligence.cost_basis) : [];
     modelSet = null;
     useModelSet();
   }
   // Point the page at the active tab's models and eras: the main set, or the
-  // Decision Index contestants with the Decision Index's own eras.
+  // Decision Index contestants with the Decision Index's own eras. The two
+  // Overall scores share their eras, so switching between them keeps the view.
   function useModelSet() {
     var own = ownTab();
-    var key = own ? 'own' : 'main';
+    var key = own ? 'own' : intel() ? 'intelligence' : 'main';
     if (key === modelSet) return;
+    var eras = own ? OWN_ERAS : ALL_ERAS;
+    if (modelSet === null || ERAS !== eras) { ERAS = eras; ERA_VIEW = ERAS.length; }
     modelSet = key;
-    models = own ? ownModels : mainModels;
-    ERAS = own ? OWN_ERAS : ALL_ERAS;
-    ERA_VIEW = ERAS.length;
+    models = own ? ownModels : intel() ? intelModels : mainModels;
     retiredByName = {}; openByName = {}; modelsByName = {}; creators = {};
     models.forEach(function (m) {
       retiredByName[m.name] = m.retired; openByName[m.name] = m.open; modelsByName[m.name] = m;
@@ -400,9 +412,8 @@
     var below = prevCtl ? prevCtl.offsetHeight + 12 : 100;
     box.replaceChildren();
     // The chart shows one index era at a time on every tab; the era toggle
-    // above the figure picks which. Scores are only comparable within an era
-    // on the Overall tab, and measured costs are only comparable within an
-    // era on every tab, since a recomposition changes the evaluation suite.
+    // above the figure picks which. Measured costs are only comparable
+    // within an era, since a recomposition changes the evaluation suite.
     // Every value in the selected view is the value in effect at the era's
     // last day, so an old era is a frozen picture of how it ended.
     var eraView = ERAS.length && eraSnaps() ? ERA_VIEW : ERAS.length;
@@ -410,18 +421,18 @@
     var viewEnd = SNAPS[SNAPS.length - 1][0];
     var timeAxis = isTimeAxis() && (eraView === ERAS.length || eraHasTime(eraView));
     function viewScore(m) { return versioned() ? iqAt(m, viewEnd) : score(m); }
-    function viewCost(m) { return timeAxis ? timeAt(m, viewEnd, eraView) : costAt(m, viewEnd); }
+    function viewCost(m) { return timeAxis ? timeAt(m, viewEnd, eraView) : converted(m) && isCur ? basisCostAt(m, viewEnd) : costAt(m, viewEnd); }
     var size = chartSize(box, 880, 440, below);
     var W = size.W, H = size.H;
     var M = { l: 56, r: 16, t: 12, b: 42 };
-    var svg = frame(box, W, H, M, (CAP < 0 ? 'Intelligence Index' : metricName()) + ' versus ' + (timeAxis ? 'time per task' : 'cost ' + costUnit()) + ', colored by provider, with the Pareto frontier at the date on the slider');
+    var svg = frame(box, W, H, M, metricName() + ' versus ' + (timeAxis ? 'time per task' : 'cost ' + costUnit()) + ', colored by provider, with the Pareto frontier at the date on the slider');
     // Models appear in an era's view only if they were measured in that era
     // (or later, for old views: their scores then are in the change history).
     var isCur = ERAS.length > 0 && eraView === ERAS.length;
     var ms = models.filter(function (m) {
       if (CAP >= 0 && score(m) == null) return false;
       if (timeAxis && timeAt(m, viewEnd, eraView) == null) return false;
-      if (isCur) return m.era === ERAS.length;
+      if (isCur) return m.era === ERAS.length || (converted(m) && !timeAxis);
       return m.era >= eraView && measuredBy(m, viewEnd);
     });
     if (!ms.length) {
@@ -431,6 +442,7 @@
     }
     var allS = ms.map(viewScore), allC = ms.map(viewCost);
     ms.forEach(function (m) {
+      if (isCur && !timeAxis && m.basis) { m.basis.forEach(function (h) { allC.push(h[1]); }); return; }
       (m.hist || []).forEach(function (h) {
         if (h[0] > viewEnd) return;
         if (timeAxis) {
@@ -439,7 +451,6 @@
           if (!isCur && eraOfDate(h[0]) === eraView && versioned() && h.length > 2 && h[2] != null) allS.push(h[2]);
           return;
         }
-        if (isCur) { allC.push(basisCostAt(m, h[0])); return; }
         if (eraOfDate(h[0]) !== eraView) return;
         allC.push(h[1]);
         if (versioned() && h.length > 2 && h[2] != null) allS.push(h[2]);
@@ -464,7 +475,8 @@
       lb.textContent = timeAxis ? (c >= 3600 ? (c / 3600) + 'h' : c >= 60 ? (c / 60) + 'm' : c >= 1 ? c + 's' : (c * 1000) + 'ms') : '$' + (c >= 1 ? c.toFixed(0) : c >= 0.01 ? c.toFixed(2) : String(+c.toPrecision(1)));
       svg.append(lb);
     });
-    var qs = []; for (var q0 = yd[0]; q0 <= yd[1] - 5; q0 += 10) qs.push(q0);
+    var qStep = yd[1] - yd[0] > 120 ? 20 : 10;
+    var qs = []; for (var q0 = Math.ceil(yd[0] / qStep) * qStep; q0 <= yd[1] - 5; q0 += qStep) qs.push(q0);
     qs.forEach(function (q) {
       svg.append(svgEl('line', { x1: M.l, x2: W - M.r, y1: Y(q), y2: Y(q), stroke: C.grid, 'stroke-width': 1 }));
       var lb = svgEl('text', { x: M.l - 8, y: Y(q) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: C.muted, 'font-family': C.mono });
@@ -476,7 +488,7 @@
     xt.textContent = (timeAxis ? 'Time per task' : 'Cost ' + costUnit()) + ' (log)'; svg.append(xt);
     var yt = svgEl('text', { x: 14, y: (M.t + H - M.b) / 2, 'font-size': 11.5, fill: C.ink2, transform: 'rotate(-90 14 ' + ((M.t + H - M.b) / 2) + ')', 'text-anchor': 'middle' });
     var verLbl = versioned() ? eraShortLabel(eraView) : '';
-    yt.textContent = (CAP < 0 ? 'Artificial Analysis Intelligence Index' : metricName()) + (verLbl ? ' (' + verLbl + ')' : ''); svg.append(yt);
+    yt.textContent = (CAP < 0 ? 'Artificial Analysis ' : '') + metricName() + (verLbl ? ' (' + verLbl + ')' : ''); svg.append(yt);
 
     // Every value at a date is the one in effect then: a model appears on
     // its release (or, in an archive, its first measurement in that era) and
@@ -486,14 +498,16 @@
       var est = isCur && eraOfDate(date) < ERAS.length;
       return ms.filter(function (m) {
         if (from && m.date < from) return false;
-        return isCur ? m.date <= date : measuredBy(m, date);
+        if (isCur) return m.date <= date;
+        return measuredBy(m, date);
       }).map(function (m) {
         var c = timeAxis ? timeAt(m, date, eraView) : isCur ? basisCostAt(m, date) : costAt(m, date);
         var e = timeAxis ? (date < viewEnd && !timeMeasuredBy(m, date, eraView)) : est;
-        return { m: m, name: m.name, iq: versioned() ? (isCur ? viewScore(m) : iqAt(m, date)) : score(m), mcost: c, current: viewCost(m), est: e };
+        return { m: m, name: m.name, iq: versioned() ? (isCur ? viewScore(m) : iqAt(m, date)) : score(m), mcost: c, current: viewCost(m), est: e || (isCur && converted(m)), faded: isCur && !est && converted(m) };
       }).filter(function (p) { return p.mcost != null && p.iq != null; });
     }
-    function frontierOf(sub) {
+    function frontierOf(all) {
+      var sub = all.filter(function (p) { return !p.faded; });
       return sub.filter(function (p) {
         return !sub.some(function (o) { return o.iq >= p.iq && o.mcost <= p.mcost && (o.iq > p.iq || o.mcost < p.mcost); });
       }).sort(function (a, b) { return a.iq - b.iq; });
@@ -531,7 +545,7 @@
     svg.append(pastLayer, layer);
     var pts = [];
     var selCount = SEL == null ? 0 : ms.filter(selMatches).length;
-    var selShown = selCount > 0;
+    var selShown = false;
 
     function stageText() {
       var end = t === viewEnd ? SNAPS[SNAPS.length - 1][1] : fmtShortDate(t);
@@ -545,6 +559,7 @@
         return { label: e.label, fr: frontierOf(stateAt(e.date, lo)) };
       }).filter(function (e) { return e.fr.length; });
       var sub = stateAt(t, lo);
+      selShown = SEL != null && sub.some(function (p) { return selMatches(p.m); });
       var fr = frontierOf(sub);
       // A label is skipped where it would sit on the live frontier or on a
       // newer label.
@@ -580,7 +595,7 @@
         layer.append(svgEl('polyline', {
           points: vs.map(function (v) { return v.p.x + ',' + v.p.y; }).join(' '),
           fill: 'none', stroke: providerColor(vs[0].p.m.creator), 'stroke-width': 1.25, 'stroke-linejoin': 'round',
-          opacity: dim ? 0.12 : 0.5, 'class': 'pfc-variants'
+          opacity: dim ? 0.12 : vs[0].p.faded ? 0.2 : 0.5, 'class': 'pfc-variants'
         }));
       });
 
@@ -589,12 +604,13 @@
         return function () {
           var d1 = el('div', 'pfc-tt-name'); d1.textContent = m.name;
           var d2 = el('div'); var s = el('span', 'pfc-tt-val'); s.textContent = (p.est ? '≈' : '') + (timeAxis ? fmtTime(p.mcost) : fmt$(p.mcost));
-          d2.append(s, ' ' + (timeAxis ? 'per task' : costUnit()) + ' at ' + (CAP < 0 ? 'Index ' + p.iq.toFixed(1) : metricName() + ' ' + fmtScore(p.iq)) +
-            (Math.abs(p.current - p.mcost) > 1e-9 ? (timeAxis ? ' (speed then; ' + fmtTime(p.current) + ' now)' : ' (price then; ' + fmt$(p.current) + (viewEnd === DATA.updated ? ' now)' : ' at era end)')) : '') +
-            (p.est ? (timeAxis ? ' · at its nearest measured speed' : ' · estimated from its price history') : ''));
+          d2.append(s, ' ' + (timeAxis ? 'per task' : costUnit()) + ' at ' + metricName() + ' ' + fmtScore(p.iq) +
+            (Math.abs(p.current - p.mcost) > 1e-9 && !converted(m) ? (timeAxis ? ' (speed then; ' + fmtTime(p.current) + ' now)' : ' (price then; ' + fmt$(p.current) + (viewEnd === DATA.updated ? ' now)' : ' at era end)')) : '') +
+            (p.est ? (timeAxis ? ' · at its nearest measured speed' : converted(m) ? ' · converted from its cost on Intelligence Index ' + eraShortLabel(m.era) : ' · estimated from its earlier costs') : ''));
           var d3 = el('div', 'pfc-tt-row'); var kd = el('span', 'pfc-tt-key'); kd.style.borderTopColor = providerColor(m.creator);
           d3.append(kd, joinFacts([m.creator, kindText(m), licenseText(m), (m.kind ? 'first measured ' : 'released ') + m.date, m.retired ? 'retired' : null]));
           var rows = [d1, d2, d3];
+          if (p.faded) rows.push(el('div', null, 'Not measured on the current index version, so not on today\u2019s frontier'));
           if (onFr[m.name]) rows.push(el('div', null, 'On the ' + stageText()));
           var sp = (isCur || !ERAS.length) && speedFacts(m); if (sp) rows.push(sp);
           return rows;
@@ -616,7 +632,7 @@
       sub.forEach(function (p) {
         if (onFr[p.name]) return;
         var isSel = selMatches(p.m);
-        var g = svgEl('g', { opacity: isSel ? 1 : selShown ? 0.15 : 0.75 });
+        var g = svgEl('g', { opacity: isSel ? 1 : selShown ? 0.15 : p.faded ? 0.3 : 0.75, 'class': p.faded ? 'pfc-faded' : '' });
         dot(g, p.x, p.y, isSel && SEL_KIND === 'model' ? 5 : 4, providerColor(p.m.creator), p.m.open);
         if (isSel) selMark(g, p);
         layer.append(g);
@@ -642,7 +658,7 @@
     box.append(svg);
     // The page's one authored motion: when the view changes, the current
     // frontier draws itself in.
-    var viewKey = CAP + ':' + eraView + ':' + AXIS;
+    var viewKey = CAP + ':' + modelSet + ':' + eraView + ':' + AXIS;
     if (viewKey !== lastDrawnView && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       lastDrawnView = viewKey;
       var cur = svg.querySelector('path[data-current="1"]');
@@ -749,6 +765,13 @@
       d2.style.background = C.surface; d2.style.borderColor = C.deemph;
       ret.append(d2, el('span', null, 'open weights'));
       legend.append(live, ret);
+      if (isCur && !timeAxis && ms.some(converted)) {
+        var old = el('span', 'pfc-lk');
+        var d3 = el('span', 'pfc-dot');
+        d3.style.background = C.deemph; d3.style.borderColor = C.deemph; d3.style.opacity = 0.4;
+        old.append(d3, el('span', null, 'faded: older cost, estimated'));
+        legend.append(old);
+      }
       [['Pareto frontier', C.ink, 2.5], ['earlier frontiers', PAST_GRAYS[0], 1.25], ['reasoning levels', C.ink2, 1.5, 0.6]].forEach(function (k, i) {
         var item = el('span', 'pfc-lk' + (i === 0 ? ' pfc-lk-gap' : ''));
         var sw = el('span', 'pfc-swatch');
@@ -757,7 +780,7 @@
         item.append(sw, el('span', null, k[0]));
         legend.append(item);
       });
-      if (verLbl) legend.append(el('span', 'pfc-legend-ver', 'AA ' + (CAP < 0 ? 'Intelligence Index' : metricName()) + ' ' + verLbl));
+      if (verLbl) legend.append(el('span', 'pfc-legend-ver', 'AA ' + metricName() + ' ' + verLbl));
     }
   }
 
@@ -766,7 +789,7 @@
   // empty when its handle is at the end of the range: #index@2026-01-25..
   // shows models released since that date, as of today.
   function hashFor() {
-    var key = CAP >= 0 ? CAPS[CAP].key : 'index';
+    var key = CAP >= 0 ? CAPS[CAP].key : intel() ? 'intelligence' : 'index';
     var win = SLIDE || SLIDE_LO ? '@' + (SLIDE_LO || '') + '..' + (SLIDE || '') : '';
     var sel = (SEL ? '~' + slugify(SEL) : '') + win;
     if (ERAS.length && ERA_VIEW < ERAS.length && eraSnaps()) {
@@ -774,7 +797,7 @@
     }
     if (isTimeAxis()) return '#' + key + '-time' + sel;
     if (CAP >= 0) return key === PAGE_CAP && !sel ? '' : '#' + key + sel;
-    return sel ? '#index' + sel : '';
+    return sel || intel() ? '#' + key + sel : '';
   }
   // Dragging a slider handle fires many input events, and Safari limits how
   // often a page may call replaceState, so slider moves write the hash once
@@ -803,12 +826,22 @@
     }
     applyHashView(h);
     useModelSet();
+    // A metric the source has stopped measuring has no model on the current
+    // cost basis; its tab opens on the last archive that has any.
+    if (CAP >= 0 && ERAS.length && ERA_VIEW === ERAS.length) {
+      var scored = models.filter(function (m) { return score(m) != null; });
+      if (scored.length) ERA_VIEW = Math.max.apply(null, scored.map(function (m) { return m.era; }));
+    }
     if (slug) {
       for (var cn in creators) if (slugify(cn) === slug) { SEL = cn; SEL_KIND = 'creator'; break; }
       if (!SEL) for (var nm in modelsByName) if (slugify(nm) === slug) { SEL = nm; SEL_KIND = 'model'; break; }
     }
   }
   function applyHashView(h) {
+    if (/^intelligence(-|$)/.test(h) && DATA.intelligence) {
+      IDX = 'intelligence';
+      h = h.replace(/^intelligence/, 'index');
+    }
     if (!h || h === 'advances' || h === 'index') return;
     if (/-time$/.test(h)) {
       var base = h.replace(/-time$/, '');
@@ -857,7 +890,7 @@
     if (!show) return;
     var sel = document.createElement('select');
     sel.id = 'pfc-era-select';
-    sel.setAttribute('aria-label', (ownTab() ? metricName() : 'Intelligence Index') + ' version');
+    sel.setAttribute('aria-label', versioned() ? metricName() + ' version' : 'Cost basis: Intelligence Index version');
     for (var i = ERAS.length; i >= 0; i--) {
       var o = document.createElement('option');
       var end = eraEndDate(i);
@@ -874,6 +907,37 @@
       if (ERA_VIEW !== i) switchEra(i);
     });
     nav.replaceChildren(sel);
+  }
+
+  // ---- the Overall score switch ----
+  // Overall can use either of Artificial Analysis's aggregate scores: the
+  // Progress Index, on one scale for models of any age, or the Intelligence
+  // Index, whose version the dropdown beside it selects.
+  function renderScoreNav() {
+    var nav = document.getElementById('pfc-score-nav');
+    if (!nav) return;
+    nav.hidden = CAP >= 0 || !DATA.intelligence;
+    if (nav.hidden) return;
+    nav.replaceChildren();
+    [['Progress Index', 'progress'], ['Intelligence Index', 'intelligence']].forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = t[0];
+      b.setAttribute('aria-pressed', IDX === t[1] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        if (IDX === t[1]) return;
+        IDX = t[1];
+        useModelSet();
+        if (SEL && !(SEL_KIND === 'creator' ? creators : modelsByName)[SEL]) { SEL = null; SEL_KIND = 'model'; }
+        advPage = 1;
+        hideTip();
+        renderAll();
+        syncHash();
+        var on = nav.querySelector('[aria-pressed="true"]');
+        if (on) on.focus();
+      });
+      nav.append(b);
+    });
   }
 
   // ---- the cost/time axis toggle ----
@@ -999,11 +1063,11 @@
         action = showCostAxis;
       } else if (ERAS.length && ERA_VIEW === ERAS.length) {
         var last = Math.max.apply(null, fleet.map(function (mm) { return mm.era; }));
-        facts = 'no models measured under the current ' + (ownTab() ? metricName() : 'index');
+        facts = 'no models measured under the current ' + (ownTab() ? metricName() : 'Intelligence Index');
         if (last < ERAS.length) action = ['View the ' + (eraShortLabel(last) || 'archive') + ' archive', function () { switchEra(last); }];
       } else {
         facts = 'no models measured under ' + eraPhrase(ERA_VIEW);
-        action = ['View the current index', function () { switchEra(ERAS.length); }];
+        action = [versioned() ? 'View the current index' : 'View current costs', function () { switchEra(ERAS.length); }];
       }
       chip.append(el('span', 'pfc-chip-facts', facts));
       if (action) {
@@ -1028,18 +1092,22 @@
     } else if (isTimeAxis() && timeAt(m, eraEnd, ERA_VIEW) == null) {
       facts = ERAS.length && ERA_VIEW < ERAS.length ? 'no measured speed in this era' : 'no measured speed';
       action = showCostAxis;
+    } else if (converted(m) && !isTimeAxis() && ERA_VIEW === ERAS.length) {
+      facts = m.creator + ' \u00b7 ' + metricName() + ' ' + fmtScore(score(m)) + ' at \u2248' + fmt$(basisCostAt(m, DATA.updated)) +
+        ', converted from Intelligence Index ' + eraShortLabel(m.era) + ' \u00b7 not measured since, so not on today\u2019s frontier';
+      action = ['View the ' + (eraShortLabel(m.era) || 'archive') + ' archive', function () { switchEra(m.era); }];
     } else if (!shown && ERAS.length && ERA_VIEW === ERAS.length && m.era < ERAS.length) {
-      facts = 'not measured under the current ' + (ownTab() ? metricName() : 'index');
+      facts = 'not measured under the current ' + (ownTab() ? metricName() : 'Intelligence Index');
       action = ['View the ' + (eraShortLabel(m.era) || 'archive') + ' archive', function () { switchEra(m.era); }];
     } else if (!shown && ERAS.length && ERA_VIEW < ERAS.length) {
       facts = 'not measured under ' + eraPhrase(ERA_VIEW);
-      action = ['View the current index', function () { switchEra(ERAS.length); }];
+      action = [versioned() ? 'View the current index' : 'View current costs', function () { switchEra(ERAS.length); }];
     } else {
       // In an archive the chip reads as the chart does: the score and cost
       // the model had when that era ended.
       var v = isTimeAxis() ? timeAt(m, eraEnd, ERA_VIEW) : inArch ? costAt(m, eraEnd) : m.mcost;
       var sc = inArch && versioned() ? iqAt(m, eraEnd) : score(m);
-      facts = m.creator + ' \u00b7 ' + (CAP < 0 ? 'Index ' + sc.toFixed(1) : metricName() + ' ' + fmtScore(sc)) + ' at ' + fmtVal(v) + (m.retired ? ' \u00b7 retired' : '');
+      facts = m.creator + ' \u00b7 ' + metricName() + ' ' + fmtScore(sc) + ' at ' + fmtVal(v) + (m.retired ? ' \u00b7 retired' : '');
     }
     chip.append(el('span', 'pfc-chip-facts', facts));
     if (action) {
@@ -1091,6 +1159,11 @@
       a.href = url; a.textContent = label;
       return a;
     }
+    if (intel()) {
+      p.replaceChildren('The cheapest model at each level of the ', evalLink(DATA.intelligence.score.url, 'Intelligence Index'),
+        ', Artificial Analysis\u2019s score for comparing current models. Each version of the index has its own scale, so scores and costs are comparable only within a version; the dropdown above selects the version.');
+      return;
+    }
     if (!c) { p.innerHTML = leadDefault; return; }
     var n = models.filter(function (m) { return score(m) != null; }).length;
     p.replaceChildren();
@@ -1136,7 +1209,7 @@
       if (arch) return m.era >= ERA_VIEW && measuredBy(m, arch);
       return !m.retired && score(m) != null && m.era === ERAS.length && axisVal(m) != null;
     });
-    if (!live.length) return;
+    if (!live.length) { wrap.hidden = true; return; }
     var maxS = Math.max.apply(null, live.map(tScore));
     var hi = Math.floor(maxS / 10) * 10;
     function cell(node, cls) { var td = document.createElement('td'); if (cls) td.className = cls; td.append(node); return td; }
@@ -1178,8 +1251,8 @@
     var lead = document.getElementById('pfc-records-lead');
     if (lead) {
       lead.textContent = timeAxis
-        ? 'The fastest measured time per task achieved by any released model at or above each ' + (CAP < 0 ? 'Intelligence Index' : metricName()) + ' tier, by release date. Each step is a model that set a new speed record for its tier.'
-        : 'The cheapest cost ' + costUnit() + ' achieved by any released model at or above each ' + (CAP < 0 ? 'Intelligence Index' : metricName()) + ' tier, by release date. Each step is a model that set a new low for its tier.';
+        ? 'The fastest measured time per task achieved by any released model at or above each ' + metricName() + ' tier, by release date. Each step is a model that set a new speed record for its tier.'
+        : 'The cheapest cost ' + costUnit() + ' achieved by any released model at or above each ' + metricName() + ' tier, by release date. Each step is a model that set a new low for its tier.';
       if (ownTab()) lead.textContent = lead.textContent.replace('released model', 'measured model').replace('by release date', 'by date first measured');
     }
     var svg = frame(box, W, H, M, 'Running minimum ' + (timeAxis ? 'time per task' : 'cost ' + costUnit()) + ' by capability tier');
@@ -1187,10 +1260,10 @@
     var tierCost = curTierCost();
     if (timeAxis) {
       tierCost = isArch
-        ? (CAP < 0 ? ((DATA.era_tier_time || [])[ERA_VIEW] || {}) : (((DATA.era_cap_tier_time || {})[capMeta().key] || [])[ERA_VIEW] || {}))
-        : (CAP < 0 ? (DATA.tier_time || {}) : ((DATA.cap_tier_time || {})[capMeta().key] || {}));
+        ? (CAP < 0 ? ((overall().era_tier_time || [])[ERA_VIEW] || {}) : (((DATA.era_cap_tier_time || {})[capMeta().key] || [])[ERA_VIEW] || {}))
+        : (CAP < 0 ? (overall().tier_time || {}) : ((DATA.cap_tier_time || {})[capMeta().key] || {}));
     } else if (isCur && DATA.tier_cost_rebased) {
-      tierCost = CAP < 0 ? DATA.tier_cost_rebased : ((DATA.cap_tier_cost_rebased || {})[capMeta().key] || tierCost);
+      tierCost = CAP < 0 ? overall().tier_cost_rebased : ((DATA.cap_tier_cost_rebased || {})[capMeta().key] || tierCost);
     }
     if (isArch && !timeAxis) {
       var clipped = {};
@@ -1204,7 +1277,7 @@
     if (!allRecs.length) { box.append(el('p', 'pfc-lead', 'No records in this era.')); return; }
     // Fixed time origin so the axis reads the same on every tab; records set
     // before it enter from the left edge at the value in effect on that date.
-    var X0DATE = '2025-08-01';
+    var X0DATE = CAP < 0 && !intel() ? '2025-01-01' : '2025-08-01';
     // The Decision Index has a short history of its own; its axis starts a
     // couple of days before its first record and spans at least two weeks.
     if (ownTab()) {
@@ -1260,7 +1333,7 @@
     svg.append(svgEl('line', { x1: M.l, x2: M.l, y1: M.t, y2: H - M.b, stroke: C.axis, 'stroke-width': 1 }));
 
     var pts = [];
-    var endLabels = [];
+    var endLabels = [], ends = [];
     // Every view of this chart is on a single index basis, named at the top:
     // the rebased current basis, or the archived era's actual one.
     var endX = isArch ? X(endDate) : W - M.r;
@@ -1273,7 +1346,7 @@
       var lblv = eraShortLabel(ERA_VIEW);
       if (lblv) {
         var lb = svgEl('text', { x: (M.l + W - M.r) / 2, y: M.t + 11, 'text-anchor': 'middle', 'font-size': 10, fill: C.ink2 });
-        var word = ownTab() ? metricName() : 'index';
+        var word = versioned() ? metricName() : timeAxis ? 'Intelligence Index' : 'costs on Intelligence Index';
         lb.textContent = timeAxis ? 'time per task \u00b7 ' + word + ' ' + lblv : word + ' ' + lblv + (isCur ? ' basis' : '');
         svg.append(lb);
       }
@@ -1285,7 +1358,7 @@
       var carry = null;
       var recs = all.filter(function (r) { if (r[0] < X0DATE) { carry = r; return false; } return true; });
       if (!carry && !recs.length) return;
-      var color = C.ord[i];
+      var color = tierColor(i, tiers.length);
       var d = '';
       if (carry) {
         d = 'M ' + M.l + ' ' + Y(carry[1]) + ' H ' + (recs.length ? X(recs[0][0]) : endX);
@@ -1310,17 +1383,20 @@
           var est = timeAxis ? (!isArch && !timeMeasuredBy(modelsByName[r[2]], r[0], ERAS.length) && r[0] < DATA.updated)
                              : isCur && ERAS.length && r[0] < ERAS[ERAS.length - 1][0];
           var s = el('span', 'pfc-tt-val'); s.textContent = (est ? '≈' : '') + (timeAxis ? fmtTime(r[1]) : fmt$(r[1]));
-          d2.append(kd, s, ' new record, ' + (CAP < 0 ? 'Index' : metricName()) + ' ' + tierLabel(tier) + (est ? (timeAxis ? ' · at its nearest measured speed' : ' · estimated from price history') : ''));
-          var d3 = el('div', null, (r[4] ? r[4] + ' \u00b7 ' : (ownTab() ? 'first measured ' : 'released ') + r[0] + ' \u00b7 ') + (CAP < 0 ? 'Index ' + r[3].toFixed(1) : metricName() + ' ' + fmtScore(r[3])) + (rm ? ' \u00b7 ' + rm.creator : '') + (licenseText(rm) ? ' \u00b7 ' + licenseText(rm) : '') + (retiredByName[r[2]] ? ' \u00b7 retired' : ''));
+          d2.append(kd, s, ' new record, ' + metricName() + ' ' + tierLabel(tier) + (est ? (timeAxis ? ' · at its nearest measured speed' : converted(modelsByName[r[2]]) ? ' · converted from its cost on Intelligence Index ' + eraShortLabel(modelsByName[r[2]].era) : ' · estimated from earlier costs') : ''));
+          var d3 = el('div', null, (r[4] ? r[4] + ' \u00b7 ' : (ownTab() ? 'first measured ' : 'released ') + r[0] + ' \u00b7 ') + metricName() + ' ' + fmtScore(r[3]) + (rm ? ' \u00b7 ' + rm.creator : '') + (licenseText(rm) ? ' \u00b7 ' + licenseText(rm) : '') + (retiredByName[r[2]] ? ' \u00b7 retired' : ''));
           return [d1, d2, d3];
         }});
       });
-      var endY = Y((recs.length ? recs[recs.length - 1] : carry)[1]);
-      if (!endLabels.some(function (yy) { return Math.abs(yy - endY) < 14; })) {
-        var lb = svgEl('text', { x: endX + 6, y: endY + 4, 'font-size': 10.5, 'font-weight': 500, fill: C.ink2 });
-        lb.textContent = tierLabel(tier); svg.append(lb);
-        endLabels.push(endY);
-      }
+      ends.push([Y((recs.length ? recs[recs.length - 1] : carry)[1]), tier]);
+    });
+    // Where tiers end at the same record, the label names the highest one:
+    // a model at that level also reaches every level below it.
+    ends.reverse().forEach(function (e) {
+      if (endLabels.some(function (yy) { return Math.abs(yy - e[0]) < 14; })) return;
+      var lb = svgEl('text', { x: endX + 6, y: e[0] + 4, 'font-size': 10.5, 'font-weight': 500, fill: C.ink2 });
+      lb.textContent = tierLabel(e[1]); svg.append(lb);
+      endLabels.push(e[0]);
     });
     box.append(svg);
     attachHover(box, svg, pts);
@@ -1328,12 +1404,12 @@
     var legend = document.getElementById('pfc-records-legend');
     if (legend) {
       legend.replaceChildren();
-      legend.append(el('span', 'pfc-legend-title', CAP < 0 ? 'Intelligence Index' : metricName()));
+      legend.append(el('span', 'pfc-legend-title', metricName()));
       tiers.slice().reverse().forEach(function (tier, ri) {
         var i = tiers.length - 1 - ri;
         var item = el('span', 'pfc-lk');
         var sw = el('span', 'pfc-swatch');
-        sw.style.borderTopColor = C.ord[i];
+        sw.style.borderTopColor = tierColor(i, tiers.length);
         item.append(sw, el('span', null, tierLabel(tier)));
         legend.append(item);
       });
@@ -1360,13 +1436,15 @@
     function cell(html, cls) { var td = document.createElement('td'); if (cls) td.className = cls; td.append(html); return td; }
     function event(date, model, cost) {
       var w = el('div', 'pfc-ev');
-      var a = el('div', 'pfc-ev-top'); var c = el('span', 'pfc-ev-cost'); c.textContent = fmtVal(cost); a.append(c, ' \u00b7 ' + fmtDate(date));
+      var a = el('div', 'pfc-ev-top'); var c = el('span', 'pfc-ev-cost'); c.textContent = (estFrom && date < estFrom ? '\u2248' : '') + fmtVal(cost); a.append(c, ' \u00b7 ' + fmtDate(date));
       var b = el('div', 'pfc-ev-model'); b.append(nameLink(model));
       w.append(a, b); return w;
     }
     var isCur = ERAS.length > 0 && ERA_VIEW === ERAS.length;
     var isArch = ERAS.length > 0 && ERA_VIEW < ERAS.length;
     var timeAxis = isTimeAxis() && (!isArch || eraHasTime(ERA_VIEW));
+    // Costs from before the current version began are estimates on its basis.
+    var estFrom = isCur && !timeAxis ? ERAS[ERAS.length - 1][0] : null;
     // An archived era's summaries are computed from its actual records.
     function summarize(byTier, clipToEra) {
       var out = {};
@@ -1375,7 +1453,8 @@
         if (clipToEra) recs = recs.filter(function (r) { return eraOfDate(r[0]) === ERA_VIEW; });
         if (!recs.length) { out[t] = null; return; }
         var f = recs[0], l = recs[recs.length - 1];
-        var days = (Date.parse(l[0]) - Date.parse(f[0])) / 86400000;
+        // Through the era's last day, as tier_summary in update.py counts them.
+        var days = (Date.parse(eraEndDate(ERA_VIEW)) - Date.parse(f[0])) / 86400000;
         var ratio = f[1] / l[1];
         out[t] = { first_date: f[0], first_model: f[2], first_cost: f[1],
                    last_date: l[0], last_model: l[2], last_cost: l[1],
@@ -1386,13 +1465,13 @@
     }
     var summary = curTierSummary();
     if (timeAxis && isArch) {
-      summary = summarize(CAP < 0 ? ((DATA.era_tier_time || [])[ERA_VIEW] || {}) : (((DATA.era_cap_tier_time || {})[capMeta().key] || [])[ERA_VIEW] || {}), false);
+      summary = summarize(CAP < 0 ? ((overall().era_tier_time || [])[ERA_VIEW] || {}) : (((DATA.era_cap_tier_time || {})[capMeta().key] || [])[ERA_VIEW] || {}), false);
     } else if (timeAxis) {
-      summary = CAP < 0 ? (DATA.tier_time_summary || {}) : ((DATA.cap_tier_time_summary || {})[capMeta().key] || {});
+      summary = CAP < 0 ? (overall().tier_time_summary || {}) : ((DATA.cap_tier_time_summary || {})[capMeta().key] || {});
     } else if (isArch) {
       summary = summarize(curTierCost(), true);
     } else if (isCur && DATA.tier_summary_rebased) {
-      summary = CAP < 0 ? DATA.tier_summary_rebased : ((DATA.cap_tier_summary_rebased || {})[capMeta().key] || summary);
+      summary = CAP < 0 ? overall().tier_summary_rebased : ((DATA.cap_tier_summary_rebased || {})[capMeta().key] || summary);
     }
     curTiers().slice().reverse().forEach(function (t) {
       var s = summary[t];
@@ -1437,9 +1516,9 @@
     var fmtA = timeAxis ? fmtTime : fmt$;
     var unit = timeAxis ? 'per task' : costUnit();
     var superl = timeAxis ? 'fastest' : 'cheapest';
-    var term = CAP < 0 ? 'index' : metricName();
+    var term = metricName();
     var span = a.owns_to.toFixed(1) === a.owns_from.toFixed(1) ? term + ' ' + fmtScore(a.owns_to) : term + ' ' + fmtScore(a.owns_from) + ' to ' + fmtScore(a.owns_to);
-    var ceiling = CAP < 0 ? 'the intelligence ceiling' : 'the ' + metricName() + ' ceiling';
+    var ceiling = 'the ' + metricName() + ' ceiling';
     var s1 = a.kind === 'price change' && a.previous_cost
       ? (timeAxis ? 'speed' : 'price') + ' moved from ' + fmtA(a.previous_cost) + ' to ' + fmtA(a.cost_per_task) + ' ' + unit + '; now the ' + superl + ' way to reach ' + span
       : (a.ceiling_from !== null && a.ceiling_from !== undefined)
@@ -1448,7 +1527,7 @@
     s1 += takenClause(a.taken_from || [], a.displaced || []) + '. ';
     if (!(withVariant && a.variant)) s1 = s1.charAt(0).toUpperCase() + s1.slice(1);
     text.append(s1);
-    if (a.records && a.records.length) { var r = el('span', 'pfc-adv-rec'); r.textContent = 'New ' + (timeAxis ? 'speed' : 'cost') + ' record for ' + joinAnd(a.records.map(function (t) { return (CAP < 0 ? 'index' : metricName()) + ' ' + tierLabel(t); })) + '. '; text.append(r); }
+    if (a.records && a.records.length) { var r = el('span', 'pfc-adv-rec'); r.textContent = 'New ' + (timeAxis ? 'speed' : 'cost') + ' record for ' + joinAnd(a.records.map(function (t) { return metricName() + ' ' + tierLabel(t); })) + '. '; text.append(r); }
     return text;
   }
   function slugify(name) {
@@ -1470,7 +1549,7 @@
       var card = document.createElement('a');
       card.className = 'pfc-adv-kind pfc-adv-card';
       card.textContent = 'chart card';
-      card.href = SITE_ROOT + 'images/advances/' + (CAP < 0 ? '' : capMeta().key + '/') + list[0].date + '-' + slugify(list[0].base || list[0].model) + '.png';
+      card.href = SITE_ROOT + 'images/advances/' + (CAP >= 0 ? capMeta().key + '/' : intel() ? 'intelligence/' : '') + list[0].date + '-' + slugify(list[0].base || list[0].model) + '.png';
       card.target = '_blank';
       card.rel = 'noopener';
       head.append(card);
@@ -1488,7 +1567,8 @@
     var lead = document.getElementById('pfc-adv-lead');
     if (lead) {
       if (advLeadDefault === null) advLeadDefault = lead.innerHTML;
-      if (timeAxis) lead.textContent = 'Each entry is a date on which a model became the fastest way to reach some level of ' + (CAP < 0 ? 'the Intelligence Index' : metricName()) + '. ' + (isArch ? 'Archive entries use only the speeds measured in that era.' : 'Speeds are the latest measured values, so dates before a model\u2019s first speed measurement are approximate.') + ' The Atom feed covers cost advances on the Overall view only.';
+      if (timeAxis) lead.textContent = 'Each entry is a date on which a model became the fastest way to reach some level of ' + (CAP < 0 ? 'the ' : '') + metricName() + '. ' + (isArch ? 'Archive entries use only the speeds measured in that era.' : 'Speeds are the latest measured values, so dates before a model\u2019s first speed measurement are approximate.') + ' The Atom feed covers cost advances on the Overall view only.';
+      else if (intel()) lead.innerHTML = 'Each entry is a date on which a model became the cheapest way to reach some level of the Intelligence Index, through a release or a price change. Scores are the ones measured on the index version of that date. Subscribe to the <a href="feed-intelligence.xml">Atom feed</a> to be notified of new ones.';
       else if (CAP < 0) lead.innerHTML = advLeadDefault;
       else if (ownTab()) lead.textContent = 'Each entry is a date on which a model became the cheapest way to reach some level of the ' + metricName() + ', through a new contestant or a price change, derived from observed ' + metricName() + ' scores and costs. Release dates are not published for decision models, so every contestant is dated by its first observation, and the first entries are the frontier as observation began.';
       else lead.textContent = 'Each entry is a date on which a model became the cheapest way to reach some level of ' + metricName() + ', through a release or a price change, derived from release dates, observed prices, and the latest measured scores. The Atom feed covers the Overall view only.';
@@ -1496,10 +1576,10 @@
     var list;
     if (timeAxis) {
       list = isArch
-        ? (CAP < 0 ? ((DATA.era_time_advances || [])[ERA_VIEW] || []) : (((DATA.era_cap_time_advances || {})[capMeta().key] || [])[ERA_VIEW] || []))
-        : (CAP < 0 ? (DATA.time_advances || []) : ((DATA.cap_time_advances || {})[capMeta().key] || []));
+        ? (CAP < 0 ? ((overall().era_time_advances || [])[ERA_VIEW] || []) : (((DATA.era_cap_time_advances || {})[capMeta().key] || [])[ERA_VIEW] || []))
+        : (CAP < 0 ? (overall().time_advances || []) : ((DATA.cap_time_advances || {})[capMeta().key] || []));
     } else {
-      list = CAP < 0 ? DATA.advances : ((DATA.cap_advances || {})[capMeta().key] || []);
+      list = CAP < 0 ? overall().advances : ((DATA.cap_advances || {})[capMeta().key] || []);
     }
     var days = [], byDay = {};
     list.forEach(function (a) {
@@ -1546,7 +1626,7 @@
       }
     }
   }
-  function renderAll() { if (!DATA) return; renderTabs(); renderEraNav(); renderAxisNav(); renderSearch(); renderLead(); renderFrontier(); renderCapTable(); renderRecords(); renderTable(); renderAdvances(); }
+  function renderAll() { if (!DATA) return; renderTabs(); renderScoreNav(); renderEraNav(); renderAxisNav(); renderSearch(); renderLead(); renderFrontier(); renderCapTable(); renderRecords(); renderTable(); renderAdvances(); }
   // If the data file has not been redeployed in well over an update cycle,
   // the pipeline is stuck; say so instead of quietly serving stale numbers.
   // Updates run every three hours, but GitHub can delay or drop scheduled
@@ -1584,7 +1664,7 @@
   window.addEventListener('hashchange', function () {
     if (!DATA) return;
     if ((location.hash || '') === hashFor()) return;
-    CAP = -1; useModelSet(); ERA_VIEW = ERAS.length; AXIS = 'cost'; SEL = null; SEL_KIND = 'model';
+    CAP = -1; IDX = 'progress'; useModelSet(); ERA_VIEW = ERAS.length; AXIS = 'cost'; SEL = null; SEL_KIND = 'model';
     SLIDE = null; SLIDE_LO = null;
     applyHash();
     advPage = 1;
