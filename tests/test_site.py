@@ -674,13 +674,16 @@ def test_progress_view_reaches_back_with_converted_costs(browser, site_url):
         slider = page.locator("#pfc-frontier-slider")
         first = min(m[2] for m in data["models"])
         assert page.evaluate("d => Math.round(Date.parse(d) / 864e5)", first) == int(slider.get_attribute("min"))
-        # Today's chart holds only the models measured on the current version.
+        # Every model is on today's chart; those not measured on the current
+        # version are faded, and none of them is on the frontier.
         dots = "#pfc-frontier svg circle"
-        assert page.locator(dots).count() == sum(1 for m in data["models"] if m[9] == n)
+        assert page.locator(dots).count() == len(data["models"])
+        assert page.locator("#pfc-frontier svg .pfc-faded").count() == sum(1 for m in data["models"] if m[9] < n)
         # On an earlier date the converted models are there too.
         page.evaluate("""() => { const s = document.getElementById('pfc-frontier-slider');
             s.value = Math.round(Date.parse('2026-07-01') / 864e5); s.dispatchEvent(new Event('input')); }""")
         assert page.locator(dots).count() == sum(1 for m in data["models"] if m[2] <= "2026-07-01")
+        assert page.locator("#pfc-frontier svg .pfc-faded").count() == 0
         assert page.locator("#pfc-tier-table .pfc-ev-cost").first.inner_text().startswith("≈")
         # A converted model's chip says what its cost is.
         old = next(m for m in data["models"] if m[9] == 0)
