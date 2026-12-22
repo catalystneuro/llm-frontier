@@ -251,7 +251,7 @@ def tier_summary_for(data: dict, cap: dict | None) -> tuple:
     """(tiers, summary) for the page's default view: the rebased series when
     the tab has eras, as the script chooses."""
     if cap is None:
-        tiers, summary, rebased = data["tiers"], data.get("tier_summary") or {}, data.get("tier_summary_current")
+        tiers, summary, rebased = data["tiers"], data.get("tier_summary") or {}, data.get("tier_summary_rebased")
     else:
         key = cap["key"]
         tiers = (data.get("cap_tiers") or {}).get(key) or []
@@ -266,8 +266,12 @@ def tier_table_rows(data: dict, cap: dict | None) -> str:
     tiers, summary = tier_summary_for(data, cap)
     known = {m["name"] for m in page_models(data, cap)}
 
+    # Costs from before the current version began are estimates on its basis.
+    eras = page_eras(data, cap)
+    basis_from = eras[-1][0] if eras else ""
+
     def event(date, model, cost):
-        return (f'<div class="pfc-ev"><div class="pfc-ev-top"><span class="pfc-ev-cost">{fmt_cost(cost)}</span>'
+        return (f'<div class="pfc-ev"><div class="pfc-ev-top"><span class="pfc-ev-cost">{"≈" if date < basis_from else ""}{fmt_cost(cost)}</span>'
                 f' · {esc(fmt_date(date))}</div><div class="pfc-ev-model">{name_span(model, known)}</div></div>')
 
     rows = []

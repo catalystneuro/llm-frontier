@@ -467,7 +467,7 @@ def render_current(out: dict, models: dict, timeline: list, path: Path, eras: li
     else:
         summary = (f"The cheapest way to reach each level of the Artificial Analysis "
                    f"Progress Index, across {live} live models.")
-        top = (out.get("tier_summary") or {}).get("300")
+        top = (out.get("tier_summary_rebased") or {}).get("300")
         if top and top.get("halving_days"):
             first = dt.date.fromisoformat(top["first_date"])
             summary += (f" Progress Index ≥ 300 cost has fallen {top['collapse']:g}x since "

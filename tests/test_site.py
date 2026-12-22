@@ -666,6 +666,36 @@ def test_overall_score_switch_and_index_versions(browser, site_url):
         ctx.close()
 
 
+def test_progress_view_reaches_back_with_converted_costs(browser, site_url):
+    data = json.loads((REPO / "build/llm-frontier.json").read_text())
+    n, start = len(data["eras"]), data["eras"][-1][0]
+    ctx, page, errors = open_page(browser, site_url)
+    try:
+        slider = page.locator("#pfc-frontier-slider")
+        first = min(m[2] for m in data["models"])
+        assert page.evaluate("d => Math.round(Date.parse(d) / 864e5)", first) == int(slider.get_attribute("min"))
+        # Today's chart holds only the models measured on the current version.
+        dots = "#pfc-frontier svg circle"
+        assert page.locator(dots).count() == sum(1 for m in data["models"] if m[9] == n)
+        # On an earlier date the converted models are there too.
+        page.evaluate("""() => { const s = document.getElementById('pfc-frontier-slider');
+            s.value = Math.round(Date.parse('2026-07-01') / 864e5); s.dispatchEvent(new Event('input')); }""")
+        assert page.locator(dots).count() == sum(1 for m in data["models"] if m[2] <= "2026-07-01")
+        assert page.locator("#pfc-tier-table .pfc-ev-cost").first.inner_text().startswith("≈")
+        # A converted model's chip says what its cost is.
+        old = next(m for m in data["models"] if m[9] == 0)
+        page.locator("#pfc-model-search").fill(old[0])
+        page.locator("#pfc-model-search").press("Enter")
+        chip = page.locator("#pfc-model-chip").inner_text()
+        assert "converted from Intelligence Index v4.1" in chip and "≈$" in chip
+        # The Intelligence Index view has no converted models.
+        page.locator("#pfc-score-nav button").nth(1).click()
+        assert int(page.locator("#pfc-frontier-slider").get_attribute("min")) > int(page.evaluate("Math.round(Date.parse('2026-07-01') / 864e5)"))
+        assert errors == []
+    finally:
+        ctx.close()
+
+
 def test_era_archive_view(browser, site_url):
     ctx, page, errors = open_page(browser, site_url)
     try:

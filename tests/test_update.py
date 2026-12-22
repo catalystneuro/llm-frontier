@@ -290,17 +290,35 @@ def test_build_output_scores_models_on_the_progress_index():
     assert models["alpha"]["intelligence_index"] == 40.0  # the history keeps the source's index
 
 
-def test_overall_table_pools_history_that_the_current_basis_lacks():
+def test_progress_view_converts_costs_never_measured_on_the_current_basis():
+    # Live tripled across the boundary, so Old's and Cheaper's costs do too.
     models = {
         "old": model("Old", "2026-01-01", 40.0, 8.0, retired=True),
         "cheaper": model("Cheaper", "2026-03-02", 40.0, 2.0, retired=True),
         "live": model("Live", "2026-08-01", 40.0, 1.0, obs=[["2026-08-01", 1.0, 40.0], ["2026-09-05", 3.0, 30.0]]),
     }
     out = build_output({"updated": "2026-09-06", "models": models}, events=[], eras=ERAS)
-    assert out["tier_summary_rebased"]["280"]["first_model"] == "Live"
-    s = out["tier_summary_current"]["280"]
-    assert (s["first_model"], s["first_date"], s["collapse"]) == ("Old", "2026-01-01", 8.0)
-    assert (s["last_model"], s["last_cost"]) == ("Live", 3.0)
+    assert [r[:3] for r in out["tier_cost_rebased"]["280"]] == [
+        ["2026-01-01", 24.0, "Old"], ["2026-03-02", 6.0, "Cheaper"], ["2026-08-01", 3.0, "Live"]]
+    assert out["tier_summary_rebased"]["280"]["collapse"] == 8.0
+    assert out["cost_basis"]["Old"] == [["2026-01-01", 24.0]]
+    # The Intelligence Index's scores do not carry over, so neither do its models.
+    assert set(out["intelligence"]["cost_basis"]) == {"Live"}
+
+
+def test_costs_are_scaled_across_every_boundary():
+    from llm_cost_frontier.update import rebased_models
+    eras = [{"start": "2026-03-01"}, {"start": "2026-06-01"}]
+    models = {
+        # Doubled at the first boundary, halved its price, tripled at the second.
+        "m": model("M", "2026-01-01", 40.0, 3.0, obs=[["2026-01-01", 1.0, 40.0], ["2026-03-01", 2.0, 40.0],
+                                                    ["2026-04-01", 1.0, 40.0], ["2026-06-01", 3.0, 40.0]]),
+        "gone": model("Gone", "2026-01-01", 40.0, 0.5, obs=[["2026-01-01", 0.5, 40.0]]),
+    }
+    out = rebased_models(models, eras, convert=True)
+    assert [o[1] for o in out["m"]["observations"]] == [6.0, 6.0, 3.0, 3.0]
+    assert [o[1] for o in out["gone"]["observations"]] == [3.0] and out["gone"]["converted"]
+    assert set(rebased_models(models, eras)) == {"m"}
 
 
 def test_a_fading_capability_warns_and_a_renamed_one_refuses(capsys):
@@ -1480,6 +1498,6 @@ def test_output_carries_both_overall_scores():
     assert {m[0]: m[3] for m in ii["models"]} == {"Stale": 55.0, "Fresh": 42.0}
     fresh = next(m for m in ii["models"] if m[0] == "Fresh")
     assert [h[2] for h in fresh[7]] == [50.0, 42.0]
-    assert out["tiers"][0] == 260 and ii["tiers"] == [30, 40, 50, 60]
+    assert out["tiers"] == TIERS and ii["tiers"] == [30, 40, 50, 60]
     assert [r[2] for r in ii["tier_cost"]["50"]] == ["Stale"]
     assert set(ii) - {"score"} <= set(out)

@@ -22,6 +22,7 @@ import json
 import math
 import os
 import re
+import statistics
 import time
 import urllib.request
 import zlib
@@ -55,7 +56,7 @@ MODEL_PAGE = "https://artificialanalysis.ai/models/"
 PROGRESS_NAME = "Progress Index"
 PROGRESS_VERSION = "v1"
 PROGRESS_URL = "https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index"
-TIERS = [260, 280, 300, 320, 340]
+TIERS = [200, 240, 260, 280, 300, 320, 340]
 # The other Overall score. Each version is on its own scale, so its tiers
 # compare models within a version, not across versions.
 INTELLIGENCE_TIERS = [30, 40, 50, 60]
@@ -915,42 +916,63 @@ def settled_date(models: dict, events: list, eras: list) -> str:
     return settled
 
 
-def rebased_models(models: dict, eras: list) -> dict:
+def era_costs(models: dict, eras: list) -> tuple:
+    """Each model's settled observations by era, {slug: {era: [obs, ...]}}, and
+    the median cost ratio across each boundary among the models measured on
+    both sides. Measurements from an era's unsettled window are dropped, since
+    they were revised en masse, unless a model has no others in that era."""
+    settled = [""] + [settled_date(models, [], eras[:e + 1]) for e in range(len(eras))]
+    by_era = {}
+    for slug, m in models.items():
+        groups = {}
+        for o in sorted(m.get("observations") or [[m.get("last_seen", m["release_date"]), m["cost_per_task"], m["intelligence_index"]]]):
+            if o[1] > 0:
+                groups.setdefault(era_index(o[0], eras), []).append(o)
+        by_era[slug] = {e: [o for o in obs if o[0] >= settled[e]] or obs[-1:] for e, obs in groups.items()}
+    ratios = []
+    for e in range(len(eras)):
+        rs = [g[e + 1][0][1] / g[e][-1][1] for g in by_era.values() if e in g and e + 1 in g]
+        ratios.append(statistics.median(rs) if rs else None)
+    return by_era, ratios
+
+
+def rebased_models(models: dict, eras: list, convert: bool = False) -> dict:
     """Models projected onto the current era's basis, so history is drawable
     in one continuous series: scores are the current measurements, and costs
-    before the last boundary are today's cost scaled by the model's own price
-    ratios (a price change is a ratio, so it survives the basis change, while
-    suite changes never leak in). Within the current era, measurements before
-    the settled date are dropped, since they were revised en masse. Models
-    never measured on the current basis are excluded; they belong to the
-    archived eras."""
+    from earlier eras are scaled onto the current tasks. At each boundary a
+    model measured on both sides is scaled by its own cost ratio across it, so
+    its price changes within an era carry over and suite changes never leak in.
+
+    A model never measured on the current basis is left out, unless convert is
+    set: then the boundaries after its last era are crossed with the median
+    ratio of the models measured on both sides, and it is marked `converted`.
+    That needs a score that means the same in every era, as the Progress Index
+    does."""
     if not eras:
         return models
-    boundary = eras[-1]["start"]
-    settled = settled_date(models, [], eras)
+    by_era, ratios = era_costs(models, eras)
     out = {}
     for slug, m in models.items():
-        if model_era(m, eras) < len(eras):
+        groups = by_era[slug]
+        if not groups:
             continue
-        obs = sorted(m.get("observations") or [[m.get("last_seen", m["release_date"]), m["cost_per_task"], m["intelligence_index"]]])
-        cur_iq, cur_cost = m["intelligence_index"], m["cost_per_task"]
-        old = [o for o in obs if o[0] < boundary]
-        settled_obs = [o for o in obs if o[0] >= settled]
-        # The scaled old history anchors at the first settled measurement, so
-        # the series is continuous there and later price changes within the
-        # current era are not projected backward.
-        anchor = settled_obs[0][1] if settled_obs else cur_cost
-        robs = []
-        if old and old[-1][1] > 0:
-            last_old = old[-1][1]
-            robs += [[o[0], round(anchor * o[1] / last_old, 6), cur_iq] for o in old]
-        robs += [[o[0], o[1], cur_iq] for o in settled_obs]
-        if not robs:
-            robs = [[m["release_date"], cur_cost, cur_iq]]
-        mm = dict(m)
-        mm["observations"] = robs
-        out[slug] = mm
+        last = max(groups)
+        missing = ratios[last:]
+        if missing and (not convert or None in missing):
+            continue
+        factor = {last: math.prod(missing)}
+        order = sorted(groups)
+        for before, after in reversed(list(zip(order, order[1:]))):
+            factor[before] = factor[after] * groups[after][0][1] / groups[before][-1][1]
+        obs = [[o[0], round(o[1] * factor[e], 6), m["intelligence_index"]] for e in order for o in groups[e]]
+        out[slug] = dict(m, observations=obs, cost_per_task=obs[-1][1], converted=bool(missing))
     return out
+
+
+def cost_basis(rebased: dict, events: list) -> dict:
+    """{name: [[date, cost], ...]}: each model's cost on the current basis from
+    its release on, which the current view draws."""
+    return {m["name"]: [[c[0], round(c[1], 6)] for c in cost_changes(slug, m, events)] for slug, m in rebased.items()}
 
 
 def time_models(models: dict, eras: list) -> dict:
@@ -1121,18 +1143,6 @@ def tier_summary(records: dict, eras: list = None) -> dict:
     return out
 
 
-def overall_summary(pooled: dict, rebased: dict) -> dict:
-    """The Overall tier table's current view. The Progress Index means the same
-    in every era, so a tier's first crossing, collapse and halving time come
-    from the pooled history, which includes models never measured on the
-    current cost basis. The current record is on that basis, as charted."""
-    out = {}
-    for t, p in pooled.items():
-        r = rebased.get(t)
-        out[t] = dict(p, **{k: r[k] for k in ("last_date", "last_model", "last_cost")}) if p and r else p
-    return out
-
-
 def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> dict:
     """The Decision Index's dashboard entries, in the same shapes as a
     capability's: model rows (with the contestant's kind appended), tiers,
@@ -1158,7 +1168,8 @@ def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> 
     # open_weights stays unknown (None) on the rows; the derivations want a bool.
     fm = {s: dict(m, open_weights=bool(m.get("open_weights"))) for s, m in dmodels.items()}
     recs = tier_records(fm, [], tiers, eras=eras)
-    recs_r = tier_records(rebased_models(fm, eras), [], tiers)
+    on_basis = rebased_models(fm, eras)
+    recs_r = tier_records(on_basis, [], tiers)
     tm = time_models(fm, eras)
     recs_t = tier_records(tm, [], tiers)
     era_tier_time, era_time_advances = [], []
@@ -1169,7 +1180,7 @@ def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> 
         era_time_advances.append(frontier_advances(etm, [], recs_e))
     if today is None:
         today = dt.date.fromisoformat(max(m.get("last_seen") or m["release_date"] for m in dmodels.values()))
-    return dict(rows=rows, tiers=tiers, tier_cost=recs, tier_summary=tier_summary(recs, eras=eras),
+    return dict(rows=rows, tiers=tiers, cost_basis=cost_basis(on_basis, []), tier_cost=recs, tier_summary=tier_summary(recs, eras=eras),
                 tier_cost_rebased=recs_r, tier_summary_rebased=tier_summary(recs_r),
                 advances=frontier_advances(fm, [], recs, eras=eras),
                 tier_time=recs_t, tier_time_summary=tier_summary(recs_t),
@@ -1209,14 +1220,16 @@ def model_rows(models: dict, events: list, eras: list) -> list:
     return rows
 
 
-def overall_output(models: dict, events: list, eras: list, tiers: list) -> dict:
+def overall_output(models: dict, events: list, eras: list, tiers: list, convert: bool = False) -> dict:
     """One Overall score's dashboard entries. The Progress Index's are the
     file's top-level keys; the Intelligence Index's are the same keys under
     `intelligence`. Given the stored models as they are, every score is the one
-    measured at the time, so an earlier index version shows its own scores."""
+    measured at the time, so an earlier index version shows its own scores.
+    `convert` is for a score on one scale over time (see rebased_models)."""
     eras = eras or []
     records = tier_records(models, events, tiers, eras=eras)
-    rebased = tier_records(rebased_models(models, eras), events, tiers)
+    on_basis = rebased_models(models, eras, convert)
+    rebased = tier_records(on_basis, events, tiers)
     tmodels = time_models(models, eras)
     tier_time = tier_records(tmodels, [], tiers)
     era_tier_time, era_time_advances = [], []
@@ -1225,7 +1238,7 @@ def overall_output(models: dict, events: list, eras: list, tiers: list) -> dict:
         recs = tier_records(etm, [], tiers)
         era_tier_time.append(recs)
         era_time_advances.append(frontier_advances(etm, [], recs))
-    return dict(tiers=list(tiers), models=model_rows(models, events, eras),
+    return dict(tiers=list(tiers), models=model_rows(models, events, eras), cost_basis=cost_basis(on_basis, events),
                 advances=frontier_advances(models, events, records, eras=eras),
                 tier_cost=records, tier_summary=tier_summary(records, eras=eras),
                 tier_cost_rebased=rebased, tier_summary_rebased=tier_summary(rebased),
@@ -1240,7 +1253,7 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
     if overrides:
         apply_overrides(history["models"], overrides)
     models = progress_models(history["models"])
-    overall = overall_output(models, events, eras, TIERS)
+    overall = overall_output(models, events, eras, TIERS, convert=True)
     rebased = rebased_models(models, eras or [])
     # Per-capability tiers are derived from each metric's range: the top four
     # multiples of ten at or below the highest score among models whose
@@ -1303,7 +1316,7 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
         # Indexed by the Decision Index's own eras, not the main ones.
         era_cap_tier_time[k] = d["era_tier_time"]
         era_cap_time_advances[k] = d["era_time_advances"]
-        extra = dict(decision_models=d["rows"], decision_counts=d["counts"],
+        extra = dict(decision_models=d["rows"], decision_cost_basis=d["cost_basis"], decision_counts=d["counts"],
                      decision_eras=d["eras"], decision_era_snapshots=d["era_snapshots"])
     return dict(
         **extra,
@@ -1322,7 +1335,6 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
         score=dict(metric=PROGRESS_NAME, version=PROGRESS_VERSION, url=PROGRESS_URL),
         snapshots=snapshots(today),
         capabilities=caps_meta,
-        tier_summary_current=overall_summary(overall["tier_summary"], overall["tier_summary_rebased"]),
         cap_tier_cost_rebased=cap_tier_cost_rebased,
         cap_tier_summary_rebased=cap_tier_summary_rebased,
         cap_tier_time=cap_tier_time,
@@ -1550,7 +1562,7 @@ def main(argv=None):
         if c["key"] in out["cap_advances"] or not c.get("own"):
             write_feed(out, args.feed.parent / f"feed-{c['key']}.xml", args.site, cap=c)
     print(f"wrote {args.out}, {args.feed}, and {len(METRIC_PAGES) + 1} metric feeds ({out['counts']}) as of {out['updated']}")
-    for t, s in out["tier_summary"].items():
+    for t, s in out["tier_summary_rebased"].items():
         if s:
             print(f"  {PROGRESS_NAME} >= {t}: {s['collapse']}x from {s['first_date']} to {s['last_date']}, halving ~{s['halving_days']} d")
     return 0

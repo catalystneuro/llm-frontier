@@ -61,6 +61,7 @@
       <li><code>capabilities</code>: the metric behind each tab, and <code>score</code>, the default one behind Overall. <code>eras</code>: the dates on which the source recomposed the Intelligence Index.</li>
       <li><code>tiers</code>, <code>tier_cost</code>, and <code>tier_summary</code>: the cost records for each Progress Index tier, with the collapse and halving time derived from them. Keys beginning <code>cap_</code> hold the same for each capability, and keys containing <code>time</code> hold the speed records.</li>
       <li><code>intelligence</code>: the Overall entries scored on the Intelligence Index, under the same names (<code>models</code>, <code>tiers</code>, <code>tier_cost</code>, <code>advances</code> and so on). The dated changes of its model rows carry the score measured on each date.</li>
+      <li><code>cost_basis</code>: for each model in the current view, its dated costs on the current Intelligence Index version. Costs from earlier versions are scaled onto it.</li>
       <li><code>advances</code>: every date on which the frontier changed, newest first.</li>
       <li><code>decision_models</code>: the Decision Index contestants, in the same row shape, with costs per 1,000 tasks.</li>
     </ul>
