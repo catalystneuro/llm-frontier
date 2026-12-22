@@ -573,11 +573,14 @@ def test_tier_summary_collapse_and_halving():
     recs = {"40": [["2026-01-01", 1.0, "A", 45.0], ["2026-03-02", 0.25, "C", 46.0]],
             "60": [["2026-01-01", 1.0, "A", 60.0]],
             "70": []}
-    out = tier_summary(recs)
+    out = tier_summary(recs, "2026-03-02")
     assert out["40"]["collapse"] == 4.0
     assert out["40"]["halving_days"] == 30  # 60 days / log2(4)
     assert out["60"]["collapse"] == 1.0 and out["60"]["halving_days"] is None
     assert out["70"] is None
+    # Sixty more days without a new record double the halving time.
+    later = tier_summary(recs, "2026-05-01")["40"]
+    assert later["collapse"] == 4.0 and later["halving_days"] == 60
 
 
 def test_tier_summary_pools_declines_across_eras():
@@ -586,10 +589,10 @@ def test_tier_summary_pools_declines_across_eras():
     # The ratio 0.25 -> 0.6 across the boundary must contribute nothing.
     recs = {"40": [["2026-01-01", 1.0, "A", 45.0], ["2026-03-02", 0.25, "C", 46.0],
                    ["2026-09-05", 0.6, "C", 41.0], ["2026-10-15", 0.3, "D", 42.0]]}
-    out = tier_summary(recs, eras=ERAS)["40"]
+    out = tier_summary(recs, "2026-10-25", eras=ERAS)["40"]
     assert out["first_date"] == "2026-01-01" and out["last_date"] == "2026-10-15"
     assert out["collapse"] == 8.0  # 4x within the old era times 2x within the new
-    assert out["halving_days"] == 33  # (60 + 40) days per 3 halvings
+    assert out["halving_days"] == 99  # (246 + 50) days per 3 halvings: to the old era's last day, and to the data's
 
 
 def test_tier_summary_ignores_a_cost_rise_at_the_boundary_only():
@@ -597,9 +600,9 @@ def test_tier_summary_ignores_a_cost_rise_at_the_boundary_only():
     # cost is not a regression, and the old decline still sets the estimate.
     recs = {"40": [["2026-01-01", 1.0, "A", 45.0], ["2026-03-02", 0.25, "C", 46.0],
                    ["2026-09-05", 0.6, "C", 41.0]]}
-    out = tier_summary(recs, eras=ERAS)["40"]
+    out = tier_summary(recs, "2026-09-05", eras=ERAS)["40"]
     assert out["collapse"] == 4.0
-    assert out["halving_days"] == 30
+    assert out["halving_days"] == 123  # 246 days of the old era per 2 halvings
     assert out["last_cost"] == 0.6  # the current record is still the new-era one
 
 

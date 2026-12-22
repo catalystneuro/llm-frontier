@@ -1444,7 +1444,8 @@
         if (clipToEra) recs = recs.filter(function (r) { return eraOfDate(r[0]) === ERA_VIEW; });
         if (!recs.length) { out[t] = null; return; }
         var f = recs[0], l = recs[recs.length - 1];
-        var days = (Date.parse(l[0]) - Date.parse(f[0])) / 86400000;
+        // Through the era's last day, as tier_summary in update.py counts them.
+        var days = (Date.parse(eraEndDate(ERA_VIEW)) - Date.parse(f[0])) / 86400000;
         var ratio = f[1] / l[1];
         out[t] = { first_date: f[0], first_model: f[2], first_cost: f[1],
                    last_date: l[0], last_model: l[2], last_cost: l[1],

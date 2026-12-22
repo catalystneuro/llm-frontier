@@ -1111,7 +1111,7 @@ def capability_models(models: dict, key: str) -> dict:
     return out
 
 
-def tier_summary(records: dict, eras: list = None) -> dict:
+def tier_summary(records: dict, end: str, eras: list = None) -> dict:
     """Collapse and halving time per tier, using the full record history.
 
     A cost ratio is only ever taken within one era, since a recomposition
@@ -1119,7 +1119,11 @@ def tier_summary(records: dict, eras: list = None) -> dict:
     and its own span of days, and the contributions are pooled. The collapse
     is the product of the within-era ratios, and the halving time is the
     pooled days per pooled halving, so older eras keep informing the estimate
-    without a cost ever being compared across a boundary."""
+    without a cost ever being compared across a boundary.
+
+    A span runs to `end`, the date of the data (or to its era's last day), not
+    to the last record: the days since a record that nothing has beaten are
+    days in which the cost did not fall."""
     out = {}
     for t, recs in records.items():
         if not recs:
@@ -1131,8 +1135,11 @@ def tier_summary(records: dict, eras: list = None) -> dict:
             groups.setdefault(era_index(r[0], eras), []).append(r)
         days = 0
         log_drop = 0.0
-        for g in groups.values():
-            days += (dt.date.fromisoformat(g[-1][0]) - dt.date.fromisoformat(g[0][0])).days
+        for e, g in groups.items():
+            stop = dt.date.fromisoformat(end)
+            if eras and e < len(eras):
+                stop = min(stop, dt.date.fromisoformat(eras[e]["start"]) - dt.timedelta(days=1))
+            days += (stop - dt.date.fromisoformat(g[0][0])).days
             log_drop += math.log2(g[0][1] / g[-1][1])
         out[t] = dict(
             first_date=first[0], first_model=first[2], first_cost=first[1],
@@ -1180,10 +1187,12 @@ def decision_output(dmodels: dict, eras: list = None, today: dt.date = None) -> 
         era_time_advances.append(frontier_advances(etm, [], recs_e))
     if today is None:
         today = dt.date.fromisoformat(max(m.get("last_seen") or m["release_date"] for m in dmodels.values()))
-    return dict(rows=rows, tiers=tiers, cost_basis=cost_basis(on_basis, []), tier_cost=recs, tier_summary=tier_summary(recs, eras=eras),
-                tier_cost_rebased=recs_r, tier_summary_rebased=tier_summary(recs_r),
+    # The last day this page was read: a failed fetch is not a day without a decline.
+    end = max(m.get("last_seen") or m["release_date"] for m in dmodels.values())
+    return dict(rows=rows, tiers=tiers, cost_basis=cost_basis(on_basis, []), tier_cost=recs, tier_summary=tier_summary(recs, end, eras=eras),
+                tier_cost_rebased=recs_r, tier_summary_rebased=tier_summary(recs_r, end),
                 advances=frontier_advances(fm, [], recs, eras=eras),
-                tier_time=recs_t, tier_time_summary=tier_summary(recs_t),
+                tier_time=recs_t, tier_time_summary=tier_summary(recs_t, end),
                 time_advances=frontier_advances(tm, [], recs_t),
                 era_tier_time=era_tier_time, era_time_advances=era_time_advances,
                 eras=[[e["start"], e.get("note", ""), e.get("label", ""), e.get("label_before", ""), settled_date(fm, [], eras)] for e in eras],
@@ -1220,7 +1229,7 @@ def model_rows(models: dict, events: list, eras: list) -> list:
     return rows
 
 
-def overall_output(models: dict, events: list, eras: list, tiers: list, convert: bool = False) -> dict:
+def overall_output(models: dict, events: list, eras: list, tiers: list, end: str, convert: bool = False) -> dict:
     """One Overall score's dashboard entries. The Progress Index's are the
     file's top-level keys; the Intelligence Index's are the same keys under
     `intelligence`. Given the stored models as they are, every score is the one
@@ -1240,9 +1249,9 @@ def overall_output(models: dict, events: list, eras: list, tiers: list, convert:
         era_time_advances.append(frontier_advances(etm, [], recs))
     return dict(tiers=list(tiers), models=model_rows(models, events, eras), cost_basis=cost_basis(on_basis, events),
                 advances=frontier_advances(models, events, records, eras=eras),
-                tier_cost=records, tier_summary=tier_summary(records, eras=eras),
-                tier_cost_rebased=rebased, tier_summary_rebased=tier_summary(rebased),
-                tier_time=tier_time, tier_time_summary=tier_summary(tier_time),
+                tier_cost=records, tier_summary=tier_summary(records, end, eras=eras),
+                tier_cost_rebased=rebased, tier_summary_rebased=tier_summary(rebased, end),
+                tier_time=tier_time, tier_time_summary=tier_summary(tier_time, end),
                 time_advances=frontier_advances(tmodels, [], tier_time),
                 era_tier_time=era_tier_time, era_time_advances=era_time_advances)
 
@@ -1253,7 +1262,7 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
     if overrides:
         apply_overrides(history["models"], overrides)
     models = progress_models(history["models"])
-    overall = overall_output(models, events, eras, TIERS, convert=True)
+    overall = overall_output(models, events, eras, TIERS, history["updated"], convert=True)
     rebased = rebased_models(models, eras or [])
     # Per-capability tiers are derived from each metric's range: the top four
     # multiples of ten at or below the highest score among models whose
@@ -1275,16 +1284,16 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
         recs = tier_records(cm, events, tiers, eras=eras)
         cap_tiers[c["key"]] = tiers
         cap_tier_cost[c["key"]] = recs
-        cap_tier_summary[c["key"]] = tier_summary(recs, eras=eras)
+        cap_tier_summary[c["key"]] = tier_summary(recs, history["updated"], eras=eras)
         cap_advances[c["key"]] = frontier_advances(cm, events, recs, eras=eras)
         cmr = capability_models(rebased, c["key"])
         recs_r = tier_records(cmr, events, tiers)
         cap_tier_cost_rebased[c["key"]] = recs_r
-        cap_tier_summary_rebased[c["key"]] = tier_summary(recs_r)
+        cap_tier_summary_rebased[c["key"]] = tier_summary(recs_r, history["updated"])
         cmt = capability_models(tmodels, c["key"])
         recs_t = tier_records(cmt, [], tiers)
         cap_tier_time[c["key"]] = recs_t
-        cap_tier_time_summary[c["key"]] = tier_summary(recs_t)
+        cap_tier_time_summary[c["key"]] = tier_summary(recs_t, history["updated"])
         cap_time_advances[c["key"]] = frontier_advances(cmt, [], recs_t)
     era_cap_tier_time = {k: [] for k in cap_tiers}
     era_cap_time_advances = {k: [] for k in cap_tiers}
@@ -1321,7 +1330,7 @@ def build_output(history: dict, events: list, overrides: dict | None = None, era
     return dict(
         **extra,
         **overall,
-        intelligence=dict(overall_output(history["models"], events, eras, INTELLIGENCE_TIERS),
+        intelligence=dict(overall_output(history["models"], events, eras, INTELLIGENCE_TIERS, history["updated"]),
                           score={k: INTELLIGENCE[k] for k in ("metric", "url")}),
         cap_advances=cap_advances,
         cap_tiers=cap_tiers,
