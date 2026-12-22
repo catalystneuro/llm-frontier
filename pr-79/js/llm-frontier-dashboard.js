@@ -121,8 +121,8 @@
   }
   // A model never measured on the current basis whose cost was converted onto
   // it. Only the Progress Index view has these: its scores mean the same in
-  // every era. They stand for the past, so they are drawn up to the day the
-  // current version began, and today's frontier rests on measured costs alone.
+  // every era. From the day the current version began they are drawn faded and
+  // stay off the frontier, so today's frontier rests on measured costs alone.
   function converted(m) { return CAP < 0 && !intel() && !!m.basis && m.era < ERAS.length; }
   // Whether a model had been measured under the era of snapDate by that date;
   // a model dropped at a boundary and re-measured later must not appear at
@@ -498,15 +498,16 @@
       var est = isCur && eraOfDate(date) < ERAS.length;
       return ms.filter(function (m) {
         if (from && m.date < from) return false;
-        if (isCur) return m.date <= date && (!converted(m) || est);
+        if (isCur) return m.date <= date;
         return measuredBy(m, date);
       }).map(function (m) {
         var c = timeAxis ? timeAt(m, date, eraView) : isCur ? basisCostAt(m, date) : costAt(m, date);
         var e = timeAxis ? (date < viewEnd && !timeMeasuredBy(m, date, eraView)) : est;
-        return { m: m, name: m.name, iq: versioned() ? (isCur ? viewScore(m) : iqAt(m, date)) : score(m), mcost: c, current: viewCost(m), est: e };
+        return { m: m, name: m.name, iq: versioned() ? (isCur ? viewScore(m) : iqAt(m, date)) : score(m), mcost: c, current: viewCost(m), est: e || (isCur && converted(m)), faded: isCur && !est && converted(m) };
       }).filter(function (p) { return p.mcost != null && p.iq != null; });
     }
-    function frontierOf(sub) {
+    function frontierOf(all) {
+      var sub = all.filter(function (p) { return !p.faded; });
       return sub.filter(function (p) {
         return !sub.some(function (o) { return o.iq >= p.iq && o.mcost <= p.mcost && (o.iq > p.iq || o.mcost < p.mcost); });
       }).sort(function (a, b) { return a.iq - b.iq; });
@@ -594,7 +595,7 @@
         layer.append(svgEl('polyline', {
           points: vs.map(function (v) { return v.p.x + ',' + v.p.y; }).join(' '),
           fill: 'none', stroke: providerColor(vs[0].p.m.creator), 'stroke-width': 1.25, 'stroke-linejoin': 'round',
-          opacity: dim ? 0.12 : 0.5, 'class': 'pfc-variants'
+          opacity: dim ? 0.12 : vs[0].p.faded ? 0.2 : 0.5, 'class': 'pfc-variants'
         }));
       });
 
@@ -609,6 +610,7 @@
           var d3 = el('div', 'pfc-tt-row'); var kd = el('span', 'pfc-tt-key'); kd.style.borderTopColor = providerColor(m.creator);
           d3.append(kd, joinFacts([m.creator, kindText(m), licenseText(m), (m.kind ? 'first measured ' : 'released ') + m.date, m.retired ? 'retired' : null]));
           var rows = [d1, d2, d3];
+          if (p.faded) rows.push(el('div', null, 'Not measured on the current index version, so not on today\u2019s frontier'));
           if (onFr[m.name]) rows.push(el('div', null, 'On the ' + stageText()));
           var sp = (isCur || !ERAS.length) && speedFacts(m); if (sp) rows.push(sp);
           return rows;
@@ -630,7 +632,7 @@
       sub.forEach(function (p) {
         if (onFr[p.name]) return;
         var isSel = selMatches(p.m);
-        var g = svgEl('g', { opacity: isSel ? 1 : selShown ? 0.15 : 0.75 });
+        var g = svgEl('g', { opacity: isSel ? 1 : selShown ? 0.15 : p.faded ? 0.3 : 0.75, 'class': p.faded ? 'pfc-faded' : '' });
         dot(g, p.x, p.y, isSel && SEL_KIND === 'model' ? 5 : 4, providerColor(p.m.creator), p.m.open);
         if (isSel) selMark(g, p);
         layer.append(g);
@@ -763,6 +765,13 @@
       d2.style.background = C.surface; d2.style.borderColor = C.deemph;
       ret.append(d2, el('span', null, 'open weights'));
       legend.append(live, ret);
+      if (isCur && !timeAxis && ms.some(converted)) {
+        var old = el('span', 'pfc-lk');
+        var d3 = el('span', 'pfc-dot');
+        d3.style.background = C.deemph; d3.style.borderColor = C.deemph; d3.style.opacity = 0.4;
+        old.append(d3, el('span', null, 'faded: older cost, estimated'));
+        legend.append(old);
+      }
       [['Pareto frontier', C.ink, 2.5], ['earlier frontiers', PAST_GRAYS[0], 1.25], ['reasoning levels', C.ink2, 1.5, 0.6]].forEach(function (k, i) {
         var item = el('span', 'pfc-lk' + (i === 0 ? ' pfc-lk-gap' : ''));
         var sw = el('span', 'pfc-swatch');
@@ -1085,7 +1094,7 @@
       action = showCostAxis;
     } else if (converted(m) && !isTimeAxis() && ERA_VIEW === ERAS.length) {
       facts = m.creator + ' \u00b7 ' + metricName() + ' ' + fmtScore(score(m)) + ' at \u2248' + fmt$(basisCostAt(m, DATA.updated)) +
-        ', converted from Intelligence Index ' + eraShortLabel(m.era) + ' \u00b7 drawn on dates before ' + fmtDate(ERAS[ERAS.length - 1][0]);
+        ', converted from Intelligence Index ' + eraShortLabel(m.era) + ' \u00b7 not measured since, so not on today\u2019s frontier';
       action = ['View the ' + (eraShortLabel(m.era) || 'archive') + ' archive', function () { switchEra(m.era); }];
     } else if (!shown && ERAS.length && ERA_VIEW === ERAS.length && m.era < ERAS.length) {
       facts = 'not measured under the current ' + (ownTab() ? metricName() : 'Intelligence Index');
